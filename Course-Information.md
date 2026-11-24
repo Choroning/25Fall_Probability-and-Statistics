@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-11-24
 
 ## Table of Contents
 
@@ -75,7 +75,7 @@
 ## 4. Course Policies
 
 - Assignment answers are written in Korean or English. Handwritten assignments must be written neatly enough for the grader to read, simple calculation errors in answers that clearly show the whole process are not penalized, and final results in fraction form need not be reduced.
-- For R assignments, the report (.docx) and the entire R code written (.R) are compressed under a name with the assignment number, such as `HW2_YourID_Yourname.zip`, and submitted to Blackboard, and the R code must run cleanly when the teaching assistant runs it.
+- For R assignments, the deliverables are the report (.docx) and the entire R code written (.R), and the R code must run cleanly when the teaching assistant runs it.
 - Students may consult with friends, but copying R code is strictly prohibited.
 - In all processes of taking the course (attending lectures, writing and submitting assignments, exams, etc.), students must participate in learning with honesty and passion according to the purpose and educational philosophy of the university, devote themselves to creative learning based on moral sensitivity, faithfully carry out what they have promised the faculty and fellow students, and respect the character of the faculty and other students and observe basic manners.
 - Credits obtained through dishonest means such as plagiarism, reuse of assignments from other classes, or cheating on exams are revoked even after they have been granted, and disciplinary action such as suspension, withdrawal, or expulsion may follow depending on the circumstances.
