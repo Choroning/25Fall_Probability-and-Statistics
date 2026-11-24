@@ -2,13 +2,13 @@
 
 [Repository Guide](../../../README.md) | [English](Assignment.md) | [한국어](Assignment.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-11-24
 
 This is the second assignment of Probability and Statistics. Its purpose is to apply the statistical hypothesis tests learned in class to real medical data through R programming. Students must also learn how to import data by searching the web or referring to the course textbooks, such as https://rafalab.github.io/dsbook/importing-data.html. The final exam is also a practical exam, so students must study how to import data. The distributed answer form is [HW2.docx](HW2.docx).
 
 - **Data:** Unpacking the compressed file downloaded from Blackboard gives the data file `Data.txt`. In this repository it is at [`data/Data.txt`](../data/Data.txt).
 - **Collaboration:** Students may consult with a friend, but copying R code is absolutely prohibited. Copying is a shortcut to an F grade.
-- **Submission:** Fill in the blanks of the report below, then compress and submit this report (.docx) and the entire R code (.R file) you wrote. The R code must be executable when the TA runs it, and the compressed file (.zip) must be named `HW2_YourID_Yourname.zip`.
+- **Deliverables:** This report (.docx) with the blanks below filled in, and the entire R code (.R file) you wrote. The R code must be executable when the TA runs it.
 
 ---
 

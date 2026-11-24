@@ -2,12 +2,12 @@
 
 [Repository Guide](../../../README.md) | [English](Assignment.md) | [한국어](Assignment.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-11-24
 
 This is the third assignment of Probability and Statistics. It consists of 8 problems that analyze two data files with R, and the points differ by problem and total 100. The distributed answer form is [HW3.docx](HW3.docx).
 
 - **Answers:** Read the questions and answer carefully, in English or Korean.
-- **Submission:** The R code must run without problems when the TA runs it, and the submitted compressed file (.zip) must be named `HW3_YourID_Yourname.zip`.
+- **Code execution:** The R code must run without problems when the TA runs it.
 - **Partial credit:** Partial credit is given, so attempt each problem as far as possible even if it cannot be solved completely.
 
 ---
