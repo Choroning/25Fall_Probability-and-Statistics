@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-17
+> **최종 수정일:** 2026-11-26
 
 > **학습 목표:**
 > 1. 독립 표본과 대응 표본의 자료 수집 방식을 구분하고, 정규성과 표본 크기에 따라 두 집단 비교의 검정 방법을 고를 수 있다
@@ -310,7 +310,7 @@ mean of x mean of y
 
 같은 대상의 $x_i$와 $y_i$는 독립이 아니지만, 서로 다른 대상의 관측값($x_i$와 $`x_k`$)은 독립이어야 한다. 가정과 검정은 다음과 같다.
 
-- 차이가 서로 독립이고 같은 정규분포를 따른다: $d_i \stackrel{\text{iid}}{\sim} N(\mu_d, \sigma^2)$. iid는 **독립 동일 분포(independent and identically distributed)** 의 약자이다. 쌍의 수가 크면($`n > 30`$) 중심극한정리에 따라 차이의 정규성이 덜 중요해진다.
+- 차이가 서로 독립이고 같은 정규분포를 따른다: $d_i \stackrel{\text{iid}}{\sim} N(\mu_d, \sigma^2)$. iid는 **독립동일분포(independent and identically distributed)** 의 약자이다. 쌍의 수가 크면($`n > 30`$) 중심극한정리에 따라 차이의 정규성이 덜 중요해진다.
 - 귀무가설은 $H_0: \mu_d = 0$이며, 이는 $\mu_1 = \mu_2$와 같다.
 - 검정통계량은 차이의 평균 $\bar{d}$를 차이의 표준편차 $s_d$로 만든 표준오차로 나눈 것이다.
 
