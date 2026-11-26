@@ -52,9 +52,9 @@ Coursework/HW01_Probability-and-Random-Variables/
 ├── Assignment-Explanation.ko.md
 ├── Assignment-Explanation.md
 └── Original/
-    ├── Assignment.ko.md          # 과제 안내문 (문제)
+    ├── Assignment.ko.md          # Assignment handout (problems)
     ├── Assignment.md
-    └── HW1.docx                  # 배포된 답안 양식
+    └── HW1.docx                  # Distributed answer form
 ```
 
 *그림 1. HW1 과제의 디렉토리 구성*

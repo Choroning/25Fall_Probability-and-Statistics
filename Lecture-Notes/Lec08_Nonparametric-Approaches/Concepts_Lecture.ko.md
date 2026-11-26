@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 독립 표본과 대응 표본의 자료 수집 방식을 구분하고, 정규성과 표본 크기에 따라 두 집단 비교의 검정 방법을 고를 수 있다
@@ -200,9 +200,9 @@ graph BT
 *표 3. 두 투여량 집단의 p24 수치*
 
 ```r
-x <- c(284, 279, 289, 292, 287, 295, 285, 279, 306, 298)   # 300 mg 집단
-y <- c(298, 307, 297, 279, 291, 335, 299, 300, 306, 291)   # 600 mg 집단
-t.test(x, y, var.equal = T)                                # 등분산을 가정한 2표본 t 검정
+x <- c(284, 279, 289, 292, 287, 295, 285, 279, 306, 298)   # 300 mg group
+y <- c(298, 307, 297, 279, 291, 335, 299, 300, 306, 291)   # 600 mg group
+t.test(x, y, var.equal = T)                                # two-sample t-test with equal variances
 ```
 
 ```text
@@ -236,10 +236,10 @@ mean of x mean of y
 같은 계산을 R로 직접 하면 다음과 같다. `pt(q, df)`는 자유도 `df`인 t 분포의 누적분포함수 값 $P(T \le q)$이다.
 
 ```r
-n1 <- length(x); n2 <- length(y)                                    # 표본 크기
-sp <- sqrt(((n1 - 1) * var(x) + (n2 - 1) * var(y)) / (n1 + n2 - 2)) # 합동 표준편차
-t_stat <- (mean(x) - mean(y)) / (sp * sqrt(1 / n1 + 1 / n2))        # t 통계량
-p_value <- 2 * pt(-abs(t_stat), df = n1 + n2 - 2)                   # 양측 p-value
+n1 <- length(x); n2 <- length(y)                                    # sample sizes
+sp <- sqrt(((n1 - 1) * var(x) + (n2 - 1) * var(y)) / (n1 + n2 - 2)) # pooled standard deviation
+t_stat <- (mean(x) - mean(y)) / (sp * sqrt(1 / n1 + 1 / n2))        # t statistic
+p_value <- 2 * pt(-abs(t_stat), df = n1 + n2 - 2)                   # two-sided p-value
 c(sp = sp, t = t_stat, p = p_value)
 ```
 
@@ -261,8 +261,8 @@ t = \frac{\bar{X} - \bar{Y}}{\sqrt{\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}}}, \q
 귀무가설 아래에서 이 통계량은 근사적으로 자유도 $\nu$인 t 분포를 따르며, $\nu$는 보통 정수가 아니다. 다음 코드는 분산이 같은지를 F 검정으로 확인하고 Welch t 검정을 수행한다. `t.test()`에서 `var.equal`을 지정하지 않으면 Welch t 검정이 기본이다.
 
 ```r
-var.test(x, y)   # 두 분산의 비가 1이라는 귀무가설의 F 검정
-t.test(x, y)     # Welch t 검정
+var.test(x, y)   # F test of the null hypothesis that the ratio of variances is 1
+t.test(x, y)     # Welch t-test
 ```
 
 ```text
@@ -321,12 +321,12 @@ t = \frac{\bar{d}}{s_d/\sqrt{n}} \sim t_{n-1} \quad \text{under } H_0
 대응표본 t 검정은 차이 $d_i$에 대한 일표본 t 검정과 같다. R의 `sleep` 자료는 환자 10명에게 두 수면제를 각각 투여하고 늘어난 수면 시간(`extra`, 시간)을 측정한 것으로, Student가 t 분포를 소개한 논문에서 쓴 자료이다 [2]. 같은 환자가 두 약을 모두 복용했으므로 대응 표본이다.
 
 ```r
-drug1 <- sleep$extra[sleep$group == 1]       # 약 1에서 늘어난 수면 시간
-drug2 <- sleep$extra[sleep$group == 2]       # 같은 환자의 약 2 결과
-d <- drug1 - drug2                           # 환자별 차이
+drug1 <- sleep$extra[sleep$group == 1]       # extra sleep under drug 1
+drug2 <- sleep$extra[sleep$group == 2]       # the same patients under drug 2
+d <- drug1 - drug2                           # difference for each patient
 d
-t.test(drug1, drug2, paired = TRUE)          # 대응표본 t 검정
-t.test(drug1, drug2, var.equal = TRUE)$p.value  # 짝을 무시했을 때의 p-value
+t.test(drug1, drug2, paired = TRUE)          # paired t-test
+t.test(drug1, drug2, var.equal = TRUE)$p.value  # p-value when the pairing is ignored
 ```
 
 ```text
@@ -370,9 +370,9 @@ t 검정은 정규성을 가정하므로, 특히 표본이 작을 때는 자료�
 
 ```r
 ex4 <- c(11.4, 13.1, 14.7, 14.7, 15.0, 15.5, 15.6, 15.9, 16.0, 16.8)
-stem(ex4)                          # 줄기잎 그림
-boxplot(ex4, main = "Boxplot")     # 상자 그림
-qqnorm(ex4); qqline(ex4)           # 정규 Q-Q 그림과 기준선
+stem(ex4)                          # stem-and-leaf plot
+boxplot(ex4, main = "Boxplot")     # box plot
+qqnorm(ex4); qqline(ex4)           # normal Q-Q plot and reference line
 ```
 
 ```text
@@ -410,8 +410,8 @@ qqnorm(ex4); qqline(ex4)           # 정규 Q-Q 그림과 기준선
 *표 6. 대표적인 정규성 적합도 검정*
 
 ```r
-shapiro.test(ex4)                                         # Shapiro-Wilk 검정
-ks.test(ex4, "pnorm", mean = mean(ex4), sd = sd(ex4))     # Kolmogorov-Smirnov 검정
+shapiro.test(ex4)                                         # Shapiro-Wilk test
+ks.test(ex4, "pnorm", mean = mean(ex4), sd = sd(ex4))     # Kolmogorov-Smirnov test
 ```
 
 ```text
@@ -455,12 +455,12 @@ In ks.test.default(ex4, "pnorm", mean = mean(ex4), sd = sd(ex4)) :
 이런 거듭제곱 변환을 한 가족으로 묶어 자료에서 가장 알맞은 지수를 추정하는 방법이 Box-Cox 변환이다 [6]. 다음 코드는 오른쪽으로 치우친 로그정규분포 난수 100개를 만들고 변환 전후의 정규성을 Shapiro-Wilk 검정으로 비교한다. `rlnorm()`은 로그를 취하면 정규분포가 되는 로그정규분포의 난수를 만들고, `$p.value`는 검정 결과에서 유의확률만 꺼낸다.
 
 ```r
-set.seed(1)                                   # 재현을 위해 난수 시드를 고정한다
-y <- rlnorm(100, meanlog = 3, sdlog = 0.8)    # 오른쪽으로 치우친 자료
+set.seed(1)                                   # fix the random seed for reproducibility
+y <- rlnorm(100, meanlog = 3, sdlog = 0.8)    # right-skewed data
 summary(y)
-shapiro.test(y)$p.value                       # 원자료
-shapiro.test(sqrt(y))$p.value                 # 제곱근 변환
-shapiro.test(log(y))$p.value                  # 로그 변환
+shapiro.test(y)$p.value                       # original data
+shapiro.test(sqrt(y))$p.value                 # square-root transformation
+shapiro.test(log(y))$p.value                  # log transformation
 ```
 
 ```text
@@ -572,9 +572,9 @@ z = \frac{W - \mu_W}{\sigma_W} = \frac{23 - 18}{3.464} = 1.44, \qquad \text{p-va
 ```r
 no_weeds    <- c(166.7, 172.2, 165.0, 176.9)
 three_weeds <- c(158.6, 176.4, 153.1, 156.0)
-r <- rank(c(no_weeds, three_weeds))           # 합친 표본에서의 순위
+r <- rank(c(no_weeds, three_weeds))           # ranks in the pooled sample
 r
-W <- sum(r[1:4])                              # 잡초 없는 밭의 순위합
+W <- sum(r[1:4])                              # rank sum of the weed-free plots
 n1 <- 4; n2 <- 4; N <- n1 + n2
 mu_W <- n1 * (N + 1) / 2
 sigma_W <- sqrt(n1 * n2 * (N + 1) / 12)
@@ -595,10 +595,10 @@ $z$를 반올림하지 않으면 1.4434이고 유의확률은 0.0745이다. 손 
 표본이 작으면 정규 근사 대신 $W$의 **정확 분포(exact distribution)** 를 쓸 수 있다. 귀무가설 아래에서는 순위 1\~8 가운데 어느 4개가 잡초 없는 밭에 돌아갈지가 모두 같은 확률이므로, 가능한 $\binom{8}{4} = 70$가지 순위 조합의 합을 모두 세어 정확한 유의확률을 구한다.
 
 ```r
-rank_sums <- colSums(combn(8, 4))   # 1~8에서 4개를 고르는 70가지 조합의 순위합
+rank_sums <- colSums(combn(8, 4))   # rank sums of the 70 ways to choose 4 of 1-8
 length(rank_sums)
-sum(rank_sums >= 23)                # 순위합이 23 이상인 조합의 수
-mean(rank_sums >= 23)               # 정확한 단측 p-value
+sum(rank_sums >= 23)                # number of combinations with rank sum 23 or more
+mean(rank_sums >= 23)               # exact one-sided p-value
 ```
 
 ```text
@@ -610,11 +610,11 @@ mean(rank_sums >= 23)               # 정확한 단측 p-value
 70가지 가운데 순위합이 23 이상인 조합이 7가지이므로 정확한 유의확률은 $7/70 = 0.1$이다. `combn(8, 4)`는 1부터 8까지에서 4개를 고르는 모든 조합을 열로 나열한 행렬이고, `colSums()`는 각 열의 합이다. R의 `wilcox.test()`는 표본이 작고 동점이 없으면 이 정확 분포를 쓴다.
 
 ```r
-wilcox.test(no_weeds, three_weeds, alternative = "greater")      # 정확 검정
+wilcox.test(no_weeds, three_weeds, alternative = "greater")      # exact test
 wilcox.test(no_weeds, three_weeds, alternative = "greater",
-            exact = FALSE, correct = FALSE)$p.value              # 정규 근사
+            exact = FALSE, correct = FALSE)$p.value              # normal approximation
 wilcox.test(no_weeds, three_weeds, alternative = "greater",
-            exact = FALSE, correct = TRUE)$p.value               # 정규 근사와 연속성 수정
+            exact = FALSE, correct = TRUE)$p.value               # normal approximation with continuity correction
 ```
 
 ```text
@@ -653,7 +653,7 @@ z = \frac{22.5 - 18}{3.464} = 1.30, \qquad P(Z \ge 1.30) = 0.0968
 ```r
 a <- c(153, 155, 158)
 b <- c(158, 161, 164)
-rank(c(a, b))          # 동점에는 평균 순위를 준다
+rank(c(a, b))          # tied values receive the average rank
 wilcox.test(a, b)
 ```
 
@@ -686,8 +686,8 @@ In wilcox.test.default(a, b) : cannot compute exact p-value with ties
 2.6절의 `sleep` 자료에서 차이의 정규성을 점검하고 부호순위 검정을 수행한다.
 
 ```r
-shapiro.test(drug1 - drug2)$p.value           # 차이의 정규성 검정
-wilcox.test(drug1, drug2, paired = TRUE)      # Wilcoxon 부호순위 검정
+shapiro.test(drug1 - drug2)$p.value           # normality test of the differences
+wilcox.test(drug1, drug2, paired = TRUE)      # Wilcoxon signed-rank test
 ```
 
 ```text
@@ -758,13 +758,13 @@ t 검정은 귀무가설을 기각하지 못하지만 Wilcoxon 검정은 강하�
 
 ```r
 set.seed(2025)
-y_skew <- 15 + rexp(500, rate = 1 / 20)        # 모평균 35, 오른쪽으로 치우친 자료
+y_skew <- 15 + rexp(500, rate = 1 / 20)        # population mean 35, right-skewed data
 c(mean = mean(y_skew), median = median(y_skew))
-t.test(y_skew, mu = 35)$p.value                # 일표본 t 검정
-wilcox.test(y_skew, mu = 35)$p.value           # Wilcoxon 부호순위 검정
+t.test(y_skew, mu = 35)$p.value                # one-sample t-test
+wilcox.test(y_skew, mu = 35)$p.value           # Wilcoxon signed-rank test
 
 set.seed(2025)
-y_norm <- rnorm(500, mean = 34.7, sd = 4)      # 정규분포 자료
+y_norm <- rnorm(500, mean = 34.7, sd = 4)      # normal data
 c(mean = mean(y_norm), median = median(y_norm))
 t.test(y_norm, mu = 35)$p.value
 wilcox.test(y_norm, mu = 35)$p.value
@@ -790,17 +790,17 @@ wilcox.test(y_norm, mu = 35)$p.value
 ```r
 set.seed(42)
 power_sim <- function(gen, shift, n = 20, reps = 2000, alpha = 0.05) {
-  p_t <- p_w <- numeric(reps)                  # 두 검정의 p-value를 담을 벡터
+  p_t <- p_w <- numeric(reps)                  # vectors for the p-values of both tests
   for (i in 1:reps) {
-    x <- gen(n)                                # 첫 번째 집단
-    y <- gen(n) + shift                        # 위치만 이동한 두 번째 집단
+    x <- gen(n)                                # first group
+    y <- gen(n) + shift                        # second group, shifted in location only
     p_t[i] <- t.test(x, y, var.equal = TRUE)$p.value
     p_w[i] <- wilcox.test(x, y)$p.value
   }
-  c(t_test = mean(p_t < alpha), wilcoxon = mean(p_w < alpha))  # 기각 비율
+  c(t_test = mean(p_t < alpha), wilcoxon = mean(p_w < alpha))  # rejection rates
 }
-normal_gen <- function(n) rnorm(n)                             # 정규분포
-skewed_gen <- function(n) rlnorm(n, meanlog = 0, sdlog = 1)    # 로그정규분포
+normal_gen <- function(n) rnorm(n)                             # normal distribution
+skewed_gen <- function(n) rlnorm(n, meanlog = 0, sdlog = 1)    # lognormal distribution
 rbind(
   normal_null  = power_sim(normal_gen, shift = 0),
   normal_shift = power_sim(normal_gen, shift = 0.8),

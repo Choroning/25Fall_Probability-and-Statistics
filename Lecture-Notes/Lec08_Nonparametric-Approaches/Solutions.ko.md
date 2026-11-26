@@ -50,8 +50,8 @@ A의 편차는 $-1, 2, -2, 1, 0$이고 B의 편차는 $-1, 1, -2, 0, 2, 0$이다
 ```r
 a <- c(12, 15, 11, 14, 13)
 b <- c(16, 18, 15, 17, 19, 17)
-t.test(a, b, var.equal = TRUE)   # 등분산을 가정한 2표본 t 검정
-qt(0.975, df = 9)                # 양측 5% 기각값
+t.test(a, b, var.equal = TRUE)   # two-sample t-test with equal variances
+qt(0.975, df = 9)                # two-sided 5% critical value
 ```
 
 ```text
@@ -86,12 +86,12 @@ R의 t 통계량, 자유도, 신뢰구간이 손 계산과 같다. `qt(0.975, df
 **해설:**
 
 ```r
-sA <- InsectSprays$count[InsectSprays$spray == "A"]   # 살충제 A의 곤충 수
-sC <- InsectSprays$count[InsectSprays$spray == "C"]   # 살충제 C의 곤충 수
+sA <- InsectSprays$count[InsectSprays$spray == "A"]   # insect counts for spray A
+sC <- InsectSprays$count[InsectSprays$spray == "C"]   # insect counts for spray C
 c(mean_A = mean(sA), sd_A = sd(sA), mean_C = mean(sC), sd_C = sd(sC))
-var.test(sA, sC)$p.value                              # 등분산의 F 검정
-student <- t.test(sA, sC, var.equal = TRUE)           # Student t 검정
-welch   <- t.test(sA, sC)                             # Welch t 검정
+var.test(sA, sC)$p.value                              # F test of equal variances
+student <- t.test(sA, sC, var.equal = TRUE)           # Student's t-test
+welch   <- t.test(sA, sC)                             # Welch t-test
 rbind(student = c(student$statistic, student$parameter, p = student$p.value),
       welch   = c(welch$statistic, welch$parameter, p = welch$p.value))
 ```
@@ -133,11 +133,11 @@ welch   8.407339 14.73901 5.278477e-07
 ```r
 before <- c(140, 152, 138, 145, 160, 148, 155, 142)
 after  <- c(132, 147, 139, 139, 151, 145, 148, 138)
-d <- before - after                                  # 환자별 혈압 감소량
+d <- before - after                                  # decrease in blood pressure per patient
 d
 c(mean = mean(d), sd = sd(d))
-t.test(before, after, paired = TRUE)                 # 대응표본 t 검정
-t.test(before, after, var.equal = TRUE)$p.value      # 짝을 무시한 경우
+t.test(before, after, paired = TRUE)                 # paired t-test
+t.test(before, after, var.equal = TRUE)$p.value      # when the pairing is ignored
 ```
 
 ```text
@@ -177,12 +177,12 @@ mean difference
 
 ```r
 oz <- airquality$Ozone
-oz <- oz[!is.na(oz)]                                  # 결측값 제거
+oz <- oz[!is.na(oz)]                                  # remove missing values
 length(oz)
 summary(oz)
-c(original = shapiro.test(oz)$p.value,                # 원자료
-  sqrt     = shapiro.test(sqrt(oz))$p.value,          # 제곱근 변환
-  log      = shapiro.test(log(oz))$p.value)           # 로그 변환
+c(original = shapiro.test(oz)$p.value,                # original data
+  sqrt     = shapiro.test(sqrt(oz))$p.value,          # square-root transformation
+  log      = shapiro.test(log(oz))$p.value)           # log transformation
 par(mfrow = c(1, 2))
 qqnorm(oz, main = "Normal Q-Q Plot of Ozone"); qqline(oz)
 qqnorm(log(oz), main = "Normal Q-Q Plot of log(Ozone)"); qqline(log(oz))
@@ -237,10 +237,10 @@ qqnorm(log(oz), main = "Normal Q-Q Plot of log(Ozone)"); qqline(log(oz))
 ```r
 x1 <- c(3.1, 4.5, 2.8, 5.0)
 x2 <- c(6.2, 4.9, 7.1, 5.8, 6.6)
-rank(c(x1, x2))                                                # 합친 표본의 순위
-wilcox.test(x1, x2)                                            # 정확 검정
-wilcox.test(x1, x2, exact = FALSE, correct = FALSE)$p.value    # 정규 근사
-wilcox.test(x1, x2, exact = FALSE, correct = TRUE)$p.value     # 연속성 수정
+rank(c(x1, x2))                                                # ranks in the pooled sample
+wilcox.test(x1, x2)                                            # exact test
+wilcox.test(x1, x2, exact = FALSE, correct = FALSE)$p.value    # normal approximation
+wilcox.test(x1, x2, exact = FALSE, correct = TRUE)$p.value     # continuity correction
 ```
 
 ```text
@@ -285,7 +285,7 @@ alternative hypothesis: true location shift is not equal to 0
 ```r
 p1 <- c(10, 12, 12, 15)
 p2 <- c(12, 14, 15, 18, 20)
-rank(c(p1, p2))          # 동점에는 평균 순위
+rank(c(p1, p2))          # average ranks for ties
 wilcox.test(p1, p2)
 ```
 
@@ -332,7 +332,7 @@ R의 `W = 3.5`는 $13.5 - 4 \times 5/2 = 3.5$인 Mann-Whitney 통계량이다. �
 ```r
 before <- c(140, 152, 138, 145, 160, 148, 155, 142)
 after  <- c(132, 147, 139, 139, 151, 145, 148, 138)
-wilcox.test(before, after, paired = TRUE)   # 부호순위 검정 (동점과 0이 없어 정확 검정)
+wilcox.test(before, after, paired = TRUE)   # signed-rank test (exact: no ties or zeros)
 2 * psignrank(1, n = 8)                     # 2 * P(V <= 1)
 ```
 
@@ -374,7 +374,7 @@ power_sim <- function(gen, shift, n = 20, reps = 2000, alpha = 0.05) {
   }
   c(t_test = mean(p_t < alpha), wilcoxon = mean(p_w < alpha))
 }
-heavy_gen <- function(n) rt(n, df = 3)        # 자유도 3인 t 분포
+heavy_gen <- function(n) rt(n, df = 3)        # t distribution with 3 degrees of freedom
 rbind(heavy_null  = power_sim(heavy_gen, shift = 0),
       heavy_shift = power_sim(heavy_gen, shift = 0.8))
 ```

@@ -812,10 +812,10 @@ mean of x mean of y
 같은 개체에서 두 값 $x$와 $y$를 짝지어 관측하면 **대응표본 t 검정(paired t-test)** 을 쓴다. 자료는 쌍과 그 차이로 이루어진다.
 
 ```text
-쌍 1:  (x1, y1)    d1 = x1 - y1
-쌍 2:  (x2, y2)    d2 = x2 - y2
+Pair 1:  (x1, y1)    d1 = x1 - y1
+Pair 2:  (x2, y2)    d2 = x2 - y2
   ...
-쌍 n:  (xn, yn)    dn = xn - yn
+Pair n:  (xn, yn)    dn = xn - yn
 ```
 
 *그림 14. 대응 표본의 자료 구조: 쌍마다의 관측값과 그 차이*

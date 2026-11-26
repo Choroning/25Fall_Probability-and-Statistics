@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Load tab-separated data with `fread()` from data.table and extract columns and subsets
@@ -69,7 +69,7 @@ The four scripts differ only in the header of lines 1-5 and are otherwise the sa
 # @author  Cheolwon Park
 # @date    2025-12-07
 
-## 1. 기본 환경 설정
+## 1. Basic environment setup
 setRepositories(ind = 1:7)
 if (!require("data.table")) install.packages("data.table")
 library(data.table)
@@ -83,7 +83,7 @@ library(data.table)
 
 ```r
 ########################################################
-# 작업 경로 설정
+# Set the working directory
 WORK_DIR <- file.path(dirname(sys.frame(1)$ofile %||% "."), "../data")
 if (WORK_DIR != "") setwd(WORK_DIR)
 ########################################################
@@ -99,7 +99,7 @@ if (WORK_DIR != "") setwd(WORK_DIR)
 ### 2.3 Loading the Data
 
 ```r
-## 2. 데이터 로드
+## 2. Load the data
 file_name <- "Data.txt"
 data <- fread(file_name)
 ```
@@ -128,8 +128,8 @@ The handout's `data.frame(fread("Data.txt", sep = "\t", head = T, stringsAsFacto
 ## 3. Q1.R: Two-Sided Test
 
 ```r
-## 3. 데이터 전처리: 전체 데이터의 sysBP 사용
-# (필요 시 NA 제거)
+## 3. Preprocess the data: use sysBP of the whole data
+# (remove NAs if needed)
 sysBP_sample <- data$sysBP
 sysBP_sample <- sysBP_sample[!is.na(sysBP_sample)]
 ```
@@ -142,9 +142,9 @@ mu_0  <- 128.65
 sigma <- 16.5
 alpha <- 0.05  # Significance level
 
-# Sample statistics (전체 표본 기준)
-n     <- length(sysBP_sample)   # 표본 크기
-x_bar <- mean(sysBP_sample)     # 표본 평균
+# Sample statistics (whole sample)
+n     <- length(sysBP_sample)   # sample size
+x_bar <- mean(sysBP_sample)     # sample mean
 
 # (1) Test Statistic Calculation
 z_stat <- (x_bar - mu_0) / (sigma / sqrt(n))
@@ -190,8 +190,8 @@ At the 5% Significance level, we Fail to Reject the Null hypothesis and do NOT S
 ## 4. Q2.R: Subsetting and a Right-Tailed Test
 
 ```r
-## 3. 데이터 전처리
-# subset 함수를 사용하여 Disease가 COVID19인 데이터 추출
+## 3. Preprocess the data
+# Use the subset function to extract the data where Disease is COVID19
 covid_data <- subset(data, Disease == "COVID19")
 sysBP_sample <- covid_data$sysBP
 ```
@@ -228,7 +228,7 @@ male_data <- subset(data, Gender == 1)
 hr_sample <- male_data$HR
 
 mu_0 <- 74.62
-# 문제에서 sigma^2 = 11.1 (분산)으로 주어졌으므로, 표준편차는 sqrt(11.1)
+# The problem gives sigma^2 = 11.1 (variance), so the standard deviation is sqrt(11.1)
 pop_var <- 11.1
 pop_sd <- sqrt(pop_var)
 ```

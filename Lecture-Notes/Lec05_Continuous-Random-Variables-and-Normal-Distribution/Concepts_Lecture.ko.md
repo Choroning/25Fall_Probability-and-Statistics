@@ -700,10 +700,10 @@ R은 분포마다 이름 앞에 네 가지 접두어를 붙인 함수를 제공�
 
 ```r
 pnorm(130, mean = 100, sd = 15) - pnorm(85, mean = 100, sd = 15)  # P(85 < X < 130)
-qnorm(0.95, mean = 100, sd = 15)                                   # 상위 5%의 경계
+qnorm(0.95, mean = 100, sd = 15)                                   # boundary of the top 5%
 1 - pnorm(2.56)                                                    # P(Z > 2.56)
-pnorm(2.56, lower.tail = FALSE)                                    # 같은 확률
-pbinom(20, size = 50, prob = 0.3)                                  # B(50, 0.3)에서 P(X <= 20)
+pnorm(2.56, lower.tail = FALSE)                                    # the same probability
+pbinom(20, size = 50, prob = 0.3)                                  # P(X <= 20) for B(50, 0.3)
 ```
 
 ```text

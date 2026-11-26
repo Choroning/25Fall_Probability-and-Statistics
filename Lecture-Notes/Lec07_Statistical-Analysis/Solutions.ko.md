@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **최종 수정일:** 2026-11-04
+> **최종 수정일:** 2026-11-27
 
 ---
 
@@ -64,10 +64,10 @@
 **해설:** 모형 식 `len ~ supp`는 연속형 종속변수를 두 수준의 범주형 변수로 설명하는 분석 유형 I이다([7강 2.4절](Concepts_Lecture.ko.md#24-r의-모형-식과-네-가지-분석-유형)).
 
 ```r
-tapply(ToothGrowth$len, ToothGrowth$supp, mean)               # 보충제별 평균
-tapply(ToothGrowth$len, ToothGrowth$supp, sd)                 # 보충제별 표준편차
-t.test(len ~ supp, data = ToothGrowth)                        # Welch t 검정
-wilcox.test(len ~ supp, data = ToothGrowth, exact = FALSE)    # Wilcoxon 순위합 검정
+tapply(ToothGrowth$len, ToothGrowth$supp, mean)               # mean by supplement
+tapply(ToothGrowth$len, ToothGrowth$supp, sd)                 # standard deviation by supplement
+t.test(len ~ supp, data = ToothGrowth)                        # Welch t-test
+wilcox.test(len ~ supp, data = ToothGrowth, exact = FALSE)    # Wilcoxon rank-sum test
 ```
 
 ```text
@@ -117,13 +117,13 @@ alternative hypothesis: true location shift is not equal to 0
 **해설:** 귀무가설 아래에서는 보충제 이름표가 `len`과 무관하므로, 이름표를 무작위로 섞어 만든 평균 차이들이 귀무분포를 이룬다([7강 3.4절](Concepts_Lecture.ko.md#34-순열-검정)).
 
 ```r
-tg <- subset(ToothGrowth, dose == 0.5)                    # 용량 0.5 mg인 20마리
-obs <- diff(tapply(tg$len, tg$supp, mean))                # 관측 평균 차이 (VC 빼기 OJ)
-set.seed(7)                                               # 재현을 위한 난수 시드
+tg <- subset(ToothGrowth, dose == 0.5)                    # the 20 animals at 0.5 mg
+obs <- diff(tapply(tg$len, tg$supp, mean))                # observed difference (VC minus OJ)
+set.seed(7)                                               # random seed for reproducibility
 perm <- replicate(10000, diff(tapply(tg$len, sample(tg$supp), mean)))
 obs
-mean(abs(perm) >= abs(obs))                               # 양측 순열 p-value
-t.test(len ~ supp, data = tg)$p.value                     # Welch t 검정의 p-value
+mean(abs(perm) >= abs(obs))                               # two-sided permutation p-value
+t.test(len ~ supp, data = tg)$p.value                     # p-value of the Welch t-test
 ```
 
 ```text
@@ -159,10 +159,10 @@ t.test(len ~ supp, data = tg)$p.value                     # Welch t 검정의 p-
 5. **F 통계량:** $F = 9.333/0.667 = 14.0$이다. 귀무가설 아래에서 $F_{2, 9}$를 따르며, 95% 분위수 4.256보다 크므로 기각한다.
 
 ```r
-g <- factor(rep(c("A", "B", "C"), each = 4))   # 집단 이름표 A, A, A, A, B, ...
-y <- c(5, 7, 6, 6, 8, 9, 7, 8, 4, 5, 6, 5)     # 관측값
-summary(aov(y ~ g))                            # 분산분석표
-qf(0.95, df1 = 2, df2 = 9)                     # F(2, 9)의 95% 분위수
+g <- factor(rep(c("A", "B", "C"), each = 4))   # group labels A, A, A, A, B, ...
+y <- c(5, 7, 6, 6, 8, 9, 7, 8, 4, 5, 6, 5)     # observations
+summary(aov(y ~ g))                            # ANOVA table
+qf(0.95, df1 = 2, df2 = 9)                     # 95% quantile of F(2, 9)
 ```
 
 ```text
@@ -191,12 +191,12 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 **해설:**
 
 ```r
-tapply(chickwts$weight, chickwts$feed, mean)               # 사료별 평균 무게
-fit <- aov(weight ~ feed, data = chickwts)                 # 일원배치 분산분석
+tapply(chickwts$weight, chickwts$feed, mean)               # mean weight by feed
+fit <- aov(weight ~ feed, data = chickwts)                 # one-way ANOVA
 summary(fit)
-shapiro.test(residuals(fit))$p.value                       # 잔차의 정규성
-bartlett.test(weight ~ feed, data = chickwts)$p.value      # 등분산
-kruskal.test(weight ~ feed, data = chickwts)               # 비모수 대안
+shapiro.test(residuals(fit))$p.value                       # normality of the residuals
+bartlett.test(weight ~ feed, data = chickwts)$p.value      # equal variances
+kruskal.test(weight ~ feed, data = chickwts)               # nonparametric alternative
 ```
 
 ```text
@@ -238,12 +238,12 @@ Kruskal-Wallis chi-squared = 37.343, df = 5, p-value = 5.113e-07
 **해설:**
 
 ```r
-cor.test(faithful$waiting, faithful$eruptions)                  # Pearson 상관과 검정
-cor(faithful$waiting, faithful$eruptions, method = "spearman")  # Spearman 순위상관
-fit <- lm(eruptions ~ waiting, data = faithful)                 # 단순 선형 회귀
-coef(fit)                                                       # 절편과 기울기
-summary(fit)$r.squared                                          # 결정계수
-predict(fit, newdata = data.frame(waiting = 80))                # 대기 80분의 예측
+cor.test(faithful$waiting, faithful$eruptions)                  # Pearson correlation and test
+cor(faithful$waiting, faithful$eruptions, method = "spearman")  # Spearman rank correlation
+fit <- lm(eruptions ~ waiting, data = faithful)                 # simple linear regression
+coef(fit)                                                       # intercept and slope
+summary(fit)$r.squared                                          # coefficient of determination
+predict(fit, newdata = data.frame(waiting = 80))                # prediction for an 80-minute wait
 ```
 
 ```text
@@ -286,14 +286,14 @@ sample estimates:
 **해설:**
 
 ```r
-adm <- margin.table(UCBAdmissions, c(1, 2))         # 학과를 합친 합격 여부 × 성별
+adm <- margin.table(UCBAdmissions, c(1, 2))         # admission by sex, departments combined
 adm
-test <- chisq.test(adm, correct = FALSE)            # 연속성 수정 없는 카이제곱 검정
+test <- chisq.test(adm, correct = FALSE)            # chi-squared test without continuity correction
 test
-round(test$expected, 1)                             # 기대도수
-round(test$residuals, 2)                            # Pearson 잔차
-round(apply(UCBAdmissions, c(2, 3), function(x) x["Admitted"] / sum(x)), 2)  # 학과별, 성별 합격률
-margin.table(UCBAdmissions, c(2, 3))                # 학과별, 성별 지원자 수
+round(test$expected, 1)                             # expected counts
+round(test$residuals, 2)                            # Pearson residuals
+round(apply(UCBAdmissions, c(2, 3), function(x) x["Admitted"] / sum(x)), 2)  # admission rate by sex and department
+margin.table(UCBAdmissions, c(2, 3))                # applicants by sex and department
 ```
 
 ```text
@@ -359,11 +359,11 @@ Gender     A   B   C   D   E   F
 **(3) 양측 유의확률.** Fisher의 정확 검정(R의 기본 방식)은 관측된 표의 확률 $P(X = 4) = 5/126$ 이하인 확률을 모두 더한다. $x = 4$(5/126)와 $x = 0$(1/126)이 해당하므로 유의확률은 $(5 + 1)/126 = 0.0476$이다.
 
 ```r
-gene <- matrix(c(4, 1, 0, 4), nrow = 2,                        # 열 방향으로 채운다
+gene <- matrix(c(4, 1, 0, 4), nrow = 2,                        # filled column by column
                dimnames = list(Variant = c("Yes", "No"), Response = c("Yes", "No")))
 gene
-round(dhyper(0:4, m = 5, n = 4, k = 4), 4)                     # 초기하분포 확률
-fisher.test(gene)                                              # 양측 Fisher 검정
+round(dhyper(0:4, m = 5, n = 4, k = 4), 4)                     # hypergeometric probabilities
+fisher.test(gene)                                              # two-sided Fisher test
 ```
 
 ```text
