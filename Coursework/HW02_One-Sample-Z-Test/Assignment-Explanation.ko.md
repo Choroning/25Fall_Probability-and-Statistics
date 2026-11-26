@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-16
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 모표준편차를 아는 경우 단일 표본 Z 검정의 검정통계량과 유의확률을 계산할 수 있다
@@ -47,13 +47,13 @@ Coursework/HW02_One-Sample-Z-Test/
 ├── Code-Walkthrough.ko.md
 ├── Code-Walkthrough.md
 ├── Original/
-│   ├── Assignment.ko.md          # 과제 안내문 (문제)
+│   ├── Assignment.ko.md          # Assignment handout (problems)
 │   ├── Assignment.md
-│   └── HW2.docx                  # 배포된 답안 양식
+│   └── HW2.docx                  # Distributed answer form
 ├── data/
-│   └── Data.txt                  # 8,921명의 임상 데이터 (탭 구분)
+│   └── Data.txt                  # Clinical data of 8,921 subjects (tab-separated)
 └── Solution/
-    └── Q1.R, Q2.R, Q3-4.R, Q5.R  # 문항별 R 코드
+    └── Q1.R, Q2.R, Q3-4.R, Q5.R  # R code for each problem
 ```
 
 *그림 1. HW2 과제의 디렉토리 구성*

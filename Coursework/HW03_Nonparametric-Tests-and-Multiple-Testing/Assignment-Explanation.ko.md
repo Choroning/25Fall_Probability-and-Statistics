@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-16
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 두 독립 집단을 모수적 방법과 비모수적 방법으로 하나씩 비교하고 결과를 해석할 수 있다
@@ -51,15 +51,15 @@ Coursework/HW03_Nonparametric-Tests-and-Multiple-Testing/
 ├── Code-Walkthrough.ko.md
 ├── Code-Walkthrough.md
 ├── Original/
-│   ├── Assignment.ko.md          # 과제 안내문 (문제)
+│   ├── Assignment.ko.md          # Assignment handout (problems)
 │   ├── Assignment.md
-│   └── HW3.docx                  # 배포된 답안 양식
+│   └── HW3.docx                  # Distributed answer form
 ├── data/
-│   ├── Q1_Data.tsv               # 18개 기관의 확진자 수와 직업 집단
-│   └── Q5_Data.tsv               # 72명의 질병, 키, 유전자 발현값 1,274개
+│   ├── Q1_Data.tsv               # Case counts and occupation groups of 18 institutions
+│   └── Q5_Data.tsv               # Disease, height, and 1,274 gene expression values of 72 people
 └── Solution/
-    ├── Q1-2.R, Q3.R              # Q1~Q4의 R 코드
-    └── Q5.R, Q6.R, Q7.R          # Q5~Q8의 R 코드
+    ├── Q1-2.R, Q3.R              # R code for Q1-Q4
+    └── Q5.R, Q6.R, Q7.R          # R code for Q5-Q8
 ```
 
 *그림 1. HW3 과제의 디렉토리 구성*

@@ -141,12 +141,12 @@ E(X^2) = \sum_{x=1}^{n} x^2 \Big(\frac{1}{n}\Big) = \frac{1}{n} \times \frac{n(n
 누적분포함수는 $q$ 이하인 정수의 개수 $\lfloor q \rfloor$를 0과 $n$ 사이로 자른 뒤 $n$으로 나눈 값이다. 다음 코드는 주사위의 기댓값과 분산을 계산하고 주사위 던지기를 10번 흉내 낸다.
 
 ```r
-x  <- 1:6                          # 값 1, ..., n (n = 6)
+x  <- 1:6                          # values 1, ..., n with n = 6
 fx <- rep(1/6, 6)                  # f(x) = 1/n
 sum(x * fx)                        # E(X) = (n + 1)/2
 sum(x^2 * fx) - sum(x * fx)^2      # Var(X) = (n + 1)(n - 1)/12
-set.seed(1)                        # 재현할 수 있도록 난수 시드를 고정
-sample(1:6, 10, replace = TRUE)    # 주사위 10번 던지기의 모의실험
+set.seed(1)                        # fix the random seed for reproducibility
+sample(1:6, 10, replace = TRUE)    # 10 simulated rolls of a die
 ```
 
 ```text
@@ -195,7 +195,7 @@ E(X) = 1 \cdot p + 0 \cdot (1 - p) = p, \qquad E(X^2) = 1^2 \cdot p + 0^2 \cdot 
 ```r
 dbinom(0:1, size = 1, prob = 0.3)  # P(X = 0), P(X = 1)
 set.seed(1)
-rbinom(10, size = 1, prob = 0.3)   # 베르누이 시행 10번의 모의실험
+rbinom(10, size = 1, prob = 0.3)   # 10 simulated Bernoulli trials
 ```
 
 ```text
@@ -304,12 +304,12 @@ P(X = 3) = \binom{10}{3} (0.25)^3 (0.75)^7 = 120 \times 0.015625 \times 0.1335 \
 
 ```r
 dbinom(3, 10, 0.25)                       # P(X = 3)
-round(dbinom(0:10, 10, 0.25), 4)          # 확률질량함수 전체
+round(dbinom(0:10, 10, 0.25), 4)          # whole PMF
 pbinom(2, 10, 0.25)                       # P(X <= 2)
 pbinom(5, 10, 0.25, lower.tail = FALSE)   # P(X > 5) = P(X >= 6)
-qbinom(0.5, 10, 0.25)                     # F(x) >= 0.5인 가장 작은 x
+qbinom(0.5, 10, 0.25)                     # smallest x with F(x) >= 0.5
 set.seed(1)
-rbinom(5, 10, 0.25)                       # 다섯 명이 맞힌 문항 수의 모의실험
+rbinom(5, 10, 0.25)                       # simulated numbers of correct answers for five people
 ```
 
 ```text
@@ -432,10 +432,10 @@ P(X = 0) = \frac{\binom{4}{0}\binom{8}{3}}{220} = \frac{56}{220}, \quad P(X = 1)
 ```r
 dhyper(0:3, m = 4, n = 8, k = 3)          # P(X = 0), ..., P(X = 3)
 phyper(1, m = 4, n = 8, k = 3)            # P(X <= 1)
-qhyper(0.5, m = 4, n = 8, k = 3)          # F(x) >= 0.5인 가장 작은 x
+qhyper(0.5, m = 4, n = 8, k = 3)          # smallest x with F(x) >= 0.5
 set.seed(1)
-rhyper(5, m = 4, n = 8, k = 3)            # 표본 5개의 모의실험
-dbinom(0:3, 3, 4/12)                      # 비교를 위한 이항분포 B(3, 1/3)
+rhyper(5, m = 4, n = 8, k = 3)            # five simulated samples
+dbinom(0:3, 3, 4/12)                      # binomial B(3, 1/3) for comparison
 ```
 
 ```text
@@ -543,7 +543,7 @@ for (k in 0:4) {
   p[k + 2] <- lambda / (k + 1) * p[k + 1] # P(X = k + 1) = lambda/(k + 1) * P(X = k)
 }
 round(p, 4)
-round(dpois(0:5, lambda), 4)              # dpois()로 구한 같은 값
+round(dpois(0:5, lambda), 4)              # same values from dpois()
 ```
 
 ```text
@@ -618,9 +618,9 @@ P(X \ge 5) = 1 - P(X \le 4) \approx 0.1847
 dpois(0, 3)                               # P(X = 0)
 ppois(2, 3)                               # P(X <= 2)
 ppois(4, 3, lower.tail = FALSE)           # P(X > 4) = P(X >= 5)
-qpois(0.95, 3)                            # F(x) >= 0.95인 가장 작은 x
+qpois(0.95, 3)                            # smallest x with F(x) >= 0.95
 set.seed(1)
-rpois(5, 3)                               # 5분 동안의 모의실험
+rpois(5, 3)                               # five simulated minutes
 ```
 
 ```text
@@ -720,14 +720,14 @@ P(X = 10) = 0.95^9 \times 0.05 \approx 0.0315, \qquad P(X \le 10) = 1 - 0.95^{10
 평균은 $1/0.05 = 20$개, 분산은 $0.95 / 0.05^2 = 380$이다. 무기억성에 따라 이미 5개를 검사해 모두 양품이었을 때 15개를 넘게 검사해야 할 확률은 처음부터 10개를 넘게 검사해야 할 확률과 같다: $P(X > 15 \mid X > 5) = P(X > 10) = 0.95^{10} \approx 0.5987$.
 
 ```r
-dgeom(10 - 1, 0.05)                       # P(X = 10): 실패 9번 뒤 성공
+dgeom(10 - 1, 0.05)                       # P(X = 10): 9 failures, then a success
 pgeom(10 - 1, 0.05)                       # P(X <= 10)
 pgeom(15 - 1, 0.05, lower.tail = FALSE) /
   pgeom(5 - 1, 0.05, lower.tail = FALSE)  # P(X > 15 | X > 5)
 pgeom(10 - 1, 0.05, lower.tail = FALSE)   # P(X > 10)
-qgeom(0.5, 0.05) + 1                      # 시행 횟수의 중앙값
+qgeom(0.5, 0.05) + 1                      # median number of trials
 set.seed(1)
-rgeom(5, 0.05) + 1                        # 시행 횟수 5개의 모의실험
+rgeom(5, 0.05) + 1                        # five simulated numbers of trials
 ```
 
 ```text
@@ -754,10 +754,10 @@ rgeom(5, 0.05) + 1                        # 시행 횟수 5개의 모의실험
 $X = x$가 되려면 다음 두 조건이 모두 성립해야 한다.
 
 ```text
-시행 번호 :  1   2   3   ...                              x-1    x
-결과      :  O   O   *   ...   O   *   O   ...   O   O     O     *
-            |<---- 처음 x-1번: 성공 r-1번, 실패 x-r번 ---->|   r번째 성공
-            (* = 성공, O = 실패, 처음 x-1번 안의 순서는 자유)
+Trial no. :  1   2   3   ...                              x-1    x
+Result    :  O   O   *   ...   O   *   O   ...   O   O     O     *
+            |<-- first x-1 trials: r-1 successes, x-r failures -->|  rth success
+            (* = success, O = failure, any order within the first x-1 trials)
 ```
 
 *그림 8. 음이항분포에서 X = x가 되는 결과의 구조, 마지막 x번째 시행이 r번째 성공*
@@ -814,12 +814,12 @@ P(X = 40) = \binom{39}{2} (0.05)^3 (0.95)^{37} = 741 \times 0.000125 \times 0.14
 ```
 
 ```r
-dnbinom(40 - 3, size = 3, prob = 0.05)    # P(X = 40): 세 번째 성공 전 실패 37번
+dnbinom(40 - 3, size = 3, prob = 0.05)    # P(X = 40): 37 failures before the 3rd success
 pnbinom(40 - 3, size = 3, prob = 0.05)    # P(X <= 40)
-1 - pbinom(2, 40, 0.05)                   # P(40개 중 불량품이 3개 이상)
-qnbinom(0.5, size = 3, prob = 0.05) + 3   # 시행 횟수의 중앙값
+1 - pbinom(2, 40, 0.05)                   # P(at least 3 defects among 40 items)
+qnbinom(0.5, size = 3, prob = 0.05) + 3   # median number of trials
 set.seed(1)
-rnbinom(5, size = 3, prob = 0.05) + 3     # 시행 횟수 5개의 모의실험
+rnbinom(5, size = 3, prob = 0.05) + 3     # five simulated numbers of trials
 ```
 
 ```text
@@ -865,7 +865,7 @@ P(X_1 = x_1, \dots, X_k = x_k) = \frac{n!}{x_1!\, x_2! \cdots x_k!}\, p_1^{x_1} 
 $k = 2$이면 $X_2 = n - X_1$이므로 이항분포가 된다. 예를 들어 주사위를 여섯 번 던져 여섯 눈이 한 번씩 나올 확률은 $\frac{6!}{1! \cdots 1!} (1/6)^6 = 720/46656 \approx 0.0154$이다. R에서는 `dmultinom()`으로 계산한다.
 
 ```r
-dmultinom(c(1, 1, 1, 1, 1, 1), prob = rep(1/6, 6))   # 여섯 번 던져 각 눈이 한 번씩
+dmultinom(c(1, 1, 1, 1, 1, 1), prob = rep(1/6, 6))   # each face once in six rolls
 factorial(6) / 6^6
 ```
 

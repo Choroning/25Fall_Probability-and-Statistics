@@ -232,12 +232,12 @@ Poisson 회귀와 로지스틱 회귀는 일반화 선형 모형의 한 종류�
 다음 코드는 R의 내장 자료로 로지스틱 회귀와 Cox 모형을 적합한다. `mtcars`의 `am`은 변속기 종류(0: 자동, 1: 수동), `wt`는 차의 무게(1,000파운드 단위)이고, `survival` 패키지의 `lung`은 진행성 폐암 환자의 생존 시간(`time`, 일), 사망 여부(`status`), 성별(`sex`, 1: 남성, 2: 여성)을 담은 자료이다.
 
 ```r
-logit_fit <- glm(am ~ wt, family = binomial, data = mtcars)  # 로지스틱 회귀
-round(coef(summary(logit_fit)), 4)                            # 계수표를 소수 넷째 자리로
-exp(coef(logit_fit)["wt"])                                    # 오즈비
+logit_fit <- glm(am ~ wt, family = binomial, data = mtcars)  # logistic regression
+round(coef(summary(logit_fit)), 4)                            # coefficient table to 4 decimals
+exp(coef(logit_fit)["wt"])                                    # odds ratio
 
-library(survival)                                             # Surv, coxph, lung을 제공한다
-coxph(Surv(time, status) ~ sex, data = lung)                  # Cox 비례위험 모형
+library(survival)                                             # provides Surv, coxph, lung
+coxph(Surv(time, status) ~ sex, data = lung)                  # Cox proportional hazards model
 ```
 
 실행 결과는 다음과 같다.
@@ -303,9 +303,9 @@ t = \frac{\text{두 표본평균의 차이}}{\text{그 차이의 표준오차}} 
 다음은 `mtcars`에서 자동 변속기 차(19대)와 수동 변속기 차(13대)의 연비(`mpg`, 갤런당 마일)를 비교하는 예이다. `factor()`는 0과 1로 된 `am`을 이름 있는 범주로 바꾸고, `tapply()`는 집단별 평균을 구한다.
 
 ```r
-mtcars$am_f <- factor(mtcars$am, labels = c("automatic", "manual"))  # 0, 1을 범주 이름으로
-tapply(mtcars$mpg, mtcars$am_f, mean)                                # 집단별 평균 연비
-t.test(mpg ~ am_f, data = mtcars)                                    # 기본값은 Welch t 검정
+mtcars$am_f <- factor(mtcars$am, labels = c("automatic", "manual"))  # 0, 1 to category names
+tapply(mtcars$mpg, mtcars$am_f, mean)                                # mean mpg by group
+t.test(mpg ~ am_f, data = mtcars)                                    # Welch t-test by default
 ```
 
 ```text
@@ -331,7 +331,7 @@ R의 `t.test()`는 `var.equal = TRUE`를 지정하지 않으면 Welch t 검정�
 **Wilcoxon 순위합 검정(Wilcoxon rank-sum test)** 은 두 독립 표본을 합쳐 순위를 매긴 뒤, 한 집단의 순위합이 우연으로 기대되는 값보다 크거나 작은지를 검정한다. 정규성 가정이 필요 없어 표본이 작거나 이상값이 있거나 분포가 치우친 자료에 쓰며, **Mann-Whitney U 검정**과 같은 검정이다. 짝지은 자료에는 **Wilcoxon 부호순위 검정(Wilcoxon signed-rank test)** 을 쓴다. 통계량의 계산과 한계는 8강 4절에서 다룬다.
 
 ```r
-wilcox.test(mpg ~ am_f, data = mtcars)   # 같은 자료에 Wilcoxon 순위합 검정
+wilcox.test(mpg ~ am_f, data = mtcars)   # Wilcoxon rank-sum test on the same data
 ```
 
 ```text
@@ -360,14 +360,14 @@ In wilcox.test.default(x = DATA[[1L]], y = DATA[[2L]], ...) :
 통계량으로 t 통계량을 쓰면 **순열 t 검정(permutation t-test)** 이라 한다. 분포에 대한 가정이 거의 없으면서도 t 검정과 같은 통계량을 쓸 수 있다는 장점이 있다. 다음 코드는 평균의 차이를 통계량으로 쓴다.
 
 ```r
-obs <- diff(tapply(mtcars$mpg, mtcars$am_f, mean))     # 관측된 평균 차이 (수동 빼기 자동)
-set.seed(1)                                            # 재현을 위해 난수 시드를 고정한다
-perm <- replicate(10000, {                             # 10,000번 반복한다
-  shuffled <- sample(mtcars$am_f)                      # 이름표를 무작위로 섞는다
-  diff(tapply(mtcars$mpg, shuffled, mean))             # 섞인 이름표로 평균 차이를 계산한다
+obs <- diff(tapply(mtcars$mpg, mtcars$am_f, mean))     # observed difference (manual minus automatic)
+set.seed(1)                                            # fix the random seed for reproducibility
+perm <- replicate(10000, {                             # repeat 10,000 times
+  shuffled <- sample(mtcars$am_f)                      # shuffle the labels at random
+  diff(tapply(mtcars$mpg, shuffled, mean))             # difference in means with shuffled labels
 })
 obs
-mean(abs(perm) >= abs(obs))                            # 양측 순열 p-value
+mean(abs(perm) >= abs(obs))                            # two-sided permutation p-value
 ```
 
 ```text
@@ -415,9 +415,9 @@ F = \frac{MSB}{MSW} = \frac{SSB/(k-1)}{SSW/(N-k)} \sim F_{k-1,\, N-k} \quad \tex
 R의 `PlantGrowth` 자료는 대조군(`ctrl`)과 두 처리군(`trt1`, `trt2`)에서 각 10개 식물의 건조 무게(`weight`)를 기록한 것이다.
 
 ```r
-tapply(PlantGrowth$weight, PlantGrowth$group, mean)   # 집단별 평균
-fit <- aov(weight ~ group, data = PlantGrowth)        # 일원배치 분산분석
-summary(fit)                                          # 분산분석표
+tapply(PlantGrowth$weight, PlantGrowth$group, mean)   # mean of each group
+fit <- aov(weight ~ group, data = PlantGrowth)        # one-way ANOVA
+summary(fit)                                          # ANOVA table
 ```
 
 ```text
@@ -438,9 +438,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 ```r
 fit <- aov(weight ~ group, data = PlantGrowth)
-shapiro.test(residuals(fit))$p.value                     # 잔차의 정규성 검정
-bartlett.test(weight ~ group, data = PlantGrowth)$p.value  # 등분산 검정
-TukeyHSD(fit)                                            # 모든 쌍의 비교
+shapiro.test(residuals(fit))$p.value                     # normality test of the residuals
+bartlett.test(weight ~ group, data = PlantGrowth)$p.value  # test of equal variances
+TukeyHSD(fit)                                            # comparison of all pairs
 ```
 
 ```text
@@ -496,9 +496,9 @@ D = 2\lbrace\ell(\text{포화 모형}) - \ell(\text{적합 모형})\rbrace
 R의 `InsectSprays` 자료는 여섯 종류의 살충제(`spray`, A\~F)를 각각 12개 구획에 뿌린 뒤 남은 곤충의 수(`count`)를 센 것이다. 개수 자료이므로 Poisson 회귀를 적합한다.
 
 ```r
-tapply(InsectSprays$count, InsectSprays$spray, mean)            # 살충제별 평균 곤충 수
-gfit <- glm(count ~ spray, family = poisson, data = InsectSprays) # 포아송 회귀
-anova(gfit, test = "Chisq")                                     # 이탈도 분석표
+tapply(InsectSprays$count, InsectSprays$spray, mean)            # mean insect count by spray
+gfit <- glm(count ~ spray, family = poisson, data = InsectSprays) # Poisson regression
+anova(gfit, test = "Chisq")                                     # analysis of deviance table
 ```
 
 ```text
@@ -617,9 +617,9 @@ b_1 = r\,\frac{s_y}{s_x}, \qquad b_0 = \bar{y} - b_1\bar{x}
 그림 5에 이 식을 적용하면 $b_1 = 0.86 \times 3/5 = 0.516 \approx 0.52$, $b_0 = 100 - 0.516 \times 100 = 48.4$로 화면의 $y = 48.40 + 0.52x$와 같다. 단순 선형 회귀의 **결정계수(coefficient of determination)** $R^2$은 $r^2$과 같다.
 
 ```r
-fit <- lm(dist ~ speed, data = cars)            # 제동 거리를 속도로 설명한다
-summary(fit)                                    # 계수, 검정, 결정계수
-predict(fit, newdata = data.frame(speed = 20))  # 속도 20 mph에서의 예측
+fit <- lm(dist ~ speed, data = cars)            # explain stopping distance by speed
+summary(fit)                                    # coefficients, tests, R-squared
+predict(fit, newdata = data.frame(speed = 20))  # prediction at 20 mph
 ```
 
 ```text
@@ -672,12 +672,12 @@ $O_{ij}$는 관측도수, $E_{ij}$는 기대도수이다. 관측도수가 기대
 R의 `Titanic` 자료에서 객실 등급(`Class`: 1등석, 2등석, 3등석, 승무원)과 생존 여부(`Survived`)의 4 × 2 분할표를 만들고 독립성을 검정한다. `margin.table()`은 4차원 표에서 지정한 두 변수(1번째와 4번째 차원)만 남기고 나머지를 합한다.
 
 ```r
-tab <- margin.table(Titanic, c(1, 4))   # 객실 등급 × 생존 여부
+tab <- margin.table(Titanic, c(1, 4))   # class × survival
 tab
-test <- chisq.test(tab)                 # 카이제곱 독립성 검정
+test <- chisq.test(tab)                 # chi-squared test of independence
 test
-round(test$expected, 1)                 # 기대도수
-round(test$residuals, 2)                # Pearson 잔차
+round(test$expected, 1)                 # expected counts
+round(test$residuals, 2)                # Pearson residuals
 ```
 
 ```text
@@ -750,10 +750,10 @@ P(X = 3) = \frac{\binom{4}{3}\binom{4}{1}}{\binom{8}{4}} = \frac{16}{70}, \qquad
 맛을 구별한다는 대립가설(단측) 아래의 유의확률은 3개 이상 맞힐 확률 $P(X \ge 3) = 17/70 \approx 0.2429$이다.
 
 ```r
-TeaTasting <- matrix(c(3, 1, 1, 3), nrow = 2,                 # 열 방향으로 채운다
+TeaTasting <- matrix(c(3, 1, 1, 3), nrow = 2,                 # filled column by column
                      dimnames = list(Guess = c("Milk", "Tea"),
                                      Truth = c("Milk", "Tea")))
-fisher.test(TeaTasting, alternative = "greater")               # 단측 Fisher 검정
+fisher.test(TeaTasting, alternative = "greater")               # one-sided Fisher test
 ```
 
 ```text
@@ -782,8 +782,8 @@ X^2_{\text{trend}} = \frac{\left\lbrace\sum_i x_i (y_i - n_i \bar{p})\right\rbra
 다음은 네 용량 단계에 각 20명을 배정하고 반응한 사람 수를 센 가상의 예이다.
 
 ```r
-responders <- c(2, 5, 9, 14)    # 용량 단계별 반응자 수
-patients   <- c(20, 20, 20, 20) # 용량 단계별 대상자 수
+responders <- c(2, 5, 9, 14)    # responders at each dose level
+patients   <- c(20, 20, 20, 20) # subjects at each dose level
 prop.trend.test(responders, patients)
 ```
 

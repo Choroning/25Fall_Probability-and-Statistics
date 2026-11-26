@@ -62,16 +62,16 @@ source("Coursework/HW03_Nonparametric-Tests-and-Multiple-Testing/Solution/Q1-2.R
 ## 2. 다섯 스크립트의 공통 부분
 
 ```r
-## 1. 기본 설정 및 데이터 불러오기
+## 1. Basic setup and loading the data
 setRepositories(ind = 1:7)
 
 ################################################################
-# 작업 경로 설정
+# Set the working directory
 WORK_DIR <- file.path(dirname(sys.frame(1)$ofile %||% "."), "../data")
 if (WORK_DIR != "") setwd(WORK_DIR)
 ################################################################
 
-# 데이터 로드
+# Load the data
 Q1_data <- read.table("Q1_Data.tsv",
                       header = TRUE,
                       sep = "\t",
@@ -181,8 +181,8 @@ W = 0.90093, p-value = 0.2574
 ```r
 t_res <- t.test(numCOVID ~ Job,
                 data = Q1_data,
-                alternative = "two.sided",   # 양측 검정
-                var.equal = TRUE)            # 등분산 가정
+                alternative = "two.sided",   # two-sided test
+                var.equal = TRUE)            # assume equal variances
 
 t_res
 ```
@@ -210,8 +210,8 @@ mean in group ComputerScientist      mean in group Statistician
 wil_res <- wilcox.test(numCOVID ~ Job,
                        data = Q1_data,
                        alternative = "two.sided",
-                       exact = FALSE,    # 표본수가 작을 때도 근사 사용
-                       correct = FALSE)  # continuity correction 끔(선택)
+                       exact = FALSE,    # use the approximation even when the sample size is small
+                       correct = FALSE)  # continuity correction off (optional)
 
 wil_res
 ```
@@ -252,9 +252,9 @@ Seo_obs <- abs(median_A - median_B)
 
 ```r
 values <- Q1_data$numCOVID
-n <- length(values)   # 18개
+n <- length(values)   # 18 values
 
-# 18개 중 9개를 고르는 모든 조합 생성 (각 열이 A그룹의 인덱스 집합)
+# Generate all combinations of 9 out of 18 (each column is the index set of group A)
 combs <- combn(n, n / 2)
 
 Seo_perm <- apply(combs, 2, function(idx_A) {
@@ -263,7 +263,7 @@ Seo_perm <- apply(combs, 2, function(idx_A) {
   abs(med_A - med_B)
 })
 
-# p-value 계산 (양측: 관측 Seo-Stat 이상인 경우의 비율)
+# Compute the p-value (two-sided: proportion of cases at least the observed Seo-Stat)
 p_value <- mean(Seo_perm >= Seo_obs - 1e-12)
 ```
 
@@ -271,7 +271,7 @@ p_value <- mean(Seo_perm >= Seo_obs - 1e-12)
 - `apply(행렬, 2, 함수)`는 함수를 열마다 적용한다. 함수 안에서 `values[idx_A]`는 A 집단, `values[-idx_A]`는 음수 인덱스로 그 위치를 뺀 나머지인 B 집단이다. 결과 `Seo_perm`은 48,620개 분할의 Seo 통계량 벡터, 즉 귀무분포이다.
 - `Seo_perm >= Seo_obs`는 논리 벡터이고, `mean()`은 `TRUE`를 1, `FALSE`를 0으로 세어 평균을 내므로 그 비율이 곧 유의확률이다. `- 1e-12`는 부동소수점 계산의 미세한 오차로 같은 값이 작게 계산되는 경우를 대비한 여유이다. 이 자료의 중앙값은 정수여서 오차가 생기지 않지만, 짝수 크기 집단의 중앙값처럼 평균을 내는 경우에 쓸모 있다.
 
-```text
+```text wide-ok
 Median ( ComputerScientist ) = 6 
 Median ( Statistician ) = 4 
 Observed Seo-Stat = 2 
@@ -296,7 +296,7 @@ and Select the Alternative hypothesis.
 
 ```r
 gene_cols <- grep("^Gene_", names(Q5_data), value = TRUE)
-length(gene_cols)        # 유전자 개수 확인용
+length(gene_cols)        # to check the number of genes
 
 gene_result <- data.frame(
   Gene         = gene_cols,
@@ -314,7 +314,7 @@ gene_result <- data.frame(
 alpha <- 0.01   # Significance level = 1%
 
 idx_cancer  <- Q5_data$Disease == "Cancer"
-idx_healthy <- Q5_data$Disease == "Healthy"   # normal-group에 해당
+idx_healthy <- Q5_data$Disease == "Healthy"   # corresponds to the normal group
 
 for (i in seq_along(gene_cols)) {
   gname <- gene_cols[i]
@@ -322,7 +322,7 @@ for (i in seq_along(gene_cols)) {
   x_cancer  <- Q5_data[idx_cancer,  gname]
   x_healthy <- Q5_data[idx_healthy, gname]
   
-  # Welch's two-sample t-test (var.equal = FALSE가 기본)
+  # Welch's two-sample t-test (var.equal = FALSE is the default)
   t_res <- t.test(x_cancer, x_healthy,
                   alternative = "two.sided")
   
@@ -375,7 +375,7 @@ for (i in seq_along(gene_cols)) {
   x_gene   <- Q5_data[, gname]
   x_height <- Q5_data$Height
   
-  # Pearson correlation test (양측)
+  # Pearson correlation test (two-sided)
   c_res <- cor.test(x_height, x_gene,
                     alternative = "two.sided",
                     method = "pearson")
@@ -408,7 +408,7 @@ Number of genes significantly associated with Height at 1% significance level: 1
 `Q7.R`은 Q5와 같은 반복문으로 1,274개의 유의확률을 다시 계산한 뒤(보정 전 315개), 다음과 같이 보정한다.
 
 ```r
-m <- nrow(gene_result)  # 총 가설 수 (1274개)
+m <- nrow(gene_result)  # total number of hypotheses (1274)
 
 gene_result$p_bonf <- p.adjust(gene_result$p_value, method = "bonferroni")
 gene_result$p_bh   <- p.adjust(gene_result$p_value, method = "BH")

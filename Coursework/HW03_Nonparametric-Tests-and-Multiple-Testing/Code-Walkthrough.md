@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Load tab-separated data with `read.table()` and explore distributions by group with `by()`, `boxplot()`, and `qqnorm()`
@@ -62,16 +62,16 @@ source("Coursework/HW03_Nonparametric-Tests-and-Multiple-Testing/Solution/Q1-2.R
 ## 2. The Common Part of the Five Scripts
 
 ```r
-## 1. 기본 설정 및 데이터 불러오기
+## 1. Basic setup and loading the data
 setRepositories(ind = 1:7)
 
 ################################################################
-# 작업 경로 설정
+# Set the working directory
 WORK_DIR <- file.path(dirname(sys.frame(1)$ofile %||% "."), "../data")
 if (WORK_DIR != "") setwd(WORK_DIR)
 ################################################################
 
-# 데이터 로드
+# Load the data
 Q1_data <- read.table("Q1_Data.tsv",
                       header = TRUE,
                       sep = "\t",
@@ -181,8 +181,8 @@ The points of the computer scientist group cluster at 3 and at 6 and 7, forming 
 ```r
 t_res <- t.test(numCOVID ~ Job,
                 data = Q1_data,
-                alternative = "two.sided",   # 양측 검정
-                var.equal = TRUE)            # 등분산 가정
+                alternative = "two.sided",   # two-sided test
+                var.equal = TRUE)            # assume equal variances
 
 t_res
 ```
@@ -210,8 +210,8 @@ The output shows, in order, the name of the test, the test statistic $t$, the de
 wil_res <- wilcox.test(numCOVID ~ Job,
                        data = Q1_data,
                        alternative = "two.sided",
-                       exact = FALSE,    # 표본수가 작을 때도 근사 사용
-                       correct = FALSE)  # continuity correction 끔(선택)
+                       exact = FALSE,    # use the approximation even when the sample size is small
+                       correct = FALSE)  # continuity correction off (optional)
 
 wil_res
 ```
@@ -252,9 +252,9 @@ Indexing with the logical vector `Q1_data$Job == group_A` extracts the observati
 
 ```r
 values <- Q1_data$numCOVID
-n <- length(values)   # 18개
+n <- length(values)   # 18 values
 
-# 18개 중 9개를 고르는 모든 조합 생성 (각 열이 A그룹의 인덱스 집합)
+# Generate all combinations of 9 out of 18 (each column is the index set of group A)
 combs <- combn(n, n / 2)
 
 Seo_perm <- apply(combs, 2, function(idx_A) {
@@ -263,7 +263,7 @@ Seo_perm <- apply(combs, 2, function(idx_A) {
   abs(med_A - med_B)
 })
 
-# p-value 계산 (양측: 관측 Seo-Stat 이상인 경우의 비율)
+# Compute the p-value (two-sided: proportion of cases at least the observed Seo-Stat)
 p_value <- mean(Seo_perm >= Seo_obs - 1e-12)
 ```
 
@@ -271,7 +271,7 @@ p_value <- mean(Seo_perm >= Seo_obs - 1e-12)
 - `apply(matrix, 2, function)` applies the function to each column. Inside the function, `values[idx_A]` is group A, and `values[-idx_A]`, a negative index that drops those positions, is the remainder, group B. The result `Seo_perm` is the vector of Seo statistics of the 48,620 splits, that is, the null distribution.
 - `Seo_perm >= Seo_obs` is a logical vector, and `mean()` counts `TRUE` as 1 and `FALSE` as 0, so the resulting proportion is the p-value itself. The `- 1e-12` is a margin for cases where floating-point error computes an equal value as slightly smaller. The medians of these data are integers, so no error arises, but it is useful when medians are averages, as for groups of even size.
 
-```text
+```text wide-ok
 Median ( ComputerScientist ) = 6 
 Median ( Statistician ) = 4 
 Observed Seo-Stat = 2 
@@ -296,7 +296,7 @@ Printing `table(Seo_perm)` shows the null distribution as 29,750 zeros, 14,590 o
 
 ```r
 gene_cols <- grep("^Gene_", names(Q5_data), value = TRUE)
-length(gene_cols)        # 유전자 개수 확인용
+length(gene_cols)        # to check the number of genes
 
 gene_result <- data.frame(
   Gene         = gene_cols,
@@ -314,7 +314,7 @@ gene_result <- data.frame(
 alpha <- 0.01   # Significance level = 1%
 
 idx_cancer  <- Q5_data$Disease == "Cancer"
-idx_healthy <- Q5_data$Disease == "Healthy"   # normal-group에 해당
+idx_healthy <- Q5_data$Disease == "Healthy"   # corresponds to the normal group
 
 for (i in seq_along(gene_cols)) {
   gname <- gene_cols[i]
@@ -322,7 +322,7 @@ for (i in seq_along(gene_cols)) {
   x_cancer  <- Q5_data[idx_cancer,  gname]
   x_healthy <- Q5_data[idx_healthy, gname]
   
-  # Welch's two-sample t-test (var.equal = FALSE가 기본)
+  # Welch's two-sample t-test (var.equal = FALSE is the default)
   t_res <- t.test(x_cancer, x_healthy,
                   alternative = "two.sided")
   
@@ -375,7 +375,7 @@ for (i in seq_along(gene_cols)) {
   x_gene   <- Q5_data[, gname]
   x_height <- Q5_data$Height
   
-  # Pearson correlation test (양측)
+  # Pearson correlation test (two-sided)
   c_res <- cor.test(x_height, x_gene,
                     alternative = "two.sided",
                     method = "pearson")
@@ -408,7 +408,7 @@ Number of genes significantly associated with Height at 1% significance level: 1
 `Q7.R` recomputes the 1,274 p-values with the same loop as Q5 (315 genes before correction) and then corrects them as follows.
 
 ```r
-m <- nrow(gene_result)  # 총 가설 수 (1274개)
+m <- nrow(gene_result)  # total number of hypotheses (1274)
 
 gene_result$p_bonf <- p.adjust(gene_result$p_value, method = "bonferroni")
 gene_result$p_bh   <- p.adjust(gene_result$p_value, method = "BH")

@@ -54,14 +54,14 @@ P(X \ge 15) = \sum_{x=15}^{20} \frac{1}{20} = \frac{6}{20} = 0.3
 **코드:**
 
 ```r
-x  <- 1:20                         # 공에 적힌 번호
+x  <- 1:20                         # numbers on the balls
 fx <- rep(1/20, 20)                # f(x) = 1/20
 EX  <- sum(x * fx)
 VX  <- sum(x^2 * fx) - EX^2
 cat("E(X) =", EX, " Var(X) =", VX, " D(X) =", round(sqrt(VX), 4), "\n")
 cat("formula:", (20 + 1) / 2, (20 + 1) * (20 - 1) / 12, "\n")
-sum(x >= 15) / length(x)           # 개수를 세어 구한 P(X >= 15)
-sum(fx[x >= 15])                   # 확률질량함수를 더해 구한 P(X >= 15)
+sum(x >= 15) / length(x)           # P(X >= 15) by counting
+sum(fx[x >= 15])                   # P(X >= 15) by summing the PMF
 ```
 
 - `x`는 가능한 값 1, ..., 20이고 `fx`는 각 값의 확률 $1/20$을 20번 반복한 벡터이다.
@@ -114,9 +114,9 @@ x <- 0:n
 
 fx1 <- list()
 for (i in 1:3) {
-  fx1[[i]] <- dbinom(x, n, p[i])   # B(10, p[i])의 확률질량함수
+  fx1[[i]] <- dbinom(x, n, p[i])   # PMF of B(10, p[i])
 }
-print(sapply(fx1, sum))            # 각 확률질량함수의 합은 1
+print(sapply(fx1, sum))            # each PMF sums to 1
 
 tab <- sapply(fx1, round, 4)
 dimnames(tab) <- list(x = x, p = p)
@@ -210,7 +210,7 @@ P(X \ge 3) &= 1 - P(X \le 2) = 1 - [f(0) + f(1) + f(2)] \\
 
 ```r
 x  <- 0:20
-fx <- dbinom(x, 20, 0.03)          # B(20, 0.03)의 확률질량함수
+fx <- dbinom(x, 20, 0.03)          # PMF of B(20, 0.03)
 EX <- sum(x * fx)
 VX <- sum(x^2 * fx) - EX^2
 cat("E(X) =", EX, " Var(X) =", VX, "\n")
@@ -218,8 +218,8 @@ print(round(fx[1:6], 4))           # f(0), ..., f(5)
 
 dbinom(0:2, 20, 0.03)              # P(X = 0), P(X = 1), P(X = 2)
 dbinom(2, 20, 0.03)                # P(X = 2)
-1 - sum(dbinom(0:2, 20, 0.03))     # P(X >= 3), 방법 1
-pbinom(2, 20, 0.03, lower.tail = FALSE)   # P(X > 2) = P(X >= 3), 방법 2
+1 - sum(dbinom(0:2, 20, 0.03))     # P(X >= 3), method 1
+pbinom(2, 20, 0.03, lower.tail = FALSE)   # P(X > 2) = P(X >= 3), method 2
 ```
 
 - `dbinom(x, 20, 0.03)`은 $x = 0, \dots, 20$의 확률 전체이고, 이로부터 기댓값과 분산을 계산한다. `fx[1:6]`은 $f(0), \dots, f(5)$이다(R의 인덱스는 1부터 시작하므로 `fx[1]`이 $f(0)$이다).
@@ -269,14 +269,14 @@ X \sim HG(10, 50, 40):&\quad f(x) = \binom{40}{x}\binom{10}{10 - x} \Big/ \binom
 **코드:**
 
 ```r
-N <- 50                            # 모집단 크기
-S <- c(10, 25, 40)                 # 세 모집단의 성공 개체 수
-n <- 10                            # 표본 크기
+N <- 50                            # population size
+S <- c(10, 25, 40)                 # numbers of successes in the three populations
+n <- 10                            # sample size
 x <- 0:n
 
 fx2 <- list()
 for (i in 1:3) {
-  fx2[[i]] <- dhyper(x, S[i], N - S[i], n)   # HG(10, 50, S[i])의 확률질량함수
+  fx2[[i]] <- dhyper(x, S[i], N - S[i], n)   # PMF of HG(10, 50, S[i])
 }
 print(sapply(fx2, sum))
 
@@ -360,17 +360,17 @@ f(3) = \frac{\dbinom{50}{3}\dbinom{950}{27}}{\dbinom{1000}{30}} \approx 0.1277, 
 **코드:**
 
 ```r
-x  <- 0:30                         # 지지집합: 0, 1, ..., 30
-fx <- dhyper(x, 50, 950, 30)       # 불량품 50개, 양품 950개, 표본 30개
+x  <- 0:30                         # support: 0, 1, ..., 30
+fx <- dhyper(x, 50, 950, 30)       # 50 defective, 950 good, sample of 30
 EX <- sum(x * fx)
 VX <- sum(x^2 * fx) - EX^2
 cat("E(X) =", EX, " Var(X) =", round(VX, 4), "\n")
 cat("formula: ", 30 * 0.05, round(30 * 0.05 * 0.95 * (1000 - 30) / (1000 - 1), 4), "\n")
 
 dhyper(0:3, 50, 950, 30)           # P(X = 0), ..., P(X = 3)
-sum(dhyper(0:3, 50, 950, 30))      # P(X <= 3), 방법 1
-phyper(3, 50, 950, 30)             # P(X <= 3), 방법 2
-round(dbinom(0:3, 30, 0.05), 4)    # 이항분포 B(30, 0.05)로의 근사
+sum(dhyper(0:3, 50, 950, 30))      # P(X <= 3), method 1
+phyper(3, 50, 950, 30)             # P(X <= 3), method 2
+round(dbinom(0:3, 30, 0.05), 4)    # binomial approximation B(30, 0.05)
 round(pbinom(3, 30, 0.05), 4)
 ```
 
@@ -413,14 +413,14 @@ Poisson 분포의 기댓값과 분산은 모두 $\lambda$이므로 각각 2, 5, 
 **코드:**
 
 ```r
-L <- c(2, 5, 8)                    # 단위당 평균 발생 수
+L <- c(2, 5, 8)                    # average numbers of occurrences per unit
 x <- 0:30
 
 fx3 <- list()
 for (i in 1:3) {
-  fx3[[i]] <- dpois(x, L[i])       # x = 0, ..., 30에서 Poi(L[i])의 확률질량함수
+  fx3[[i]] <- dpois(x, L[i])       # PMF of Poi(L[i]) for x = 0, ..., 30
 }
-print(sapply(fx3, sum))            # 거의 1 (30 초과의 꼬리는 잘림)
+print(sapply(fx3, sum))            # almost 1 (the tail beyond 30 is cut off)
 
 for (i in 1:3) {
   EX <- sum(x * fx3[[i]])
@@ -430,7 +430,7 @@ for (i in 1:3) {
 }
 print(round(sapply(fx3, function(f) f[1:13]), 4))
 
-# HG(10, 50, r), B(10, p)와 비교 (10p = lambda)
+# Comparison with HG(10, 50, r) and B(10, p), where 10p = lambda
 N <- 50; S <- c(10, 25, 40); n <- 10; p <- S / N
 x <- 0:10
 for (i in 1:3) {
@@ -518,14 +518,14 @@ P(X \ge 3) = 1 - P(X \le 2) = 1 - e^{-1.5} \times \Big(1 + 1.5 + \frac{1.5^2}{2}
 
 ```r
 x  <- 0:100
-fx <- dpois(x, 1.5)                # Poi(1.5)의 확률질량함수, 100에서 자름
+fx <- dpois(x, 1.5)                # PMF of Poi(1.5), truncated at 100
 EX <- sum(x * fx)
 VX <- sum(x^2 * fx) - EX^2
 cat("E(X) =", round(EX, 4), " Var(X) =", round(VX, 4), "\n")
 round(dpois(0:3, 1.5), 4)          # f(0), f(1), f(2), f(3)
 dpois(2, 1.5)                      # P(X = 2)
-1 - sum(dpois(0:2, 1.5))           # P(X >= 3), 방법 1
-ppois(2, 1.5, lower.tail = FALSE)  # P(X > 2) = P(X >= 3), 방법 2
+1 - sum(dpois(0:2, 1.5))           # P(X >= 3), method 1
+ppois(2, 1.5, lower.tail = FALSE)  # P(X > 2) = P(X >= 3), method 2
 ```
 
 - `dpois(x, 1.5)`로 $x = 0, \dots, 100$의 확률을 구해 기댓값과 분산을 확인한다. 100을 넘는 값의 확률은 무시할 수 있을 만큼 작다.
@@ -565,11 +565,11 @@ G(0.1): f(x) = 0.1 \times 0.9^{x - 1}, \qquad G(0.3): f(x) = 0.3 \times 0.7^{x -
 
 ```r
 p <- c(0.1, 0.3, 0.5)
-x <- 1:200                         # 시행 횟수 (지지집합은 1, 2, ...)
+x <- 1:200                         # numbers of trials (support is 1, 2, ...)
 
 fx4 <- list()
 for (i in 1:3) {
-  fx4[[i]] <- dgeom(x - 1, p[i])   # dgeom은 실패 수를 세므로 1만큼 옮긴다
+  fx4[[i]] <- dgeom(x - 1, p[i])   # dgeom counts failures, so shift by 1
 }
 print(sapply(fx4, sum))
 
@@ -640,14 +640,14 @@ F(3) = 1 - q^3 = 1 - \Big(\frac{5}{6}\Big)^3 = 1 - \frac{125}{216} = \frac{91}{2
 
 ```r
 x  <- 1:500
-fx <- dgeom(x - 1, 1/6)            # X = 처음 6이 나올 때까지 던진 횟수
+fx <- dgeom(x - 1, 1/6)            # X = number of rolls until the first 6
 EX <- sum(x * fx)
 VX <- sum(x^2 * fx) - EX^2
 cat("E(X) =", round(EX, 4), " Var(X) =", round(VX, 4), "\n")
 round(dgeom(0:2, 1/6), 4)          # P(X = 1), P(X = 2), P(X = 3)
-sum(dgeom(0:2, 1/6))               # P(X <= 3), 방법 1
-pgeom(2, 1/6)                      # P(X <= 3) = P(실패 2번 이하), 방법 2
-1 - (5/6)^3                        # 닫힌 식 91/216
+sum(dgeom(0:2, 1/6))               # P(X <= 3), method 1
+pgeom(2, 1/6)                      # P(X <= 3) = P(at most 2 failures), method 2
+1 - (5/6)^3                        # closed form 91/216
 ```
 
 - `dgeom(0:2, 1/6)`은 실패 0, 1, 2번 뒤에 성공할 확률, 즉 $P(X = 1)$, $P(X = 2)$, $P(X = 3)$이다.
@@ -691,12 +691,12 @@ $r = 1$이면 $\binom{x - 1}{0} = 1$이므로 기하분포 $G(0.4)$와 같다. �
 
 ```r
 ps <- 0.4
-r  <- c(1, 2, 4)                   # 필요한 성공 횟수
-xr <- 1:100                        # 시행 횟수
+r  <- c(1, 2, 4)                   # required numbers of successes
+xr <- 1:100                        # numbers of trials
 
 fx5 <- list()
 for (i in 1:3) {
-  fx5[[i]] <- dnbinom(xr - r[i], r[i], ps)   # dnbinom은 실패 수를 세므로 x - r을 넘긴다
+  fx5[[i]] <- dnbinom(xr - r[i], r[i], ps)   # dnbinom counts failures, so pass x - r
 }
 print(sapply(fx5, sum))
 
@@ -708,7 +708,7 @@ for (i in 1:3) {
       " mode =", xr[which.max(fx5[[i]])], "\n")
 }
 print(round(sapply(fx5, function(f) f[1:8]), 4))
-all.equal(fx5[[1]], dgeom(xr - 1, ps))       # NB(0.4, 1)은 G(0.4)이다
+all.equal(fx5[[1]], dgeom(xr - 1, ps))       # NB(0.4, 1) is G(0.4)
 ```
 
 - R의 `dnbinom(y, size, prob)`은 `size`번째 성공 전까지의 **실패 횟수** $y$의 확률이다. 시행 횟수가 `xr`이면 실패 횟수는 `xr - r[i]`이므로 그 값을 넘긴다. `xr < r[i]`이면 `xr - r[i]`가 음수이므로 확률 0이 나오며, 이는 지지집합 밖이라는 뜻이다.
@@ -769,16 +769,16 @@ f(10) = \binom{10 - 1}{2} (0.1)^3 (0.9)^{10 - 3} = 36 \times 0.001 \times 0.4783
 **코드:**
 
 ```r
-x  <- 3:500                        # 프로젝트 수 (지지집합은 r = 3부터)
+x  <- 3:500                        # numbers of projects (support starts at r = 3)
 ps <- 0.1
 r  <- 3
-fx <- dnbinom(x - r, r, ps)        # NB(0.1, 3)의 확률질량함수
+fx <- dnbinom(x - r, r, ps)        # PMF of NB(0.1, 3)
 EX <- sum(x * fx)
 VX <- sum(x^2 * fx) - EX^2
 cat("sum =", round(sum(fx), 6), " E(X) =", round(EX, 4), " Var(X) =", round(VX, 4), "\n")
-dnbinom(10 - r, r, ps)             # P(X = 10): 10번째 프로젝트에서 세 번째 인기곡
-choose(9, 2) * 0.1^3 * 0.9^7       # 공식으로 구한 같은 값
-dgeom(10 - 1, ps)                  # 비교: P(첫 인기곡이 10번째 프로젝트)
+dnbinom(10 - r, r, ps)             # P(X = 10): third hit on the 10th project
+choose(9, 2) * 0.1^3 * 0.9^7       # same value from the formula
+dgeom(10 - 1, ps)                  # P(first hit on the 10th project), for comparison
 pnbinom(30 - r, r, ps)             # P(X <= 30)
 ```
 

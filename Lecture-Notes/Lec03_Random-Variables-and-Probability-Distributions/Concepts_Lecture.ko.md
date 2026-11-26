@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-17
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 확률변수를 표본공간에서 실수로 가는 함수로 정의하고, 이산확률변수와 연속확률변수를 구분할 수 있다
@@ -258,9 +258,9 @@ P(0 < X \le 2) = P(X = 1) + P(X = 2) = F(2) - F(0) = \frac{7}{8} - \frac{1}{8} =
 
 ```r
 S <- expand.grid(toss1 = c("H", "T"), toss2 = c("H", "T"), toss3 = c("H", "T"))
-X <- apply(S, 1, function(s) sum(s == "H"))   # 각 결과의 앞면 개수
-pX <- table(X) / nrow(S)                       # 확률질량함수
-FX <- cumsum(pX)                               # 누적분포함수 F(0), ..., F(3)
+X <- apply(S, 1, function(s) sum(s == "H"))   # number of heads in each outcome
+pX <- table(X) / nrow(S)                       # probability mass function
+FX <- cumsum(pX)                               # CDF values F(0), ..., F(3)
 pX
 FX
 ```

@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **최종 수정일:** 2026-11-04
+> **최종 수정일:** 2026-11-27
 
 ---
 
@@ -48,24 +48,24 @@ f(0) = \frac{1}{8}, \quad f(1) = \frac{3}{8}, \quad f(2) = \frac{3}{8}, \quad f(
 **코드:**
 
 ```r
-# 동전을 times번 던지는 시행의 표본공간 (결과 하나가 한 행)
+# Sample space of tossing a coin `times` times (one row per outcome)
 tosscoin2 <- function(times) {
   S <- expand.grid(rep(list(c("H", "T")), times), KEEP.OUT.ATTRS = FALSE)
   names(S) <- paste0("toss", 1:times)
   S
 }
 
-S <- tosscoin2(3)                 # 같은 확률의 결과 8개
+S <- tosscoin2(3)                 # 8 equally likely outcomes
 print(S)
 
 countH <- function(x) {
-  sum(x == "H")                   # 한 결과에 들어 있는 앞면의 수
+  sum(x == "H")                   # number of heads in one outcome
 }
 
-X <- apply(S, 1, countH)          # 결과마다의 X 값
+X <- apply(S, 1, countH)          # value of X for each outcome
 print(X)
 
-px <- table(X) / nrow(S)          # 상대도수 = 확률
+px <- table(X) / nrow(S)          # relative frequencies = probabilities
 print(px)
 print(sum(px))
 
@@ -130,7 +130,7 @@ E(X) = 4 \cdot \frac{7}{2} = 14, \qquad \mathrm{Var}(X) = 4 \cdot \frac{35}{12} 
 **코드:**
 
 ```r
-# 주사위를 times번 던지는 시행의 표본공간 (결과 하나가 한 행)
+# Sample space of rolling a die `times` times (one row per outcome)
 rolldie2 <- function(times, nsides = 6) {
   S <- expand.grid(rep(list(1:nsides), times), KEEP.OUT.ATTRS = FALSE)
   names(S) <- paste0("die", 1:times)
@@ -138,19 +138,19 @@ rolldie2 <- function(times, nsides = 6) {
 }
 
 nTimes <- 4
-S <- rolldie2(nTimes)              # 결과 6^4 = 1296개
+S <- rolldie2(nTimes)              # 6^4 = 1296 outcomes
 N <- nrow(S)
-X <- apply(S, 1, sum)              # 네 눈의 합
-X.freq <- table(X)                 # 합마다의 결과 수
+X <- apply(S, 1, sum)              # sum of the four numbers
+X.freq <- table(X)                 # number of outcomes for each sum
 print(addmargins(X.freq))
-X.prob <- X.freq / length(X)       # 확률
+X.prob <- X.freq / length(X)       # probabilities
 print(round(addmargins(X.prob), 4))
 
-X.val <- as.numeric(names(X.freq)) # 값 4, 5, ..., 24
+X.val <- as.numeric(names(X.freq)) # values 4, 5, ..., 24
 EX  <- sum(X.val * X.prob)         # E(X)
 EX2 <- sum(X.val^2 * X.prob)       # E(X^2)
 VX  <- EX2 - EX^2                  # Var(X)
-DX  <- sqrt(VX)                    # 표준편차
+DX  <- sqrt(VX)                    # standard deviation
 cat("N =", N, " E(X) =", EX, " Var(X) =", VX, " D(X) =", round(DX, 4), "\n")
 
 Xmin <- min(X.val)
@@ -158,7 +158,7 @@ Xmax <- max(X.val)
 plot(X.prob, type = "h", col = "red", lwd = 4,
      main = paste0("Probability Distribution of the Sum of ", nTimes, " Dice"),
      ylim = c(0, max(X.prob) + 0.01))
-fitnorm <- function(x) dnorm(x, EX, DX)       # 평균과 표준편차가 같은 정규분포 곡선
+fitnorm <- function(x) dnorm(x, EX, DX)       # normal curve with the same mean and SD
 curve(fitnorm, Xmin, Xmax, add = TRUE, col = 4)
 text(Xmin:Xmax, X.prob, labels = X.freq, pos = 3, col = 4, cex = 1)
 legend("topright", c(paste("S-S.Size =", N), paste("E(X) =", EX),
@@ -234,22 +234,22 @@ E(X) = \frac{0 \cdot 1 + 1 \cdot 3 + 2 \cdot 3 + 3 \cdot 1}{8} = \frac{12}{8} = 
 **코드:**
 
 ```r
-xv <- 0:3                          # 가능한 뒷면의 수
-xp <- choose(3, 0:3)               # 값마다의 결과 수: 1 3 3 1
+xv <- 0:3                          # possible numbers of tails
+xp <- choose(3, 0:3)               # number of outcomes for each value: 1 3 3 1
 if (sum(xp) > 1) {
-  xp <- xp / sum(xp)               # 개수를 확률로 바꾼다
+  xp <- xp / sum(xp)               # counts -> probabilities
 }
 print(xp)
 
-xcdf <- c(0, cumsum(xp))           # 0 바로 왼쪽의 F, 이어서 F(0), F(1), F(2), F(3)
+xcdf <- c(0, cumsum(xp))           # F just left of 0, then F(0), F(1), F(2), F(3)
 print(xcdf)
-sf <- stepfun(xv, xcdf)            # 오른쪽 연속인 계단함수 F(x)
+sf <- stepfun(xv, xcdf)            # right-continuous step function F(x)
 print(sf(c(-1, 0, 0.5, 1, 1.5, 2, 3, 4)))
 
 plot(sf, verticals = FALSE, pch = 19, lwd = 2, cex = 1.2,
      col = 2, xlab = "x", ylab = "F(x)")
 grid(col = 3)
-points(xv, xcdf[-length(xcdf)], col = 2, cex = 1)       # 왼쪽 극한 위치의 빈 원
+points(xv, xcdf[-length(xcdf)], col = 2, cex = 1)       # open circles at the left limits
 text(xv, xcdf[-1], labels = round(xcdf[-1], 3), cex = 1,
      col = 4, pos = 2)
 
@@ -349,25 +349,25 @@ rolldie2 <- function(times, nsides = 6) {
   S
 }
 
-S <- rolldie2(2)                   # 결과 36개
+S <- rolldie2(2)                   # 36 outcomes
 N <- nrow(S)
-X <- apply(S, 1, max)              # 큰 눈
-Y <- apply(S, 1, min)              # 작은 눈
+X <- apply(S, 1, max)              # larger number
+Y <- apply(S, 1, min)              # smaller number
 
-tXY <- table(X, Y)                 # 결합빈도표 n(x, y)
-print(addmargins(tXY))             # 주변합 포함
-pXY <- tXY / N                     # 결합확률질량함수 f(x, y)
+tXY <- table(X, Y)                 # joint frequency table n(x, y)
+print(addmargins(tXY))             # with marginal sums
+pXY <- tXY / N                     # joint PMF f(x, y)
 print(round(addmargins(pXY), 4))
 
-pX <- rowSums(pXY)                 # X의 주변확률질량함수
-pY <- colSums(pXY)                 # Y의 주변확률질량함수
-print(pX * 36)                     # 분모 36에 대한 분자
+pX <- rowSums(pXY)                 # marginal PMF of X
+pY <- colSums(pXY)                 # marginal PMF of Y
+print(pX * 36)                     # numerators over 36
 print(pY * 36)
-all(abs(pXY - outer(pX, pY)) < 1e-12)   # X와 Y가 독립일 때만 TRUE
+all(abs(pXY - outer(pX, pY)) < 1e-12)   # TRUE only if X and Y are independent
 
-xy  <- expand.grid(x = 1:6, y = 1:6)          # 모든 (x, y) 칸, x가 가장 빨리 바뀐다
-fxy <- as.vector(pXY)                          # 같은 순서의 f(x, y)
-pos <- fxy > 0                                 # 확률이 0보다 큰 칸
+xy  <- expand.grid(x = 1:6, y = 1:6)          # all (x, y) cells, x varies fastest
+fxy <- as.vector(pXY)                          # f(x, y) in the same order
+pos <- fxy > 0                                 # cells with positive probability
 plot(xy$x[pos], xy$y[pos], cex = 60 * fxy[pos], pch = 19, col = "steelblue",
      xlim = c(0.5, 6.5), ylim = c(0.5, 6.5), xlab = "x (maximum)", ylab = "y (minimum)",
      main = "Joint PMF of X and Y")
@@ -463,12 +463,12 @@ tosscoin2 <- function(times) {
 }
 
 S <- tosscoin2(3)
-nH <- apply(S, 1, function(x) sum(x == "H"))   # 앞면의 수
-nT <- 3 - nH                                     # 뒷면의 수
-X <- 100 * (nH - nT)                             # 원 단위의 이익
+nH <- apply(S, 1, function(x) sum(x == "H"))   # number of heads
+nT <- 3 - nH                                     # number of tails
+X <- 100 * (nH - nT)                             # profit in won
 print(data.frame(S, nH, nT, X))
 
-px <- table(X) / nrow(S)                         # X의 확률질량함수
+px <- table(X) / nrow(S)                         # PMF of X
 print(px)
 xv <- as.numeric(names(px))
 EX  <- sum(xv * px)
@@ -524,7 +524,7 @@ $1^2 + \cdots + 6^2 = 1 + 4 + 9 + 16 + 25 + 36 = 91$이고, $\frac{91}{6} - \fra
 **코드:**
 
 ```r
-x  <- 1:6                          # 주사위의 눈
+x  <- 1:6                          # faces of a die
 fx <- rep(1/6, 6)                  # f(x) = 1/6
 EX  <- sum(x * fx)                 # 7/2
 EX2 <- sum(x^2 * fx)               # 91/6
@@ -580,7 +580,7 @@ E(Y^2) = \frac{90{,}000 + 40{,}000 + 10{,}000 + 0 + 10{,}000 + 40{,}000}{6} = \f
 ```r
 x  <- 1:6
 fx <- rep(1/6, 6)
-y  <- 100 * x - 400                # Y = 100X - 400의 값
+y  <- 100 * x - 400                # values of Y = 100X - 400
 print(y)
 EY  <- sum(y * fx)
 VY  <- sum(y^2 * fx) - EY^2
