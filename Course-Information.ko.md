@@ -2,7 +2,7 @@
 
 [레포지토리 안내](README.ko.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **최종 수정일:** 2026-11-24
+> **최종 수정일:** 2026-12-08
 
 ## 목차
 
@@ -106,19 +106,6 @@
 | 14주차 | 12/1, 12/3 | 단순 선형 회귀와 상관, R 프로그래밍을 이용한 사례 연구 VI | Chap7.StatisticalAnalysisSummary<br>HW3 |
 | 15주차 | 12/8, 12/10 | 비모수 통계 분석, R 프로그래밍을 이용한 사례 연구 VII | Chap8.NonparametricTest |
 | 16주차 | 12/15, 12/17 | 기말고사 | 기말고사 |
-
-- 계획된 주제는 강의계획서의 주별 학습 내용을 따릅니다. 강의계획서는 학기 후반부의 계획이 학생의 학습 성취도에 따라 줄어들 수 있다고 밝혔습니다.
-- 강의자료의 장 번호와 강의 노트의 번호는 같습니다.
-  - `Chap1.WarmUp_R_Programming`: [Lec01](Lecture-Notes/Lec01_Introduction-to-R-Programming/Concepts_Lecture.ko.md)
-  - `Chap2.Probability Theory`: [Lec02](Lecture-Notes/Lec02_Probability-Theory/Concepts_Lecture.ko.md)
-  - `Chap3.RandomVariable`: [Lec03](Lecture-Notes/Lec03_Random-Variables-and-Probability-Distributions/Concepts_Lecture.ko.md)
-  - `Chap4.DiscreteRV`: [Lec04](Lecture-Notes/Lec04_Discrete-Random-Variables/Concepts_Lecture.ko.md)
-  - `Chap5.ContinuousRV_NormalDistribution`: [Lec05](Lecture-Notes/Lec05_Continuous-Random-Variables-and-Normal-Distribution/Concepts_Lecture.ko.md)
-  - `Chap6.HypothesisTest`: [Lec06](Lecture-Notes/Lec06_Hypothesis-Testing/Concepts_Lecture.ko.md)
-  - `Chap7.StatisticalAnalysisSummary`: [Lec07](Lecture-Notes/Lec07_Statistical-Analysis/Concepts_Lecture.ko.md)
-  - `Chap8.NonparametricTest`: [Lec08](Lecture-Notes/Lec08_Nonparametric-Approaches/Concepts_Lecture.ko.md)
-- 2주차(9/8) 수업의 R 실습 코드는 [`Coursework` 색인](Coursework/README.ko.md)에 있습니다.
-- HW1은 R 코드 없이 손으로 푸는 확률과 확률변수 문제였고, HW2와 HW3은 실제 데이터를 R로 분석하는 과제였습니다. 세 과제의 안내문, 풀이와 해설도 `Coursework` 색인에 있습니다.
 
 ---
 

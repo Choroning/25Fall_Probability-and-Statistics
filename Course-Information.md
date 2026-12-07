@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-11-24
+> **Last Updated:** 2026-12-08
 
 ## Table of Contents
 
@@ -106,19 +106,6 @@
 | W14 | 12/1, 12/3 | Simple linear regression and correlation, case study through R programming VI | Chap7.StatisticalAnalysisSummary<br>HW3 |
 | W15 | 12/8, 12/10 | Nonparametric statistical analysis, case study through R programming VII | Chap8.NonparametricTest |
 | W16 | 12/15, 12/17 | Final exam | Final exam |
-
-- The planned topics follow the weekly study contents of the syllabus. The syllabus states that the plan for the second half of the semester could be shortened depending on the students' learning achievement.
-- The chapter numbers of the lecture decks are the same as the numbers of the lecture notes.
-  - `Chap1.WarmUp_R_Programming`: [Lec01](Lecture-Notes/Lec01_Introduction-to-R-Programming/Concepts_Lecture.md)
-  - `Chap2.Probability Theory`: [Lec02](Lecture-Notes/Lec02_Probability-Theory/Concepts_Lecture.md)
-  - `Chap3.RandomVariable`: [Lec03](Lecture-Notes/Lec03_Random-Variables-and-Probability-Distributions/Concepts_Lecture.md)
-  - `Chap4.DiscreteRV`: [Lec04](Lecture-Notes/Lec04_Discrete-Random-Variables/Concepts_Lecture.md)
-  - `Chap5.ContinuousRV_NormalDistribution`: [Lec05](Lecture-Notes/Lec05_Continuous-Random-Variables-and-Normal-Distribution/Concepts_Lecture.md)
-  - `Chap6.HypothesisTest`: [Lec06](Lecture-Notes/Lec06_Hypothesis-Testing/Concepts_Lecture.md)
-  - `Chap7.StatisticalAnalysisSummary`: [Lec07](Lecture-Notes/Lec07_Statistical-Analysis/Concepts_Lecture.md)
-  - `Chap8.NonparametricTest`: [Lec08](Lecture-Notes/Lec08_Nonparametric-Approaches/Concepts_Lecture.md)
-- The R practice code of the week 2 class (9/8) is in the [`Coursework` index](Coursework/README.md).
-- HW1 was a set of probability and random variable problems solved by hand without R code, and HW2 and HW3 were assignments analyzing real data with R. The handouts, solutions, and explanations of the three assignments are also in the `Coursework` index.
 
 ---
 
