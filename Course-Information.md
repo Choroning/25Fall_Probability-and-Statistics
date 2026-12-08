@@ -6,7 +6,7 @@
 
 ## Table of Contents
 
-- [1. Instructor, Teaching Assistant, and Research Lab](#1-instructor-teaching-assistant-and-research-lab)
+- [1. Instructor and Research Lab](#1-instructor-and-research-lab)
 - [2. Schedule and Class Format](#2-schedule-and-class-format)
 - [3. Assessment](#3-assessment)
 - [4. Course Policies](#4-course-policies)
@@ -17,12 +17,10 @@
 
 <br>
 
-## 1. Instructor, Teaching Assistant, and Research Lab
+## 1. Instructor and Research Lab
 
-- **Instructor:** Prof. Minseok Seo, Department of Computer Science and Software Engineering
-- **Office:** Room 7-326A
-- **Office Hours:** Monday 13:00 ~ 14:50, Tuesday 15:00 ~ 17:00, Wednesday 13:00 ~ 17:00
-- **Teaching Assistant:** Runs the R code submitted for the assignments.
+- **Instructor:** Prof. Minseok Seo
+- **Office Hours:** Monday 13:00 ~ 14:50, Tuesday 15:00 ~ 17:00, and Wednesday 13:00 ~ 17:00, in the instructor's office, Room 7-326A.
 
 ---
 
@@ -30,25 +28,16 @@
 
 ## 2. Schedule and Class Format
 
-- **Credits (Hours):** 3 (3)
-- **Intended For:** Second-year students (major required)
-- **Language of Instruction:** English
+- **Course Description:** An elementary introduction to probability and statistics for computer scientists that covers the theory of statistical techniques for dealing with data produced in various places. Students learn the concepts of statistics from probability to data analysis and implement the theory learned in the lectures directly in R (a statistical programming language) to apply it to real applications.
+- **Course Type:** Major required
+- **Department:** Department of Computer Science and Software Engineering
+- **Intended For:** Second-year students
+- **Prerequisites:** High school level mathematics is required, and any programming language (C, C++, C#, Java, Python, R, SAS, etc.) is helpful.
+- **Credits:** 3 credits (3 hours per week)
 - **Class Times:** Monday period 4 (12:00 ~ 13:00), Wednesday periods 5-6 (13:00 ~ 14:50)
-- **Classroom:** Room 7-315 (Mon, Wed)
-- **Class Format:** Lectures, discussions, practice, individual activities, quizzes, and Q&A.
-- **Course Description:** An elementary introduction to probability and statistics for computer scientists. Learning the concepts of probability and statistics, a key part of big data and artificial intelligence, is essential in preparing for the fourth industrial revolution, and the course covers the theory of statistical techniques for dealing with data produced in various places. Students learn the concepts of statistics from A to Z, from probability to data analysis, and implement the theory learned in the lectures directly in R (a statistical programming language) to apply their theoretical knowledge to real applications.
-- **Lectures:** Lectures use the lecture materials uploaded on Blackboard and give opportunities to think about the academic issues raised during the lecture through Q&A. Students are highly recommended to review the relevant areas in advance according to the course schedule.
-- **Practice:** Knowledge of a theory that one fully understands but cannot implement is useless, so the theory learned in class is implemented through R programming.
-- **Prerequisites:** The course is for second-year students and requires high school level mathematics. Any programming language (C, C++, C#, Java, Python, R, SAS, etc.) is helpful.
-- **Attendance:** Attendance is checked.
-- **Exam Supervision:** Exams are not held unsupervised.
-- **Study Objectives:** Students who complete the course are expected to learn the following.
-  1. Concepts and applications of probability and statistics
-  2. Fundamentals of probability
-  3. Fundamentals of statistics
-  4. Statistical estimation and modeling
-  5. Hypothesis testing
-  6. Fundamentals of R programming
+- **Classroom:** Room 7-315
+- **Class Format:** Lectures are given in English and consist of lectures, discussions, practice, individual activities, quizzes, and Q&A. Lectures use the lecture materials uploaded on Blackboard, and the theory learned in class is implemented through R programming.
+- **Course Website:** Blackboard (distribution of lecture materials)
 
 ---
 
@@ -58,15 +47,17 @@
 
 | Item | Weight |
 |:-----|-----:|
-| Quizzes | 0% |
 | Midterm Exam | 30% |
 | Final Exam | 30% |
 | Assignments | 30% |
 | Attendance | 10% |
 
-- The midterm and final exams account for 60% of the total score.
-- There are 2-4 assignments on basic probability and statistics problems and 2-4 hands-on assignments on data analysis using R programming, 4-6 assignments in total, worth 30% together.
-- Evaluation results are fed back to the students.
+- **Grading:** Evaluation results are fed back to the students.
+- **Assignments:** There are 2-4 assignments on basic probability and statistics problems and 2-4 hands-on assignments on data analysis using R programming, 4-6 assignments in total. Explanations of the assignments are in the [`Coursework` index](Coursework/README.md).
+- **Midterm Exam:** Held in week 8.
+- **Midterm Exam Scope:** from the `Chap1.WarmUp_R_Programming` deck through the `Chap5.ContinuousRV_NormalDistribution` deck, that is, Lectures 1-5.
+- **Final Exam:** Held on Wednesday of week 16 (12/17) as a practical exam analyzing real data with R.
+- **Final Exam Scope:** from the `Chap6.HypothesisTest` deck through the `Chap8.NonparametricTest` deck, that is, Lectures 6-8.
 
 ---
 
@@ -74,13 +65,9 @@
 
 ## 4. Course Policies
 
-- Assignment answers are written in Korean or English. Handwritten assignments must be written neatly enough for the grader to read, simple calculation errors in answers that clearly show the whole process are not penalized, and final results in fraction form need not be reduced.
-- For R assignments, the deliverables are the report (.docx) and the entire R code written (.R), and the R code must run cleanly when the teaching assistant runs it.
-- Students may consult with friends, but copying R code is strictly prohibited.
-- In all processes of taking the course (attending lectures, writing and submitting assignments, exams, etc.), students must participate in learning with honesty and passion according to the purpose and educational philosophy of the university, devote themselves to creative learning based on moral sensitivity, faithfully carry out what they have promised the faculty and fellow students, and respect the character of the faculty and other students and observe basic manners.
-- Credits obtained through dishonest means such as plagiarism, reuse of assignments from other classes, or cheating on exams are revoked even after they have been granted, and disciplinary action such as suspension, withdrawal, or expulsion may follow depending on the circumstances.
-- The university operates a plagiarism inspection system (Blackboard) to raise awareness of learning ethics and to encourage creativity, and students must check in advance whether their submissions constitute plagiarism.
-- Students with questions about support services for students with disabilities can consult Prof. Minseok Seo to find the best way to take the course for their type of disability.
+- **Attendance:** Attendance is checked.
+- **Use of Generative AI:** In the final exam, uploading the exam data directly to commercial LLMs such as ChatGPT or Gemini was prohibited, and students were otherwise encouraged to actively use AI tools.
+- **Plagiarism and Cheating:** Students may consult with friends, but copying R code is strictly prohibited.
 
 ---
 
@@ -119,6 +106,4 @@
 | Lecture Slides | Chapter slides provided by the instructor (Blackboard, in English) |
 | Reference | A. J. Hayter, *Probability and Statistics for Engineers and Scientists*, 4th ed. Boston, MA, USA: Brooks/Cole, Cengage Learning, 2012. |
 | Reference | Forward-Looking Probability and Statistics (Kor. Version) |
-| Reference | D. Dalpiaz, *Applied Statistics with R*, 2020. [Online]. Available: http://daviddalpiaz.github.io/appliedstats/ |
-
-- The syllabus lists the three resources above as helpful references on probability and statistics. *Applied Statistics with R* is an online textbook written for the STAT 420 course at the University of Illinois at Urbana-Champaign.
+| Reference | D. Dalpiaz, *Applied Statistics with R*, 2020. [Online]. Available: http://daviddalpiaz.github.io/appliedstats/ An online textbook written for the STAT 420 course at the University of Illinois at Urbana-Champaign. |
