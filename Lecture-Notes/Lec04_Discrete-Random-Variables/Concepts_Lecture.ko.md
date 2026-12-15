@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-16
 
 > **학습 목표:**
 > 1. 이산균등분포, Bernoulli 분포, 이항분포의 확률질량함수를 쓰고 기댓값과 분산을 유도할 수 있다
@@ -553,6 +553,8 @@ round(dpois(0:5, lambda), 4)              # same values from dpois()
 
 점화식으로 구한 첫 줄이 `dpois()`의 값과 같다. $\lambda = 3$은 정수이므로 $P(X = 2) = P(X = 3) = 0.2240$으로 두 최빈값이 나타난다.
 
+> **참고:** **`dpois()`의 계산.** 실제 계산에서는 점화식을 직접 짜지 않고 `dpois()`와 `ppois()`를 쓴다. R의 `dpois()`는 모수가 클 때도 정확하도록 만든 Loader의 알고리즘으로 구현되어 있어 [4], [5], $180^{200}$과 $200!$이 모두 배정밀도 실수의 범위를 넘는 `dpois(200, 180)`도 0.0097을 바로 준다. 점화식은 확률이 $k$에 따라 커지다가 작아지는 모양과 최빈값의 위치를 설명하는 도구로 남는다.
+
 ### 6.4 이항분포와의 비교와 과대산포
 
 이항분포는 $E(X) = np$, $\mathrm{Var}(X) = np(1 - p)$이고, $\lambda = np$인 Poisson 분포는 $E(X) = np$, $\mathrm{Var}(X) = np$이다. $p$가 작으면 $np(1 - p) \approx np$이므로 둘이 비슷해진다. 평균이 6으로 같은 두 경우를 비교하면 다음과 같다.
@@ -591,7 +593,7 @@ pois  0.13534 0.27067 0.27067 0.18045 0.09022 0.03609
 
 그림 6은 5.3절의 초기하분포와 이항분포에, 평균이 같은 Poisson 분포를 더한 것이다. 성공 비율이 0.2로 작은 왼쪽에서는 세 분포가 비슷하지만, 0.5와 0.8에서는 Poisson 분포가 훨씬 넓게 퍼지고 10을 넘는 값에도 확률을 준다(그림은 10까지만 표시한다). Poisson 근사는 성공이 **드문** 경우에만 쓸 수 있다.
 
-> **참고:** **과대산포(overdispersion).** Poisson 분포는 분산이 평균과 같다는 강한 제약을 가진다. 실제 횟수 자료에서는 분산이 평균보다 큰 경우가 흔하다. 예를 들어 단위마다 발생률 $\lambda$ 자체가 다르면 전체 자료는 하나의 Poisson 분포보다 넓게 퍼진다. 이런 현상을 과대산포라고 하며, 이때 Poisson 분포를 쓰면 변동을 과소평가하므로 분산이 평균보다 클 수 있는 음이항분포(8절) 같은 모형을 대신 쓴다 [4].
+> **참고:** **과대산포(overdispersion).** Poisson 분포는 분산이 평균과 같다는 강한 제약을 가진다. 실제 횟수 자료에서는 분산이 평균보다 큰 경우가 흔하다. 예를 들어 단위마다 발생률 $\lambda$ 자체가 다르면 전체 자료는 하나의 Poisson 분포보다 넓게 퍼진다. 이런 현상을 과대산포라고 하며, 이때 Poisson 분포를 쓰면 변동을 과소평가하므로 분산이 평균보다 클 수 있는 음이항분포(8절) 같은 모형을 대신 쓴다 [6].
 
 ### 6.5 R 함수와 예제
 
@@ -783,7 +785,7 @@ E(X) = \sum_{i=1}^{r} E(X_i) = \frac{r}{p}, \qquad \mathrm{Var}(X) = \sum_{i=1}^
 
 특히 $r = 1$이면 $NB(p, 1) = G(p)$이다. 기하분포는 음이항분포의 특수한 경우이다.
 
-> **참고:** **이항분포와의 쌍대 관계.** "$`r`$번째 성공이 $x$번째 시행 이전(또는 그때)에 일어난다"는 것은 "처음 $x$번의 시행에서 성공이 $r$번 이상이다"와 같은 사건이다. 따라서 $X \sim NB(p, r)$, $Y \sim B(x, p)$이면 $P(X \le x) = P(Y \ge r)$이다 [5]. 음이항분포의 누적확률을 이항분포로 계산할 수 있다.
+> **참고:** **이항분포와의 쌍대 관계.** "$`r`$번째 성공이 $x$번째 시행 이전(또는 그때)에 일어난다"는 것은 "처음 $x$번의 시행에서 성공이 $r$번 이상이다"와 같은 사건이다. 따라서 $X \sim NB(p, r)$, $Y \sim B(x, p)$이면 $P(X \le x) = P(Y \ge r)$이다 [7]. 음이항분포의 누적확률을 이항분포로 계산할 수 있다.
 
 ### 8.3 R 함수와 예제
 
@@ -856,7 +858,7 @@ graph LR
 - **합:** 성공 확률이 같은 독립 Bernoulli 확률변수 $n$개의 합은 이항분포를, 성공 확률이 같은 독립 기하 확률변수 $r$개의 합은 음이항분포를 따른다.
 - **극한:** 모집단이 커지면 초기하분포가 이항분포에 가까워지고(5.3절), $np = \lambda$를 유지하며 $n \to \infty$이면 이항분포가 Poisson 분포에 가까워진다(6.1절).
 
-**다항분포.** 이항분포는 각 시행의 결과가 두 가지인 경우이다. 결과가 $k$가지($`k \ge 3`$)이고 각 결과의 확률이 $p_1, \dots, p_k$($`\sum p_i = 1`$)인 독립 시행을 $n$번 할 때, 각 결과가 나온 횟수 $(X_1, \dots, X_k)$의 결합분포를 **다항분포(multinomial distribution)** 라고 한다 [5].
+**다항분포.** 이항분포는 각 시행의 결과가 두 가지인 경우이다. 결과가 $k$가지($`k \ge 3`$)이고 각 결과의 확률이 $p_1, \dots, p_k$($`\sum p_i = 1`$)인 독립 시행을 $n$번 할 때, 각 결과가 나온 횟수 $(X_1, \dots, X_k)$의 결합분포를 **다항분포(multinomial distribution)** 라고 한다 [7].
 
 ```math
 P(X_1 = x_1, \dots, X_k = x_k) = \frac{n!}{x_1!\, x_2! \cdots x_k!}\, p_1^{x_1} p_2^{x_2} \cdots p_k^{x_k}, \qquad x_1 + \cdots + x_k = n
@@ -874,7 +876,7 @@ factorial(6) / 6^6
 [1] 0.0154321
 ```
 
-이 밖에도 많은 확률분포가 특수한 경우, 변환, 극한의 관계로 이어져 있다. ProbOnto [6]는 80개가 넘는 일변량과 다변량 확률분포의 정의, 특성, 재모수화 공식과 분포 사이의 관계를 모은 지식 베이스이다. 그 관계도는 각 분포를 상자로, 특수한 경우나 극한 같은 관계를 화살표로 나타내며, 앞에서 다룬 일곱 분포는 그 그래프의 작은 일부를 이룬다.
+이 밖에도 많은 확률분포가 특수한 경우, 변환, 극한의 관계로 이어져 있다. ProbOnto [8]는 80개가 넘는 일변량과 다변량 확률분포의 정의, 특성, 재모수화 공식과 분포 사이의 관계를 모은 지식 베이스이다. 그 관계도는 각 분포를 상자로, 특수한 경우나 극한 같은 관계를 화살표로 나타내며, 앞에서 다룬 일곱 분포는 그 그래프의 작은 일부를 이룬다.
 
 | 분포 | 확률질량함수 $f(x)$ | 지지집합 | $E(X)$ | $\mathrm{Var}(X)$ | R의 `d` 함수 |
 |:-----|:-----|:-----|:-----|:-----|:-----|
@@ -1048,6 +1050,8 @@ factorial(6) / 6^6
 1. R Core Team, "Distributions in the stats package," *R Documentation*. https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Distributions.html
 2. R Core Team, "The Geometric Distribution," *R Documentation*. https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Geometric.html
 3. R Core Team, "The Negative Binomial Distribution," *R Documentation*. https://stat.ethz.ch/R-manual/R-devel/library/stats/html/NegBinomial.html
-4. A. Agresti, *Categorical Data Analysis*, 3rd ed. Hoboken, NJ, USA: Wiley, 2013.
-5. S. M. Ross, *A First Course in Probability*, 10th ed. Pearson, 2019.
-6. M. J. Swat, P. Grenon, and S. Wimalaratne, "ProbOnto: ontology and knowledge base of probability distributions," *Bioinformatics*, vol. 32, no. 17, pp. 2719-2721, 2016.
+4. R Core Team, "The Poisson Distribution," *R Documentation*. https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Poisson.html
+5. C. Loader, "Fast and accurate computation of binomial probabilities," Lucent Technologies, Murray Hill, NJ, USA, Feb. 2002. https://www.r-project.org/doc/reports/CLoader-dbinom-2002.pdf
+6. A. Agresti, *Categorical Data Analysis*, 3rd ed. Hoboken, NJ, USA: Wiley, 2013.
+7. S. M. Ross, *A First Course in Probability*, 10th ed. Pearson, 2019.
+8. M. J. Swat, P. Grenon, and S. Wimalaratne, "ProbOnto: ontology and knowledge base of probability distributions," *Bioinformatics*, vol. 32, no. 17, pp. 2719-2721, 2016.
