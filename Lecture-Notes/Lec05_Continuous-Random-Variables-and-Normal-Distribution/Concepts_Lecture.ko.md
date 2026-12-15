@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-16
 
 > **학습 목표:**
 > 1. 연속확률변수의 누적분포함수와 확률밀도함수의 관계를 설명하고, 구간의 확률을 적분으로 계산할 수 있다
@@ -313,6 +313,8 @@ $z = 1$에서 이 급수의 처음 21개 항을 더하면 $\Phi(1) = 0.8413447$�
 - 음수는 대칭성을 쓴다. $\Phi(-1.25) = 1 - \Phi(1.25) = 1 - 0.8944 = 0.1056$이다.
 - 표에 없는 소수 셋째 자리는 이웃한 두 값 사이를 선형 보간한다. $\Phi(2.125) \approx \frac{1}{2}\lbrace\Phi(2.12) + \Phi(2.13)\rbrace = \frac{1}{2}(0.9830 + 0.9834) = 0.9832$이다.
 
+> **참고:** **표 대신 소프트웨어.** 통계 소프트웨어는 $\Phi(z)$와 그 역함수를 직접 계산하므로 표를 찾거나 보간할 필요가 없다. R에서 `pnorm(1.25)`는 0.8944, `pnorm(-1.25)`는 0.1056, `pnorm(2.125)`는 0.9832를 주고, 거꾸로 `qnorm(0.975)`는 누적 확률이 0.975인 점 1.960을 준다 [2]. 미국통계학회가 2016년에 승인한 통계 교육 지침인 GAISE 대학 보고서는 이런 이유로 z, t, 카이제곱, F 분포표를 찾는 연습을 입문 과목에서 비중을 줄일 주제로 꼽았고, 시험에서도 표를 대체로 뺄 수 있다고 보았다 [3]. 표는 $z$가 커질수록 $\Phi(z)$가 1에 얼마나 빨리 가까워지는지를 한눈에 보여 주며, 소프트웨어를 쓸 수 없는 자리에서는 표로 값을 구한다. 이 단원의 다른 분포와 이산분포의 확률도 같은 방식으로 구하며, 함수의 이름은 9절에 정리되어 있다.
+
 검정과 구간 추정에서 자주 쓰는 값은 표 4와 같다. 오른쪽 꼬리 확률이 $\alpha$인 점, 즉 $P(Z > z_\alpha) = \alpha$인 $z_\alpha$를 위쪽 $\alpha$ 분위수라 하며, $z_{0.05} = 1.645$, $z_{0.025} = 1.960$, $z_{0.005} = 2.576$이다.
 
 | $z$ | $\Phi(z)$ | $1 - \Phi(z)$ | $2\lbrace1 - \Phi(z)\rbrace$ |
@@ -420,7 +422,7 @@ P(a < X < b) = P\left(\frac{a - \mu}{\sigma} < Z < \frac{b - \mu}{\sigma}\right)
 P(85 < X < 130) = P(-1 < Z < 2) = \Phi(2) - \Phi(-1) = \Phi(2) - \lbrace1 - \Phi(1)\rbrace = 0.9772 - (1 - 0.8413) = 0.8185
 ```
 
-표의 값을 반올림하지 않으면 0.8186이다. 그림 4처럼 왼쪽의 넓이와 표준화한 오른쪽의 넓이는 같다.
+표의 반올림한 값 대신 `pnorm()`으로 계산하면(4.3절의 참고 상자) 0.8186이다. 그림 4처럼 왼쪽의 넓이와 표준화한 오른쪽의 넓이는 같다.
 
 ![그림 4. N(100, 15²)에서 85와 130 사이의 넓이와 표준화한 N(0, 1)에서 -1과 2 사이의 넓이](../../images/Lec05_Standardization.png)
 
@@ -480,6 +482,8 @@ X \sim B(n, p) \quad\Rightarrow\quad Z \equiv \frac{X - np}{\sqrt{np(1-p)}} \xri
 ![그림 5. B(50, 0.3)의 확률질량함수와 N(15, 10.5)의 확률밀도함수, 20 이하의 막대와 연속성 수정 경계 20.5](../../images/Lec05_Normal-Approximation.png)
 
 *그림 5. B(50, 0.3)의 확률질량함수와 N(15, 10.5)의 확률밀도함수, 20 이하의 막대와 연속성 수정 경계 20.5*
+
+> **참고:** **정확한 이항확률의 계산.** 정규 근사는 이항확률의 항 21개를 손으로 더하지 않고 값을 얻는 계산 수단이다. 소프트웨어는 이 합을 직접 계산하므로, R의 `pbinom(20, 50, 0.3)`은 근사값 0.9552 대신 정확한 값 0.9522를 바로 주고 $n$이 훨씬 커도 같은 호출로 충분하다 [4]. 따라서 확률값이 필요할 때는 근사하지 않고 정확한 값을 쓴다. 정규 근사는 이해와 추론의 도구로 남는다. $n$이 큰 이항분포가 평균 $np$, 표준편차 $\sqrt{np(1-p)}$인 종 모양에 가깝다는 사실을 알려 주고, 확률이 $n$에 따라 어떻게 변하는지를 식으로 따질 수 있게 하며, 8절의 중심극한정리로 이어진다. 연속성 수정은 8강의 Wilcoxon 순위합 검정에서 다시 쓰인다.
 
 ---
 
@@ -577,7 +581,7 @@ t 분포가 중요한 이유는 정규 모집단에서 표본평균을 표준화
 \frac{\bar{X} - \mu}{S/\sqrt{n}} = \frac{(\bar{X} - \mu)/(\sigma/\sqrt{n})}{\sqrt{\dfrac{(n-1)S^2/\sigma^2}{n-1}}} \sim t(n-1)
 ```
 
-이 결과는 1908년 W. S. Gosset이 "Student"라는 필명으로 발표했으며, 그래서 이 분포를 Student의 t 분포라고도 부른다 [2].
+이 결과는 1908년 W. S. Gosset이 "Student"라는 필명으로 발표했으며, 그래서 이 분포를 Student의 t 분포라고도 부른다 [5].
 
 ### 7.4 F 분포
 
@@ -719,7 +723,7 @@ pbinom(20, size = 50, prob = 0.3)                                  # P(X <= 20) 
 - 셋째 줄과 넷째 줄은 오른쪽 꼬리 확률을 두 방법으로 구한다. `lower.tail = FALSE`는 $P(X > x)$를 직접 계산하므로 꼬리 확률이 매우 작을 때 `1 - pnorm()`보다 수치적으로 정확하다.
 - 다섯째 줄은 연속성 수정을 한 근사 0.9552와 비교할 정확한 이항확률이다.
 
-> **참고:** 이 단원의 실습 코드 일부는 `cont.spdf()`(여러 분포의 확률밀도함수 그리기)와 `norm.trans()`(정규분포의 표준화 그림) 같은 함수를 쓰는데, 이들은 R 기본 함수가 아니라 `Rstat` 패키지의 함수이다 [3]. 이 패키지는 CRAN에 등록되어 있지 않고 그림 창을 여는 데 Windows 전용 함수 `win.graph()`를 쓴다. [연습 문제](Exercises.ko.md)와 [풀이](Solutions.ko.md)는 같은 작업을 R 기본 함수만으로 수행한다.
+> **참고:** 이 단원의 실습 코드 일부는 `cont.spdf()`(여러 분포의 확률밀도함수 그리기)와 `norm.trans()`(정규분포의 표준화 그림) 같은 함수를 쓰는데, 이들은 R 기본 함수가 아니라 `Rstat` 패키지의 함수이다 [6]. 이 패키지는 CRAN에 등록되어 있지 않고 그림 창을 여는 데 Windows 전용 함수 `win.graph()`를 쓴다. [연습 문제](Exercises.ko.md)와 [풀이](Solutions.ko.md)는 같은 작업을 R 기본 함수만으로 수행한다.
 
 ---
 
@@ -846,5 +850,8 @@ pbinom(20, size = 50, prob = 0.3)                                  # P(X <= 20) 
 ## 참고 문헌
 
 1. G. Casella and R. L. Berger, *Statistical Inference*, 2nd ed. Pacific Grove, CA, USA: Duxbury, 2002.
-2. Student, "The probable error of a mean," *Biometrika*, vol. 6, no. 1, pp. 1-25, 1908.
-3. T. J. Lim, "Rstat: Basic statistical methods in R," GitHub repository. https://github.com/tjssu/Rstat
+2. R Core Team, "The Normal Distribution," *R Documentation*. https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html
+3. GAISE College Report ASA Revision Committee, "Guidelines for Assessment and Instruction in Statistics Education (GAISE) College Report 2016," American Statistical Association, 2016. https://www.amstat.org/asa/files/pdfs/GAISE/GAISECollege_Full.pdf
+4. R Core Team, "The Binomial Distribution," *R Documentation*. https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Binomial.html
+5. Student, "The probable error of a mean," *Biometrika*, vol. 6, no. 1, pp. 1-25, 1908.
+6. T. J. Lim, "Rstat: Basic statistical methods in R," GitHub repository. https://github.com/tjssu/Rstat

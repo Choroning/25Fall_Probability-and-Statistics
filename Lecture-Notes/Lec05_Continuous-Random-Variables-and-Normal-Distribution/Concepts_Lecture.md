@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-12-16
 
 > **Learning Objectives:**
 > 1. Explain the relationship between the cumulative distribution function and the probability density function of a continuous random variable, and compute interval probabilities by integration
@@ -313,6 +313,8 @@ The table is read as follows.
 - Negative values use symmetry: $\Phi(-1.25) = 1 - \Phi(1.25) = 1 - 0.8944 = 0.1056$.
 - A third decimal place not in the table is handled by linear interpolation between neighboring values: $\Phi(2.125) \approx \frac{1}{2}\lbrace\Phi(2.12) + \Phi(2.13)\rbrace = \frac{1}{2}(0.9830 + 0.9834) = 0.9832$.
 
+> **Note:** **Software instead of the table.** Statistical software computes $\Phi(z)$ and its inverse directly, so no lookup or interpolation is needed. In R, `pnorm(1.25)` gives 0.8944, `pnorm(-1.25)` gives 0.1056, and `pnorm(2.125)` gives 0.9832; in the other direction, `qnorm(0.975)` gives 1.960, the point with cumulative probability 0.975 [2]. For this reason the GAISE College Report, a guideline for statistics education endorsed by the American Statistical Association in 2016, listed drills with z, t, chi-square, and F tables among the topics an introductory course can de-emphasize, and noted that the tables can usually be dispensed with on exams [3]. The table shows at a glance how quickly $\Phi(z)$ approaches 1 as $z$ grows, and it gives the values where software is not available. Probabilities of the other distributions in this lecture and of discrete distributions are obtained the same way; Section 9 lists the function names.
+
 Table 4 lists values often used in tests and interval estimation. The point with right-tail probability $\alpha$, that is, $z_\alpha$ with $P(Z > z_\alpha) = \alpha$, is called the upper $\alpha$ quantile; $z_{0.05} = 1.645$, $z_{0.025} = 1.960$, and $z_{0.005} = 2.576$.
 
 | $z$ | $\Phi(z)$ | $1 - \Phi(z)$ | $2\lbrace1 - \Phi(z)\rbrace$ |
@@ -420,7 +422,7 @@ P(a < X < b) = P\left(\frac{a - \mu}{\sigma} < Z < \frac{b - \mu}{\sigma}\right)
 P(85 < X < 130) = P(-1 < Z < 2) = \Phi(2) - \Phi(-1) = \Phi(2) - \lbrace1 - \Phi(1)\rbrace = 0.9772 - (1 - 0.8413) = 0.8185
 ```
 
-Without rounding the table values the result is 0.8186. As Figure 4 shows, the area on the left equals the standardized area on the right.
+Computed with `pnorm()` instead of the rounded table values (see the Note in Section 4.3), the result is 0.8186. As Figure 4 shows, the area on the left equals the standardized area on the right.
 
 ![Figure 4. Area between 85 and 130 under N(100, 15²) and the standardized area between -1 and 2 under N(0, 1)](../../images/Lec05_Standardization.png)
 
@@ -480,6 +482,8 @@ The error of the corrected approximation is about 0.003, much smaller than the e
 ![Figure 5. PMF of B(50, 0.3) and PDF of N(15, 10.5), with the bars up to 20 and the continuity-corrected boundary 20.5](../../images/Lec05_Normal-Approximation.png)
 
 *Figure 5. PMF of B(50, 0.3) and PDF of N(15, 10.5), with the bars up to 20 and the continuity-corrected boundary 20.5*
+
+> **Note:** **Computing exact binomial probabilities.** The normal approximation is a computing device that avoids adding the 21 binomial terms by hand. Software computes the sum directly: in R, `pbinom(20, 50, 0.3)` returns the exact value 0.9522 in place of the approximation 0.9552, and the same call suffices for much larger $n$ [4]. When a probability value is needed, the exact value is therefore used and no approximation is made. The normal approximation remains a tool for understanding and reasoning. It says that a binomial distribution with large $n$ is close to a bell shape with mean $np$ and standard deviation $\sqrt{np(1-p)}$, it allows reasoning in formulas about how a probability changes with $n$, and it leads to the central limit theorem in Section 8. The continuity correction returns in the Wilcoxon rank-sum test of Lecture 8.
 
 ---
 
@@ -577,7 +581,7 @@ The t distribution matters because it appears when the unknown $\sigma$ in the s
 \frac{\bar{X} - \mu}{S/\sqrt{n}} = \frac{(\bar{X} - \mu)/(\sigma/\sqrt{n})}{\sqrt{\dfrac{(n-1)S^2/\sigma^2}{n-1}}} \sim t(n-1)
 ```
 
-W. S. Gosset published this result in 1908 under the pen name "Student", which is why the distribution is also called Student's t distribution [2].
+W. S. Gosset published this result in 1908 under the pen name "Student", which is why the distribution is also called Student's t distribution [5].
 
 ### 7.4 The F Distribution
 
@@ -719,7 +723,7 @@ pbinom(20, size = 50, prob = 0.3)                                  # P(X <= 20) 
 - The third and fourth lines compute a right-tail probability in two ways. `lower.tail = FALSE` computes $P(X > x)$ directly, which is numerically more accurate than `1 - pnorm()` when the tail probability is very small.
 - The fifth line gives the exact binomial probability to compare with the corrected approximation 0.9552.
 
-> **Note:** Some practice code for this unit uses functions such as `cont.spdf()` (plotting the PDFs of several distributions) and `norm.trans()` (a standardization plot of a normal distribution); these are not base R functions but functions of the `Rstat` package [3]. The package is not on CRAN and opens plot windows with the Windows-only function `win.graph()`. The [Exercises](Exercises.md) and [Solutions](Solutions.md) perform the same tasks with base R functions only.
+> **Note:** Some practice code for this unit uses functions such as `cont.spdf()` (plotting the PDFs of several distributions) and `norm.trans()` (a standardization plot of a normal distribution); these are not base R functions but functions of the `Rstat` package [6]. The package is not on CRAN and opens plot windows with the Windows-only function `win.graph()`. The [Exercises](Exercises.md) and [Solutions](Solutions.md) perform the same tasks with base R functions only.
 
 ---
 
@@ -846,5 +850,8 @@ pbinom(20, size = 50, prob = 0.3)                                  # P(X <= 20) 
 ## References
 
 1. G. Casella and R. L. Berger, *Statistical Inference*, 2nd ed. Pacific Grove, CA, USA: Duxbury, 2002.
-2. Student, "The probable error of a mean," *Biometrika*, vol. 6, no. 1, pp. 1-25, 1908.
-3. T. J. Lim, "Rstat: Basic statistical methods in R," GitHub repository. https://github.com/tjssu/Rstat
+2. R Core Team, "The Normal Distribution," *R Documentation*. https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html
+3. GAISE College Report ASA Revision Committee, "Guidelines for Assessment and Instruction in Statistics Education (GAISE) College Report 2016," American Statistical Association, 2016. https://www.amstat.org/asa/files/pdfs/GAISE/GAISECollege_Full.pdf
+4. R Core Team, "The Binomial Distribution," *R Documentation*. https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Binomial.html
+5. Student, "The probable error of a mean," *Biometrika*, vol. 6, no. 1, pp. 1-25, 1908.
+6. T. J. Lim, "Rstat: Basic statistical methods in R," GitHub repository. https://github.com/tjssu/Rstat
