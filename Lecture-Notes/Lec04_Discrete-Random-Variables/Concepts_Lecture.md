@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-16
 
 > **Learning Objectives:**
 > 1. Write the probability mass functions of the discrete uniform, Bernoulli, and binomial distributions and derive their expected values and variances
@@ -553,6 +553,8 @@ round(dpois(0:5, lambda), 4)              # same values from dpois()
 
 The first line, computed by the recurrence, equals the values from `dpois()`. Since $\lambda = 3$ is an integer, $P(X = 2) = P(X = 3) = 0.2240$, showing the two modes.
 
+> **Note:** **How `dpois()` computes.** In practice the recurrence is not coded by hand; `dpois()` and `ppois()` are called instead. R's `dpois()` is implemented with Loader's algorithm, designed to stay accurate for large parameters [4], [5], so `dpois(200, 180)` returns 0.0097 directly even though $180^{200}$ and $200!$ both exceed the double-precision range. The recurrence remains the tool that explains why the probabilities rise and then fall with $k$ and where the mode lies.
+
 ### 6.4 Comparison with the Binomial and Overdispersion
 
 The binomial distribution has $E(X) = np$ and $\mathrm{Var}(X) = np(1 - p)$, while the Poisson distribution with $\lambda = np$ has $E(X) = np$ and $\mathrm{Var}(X) = np$. When $p$ is small, $np(1 - p) \approx np$, so the two become similar. Comparing two cases with the same mean 6:
@@ -591,7 +593,7 @@ The two rows differ by less than 0.0003 at every value.
 
 Figure 6 adds the Poisson distribution with the same mean to the hypergeometric and binomial distributions of Section 5.3. On the left, where the success proportion is a small 0.2, the three distributions are similar, but at 0.5 and 0.8 the Poisson spreads much wider and even gives probability to values above 10 (the figure shows values up to 10 only). The Poisson approximation can be used only when successes are **rare**.
 
-> **Note:** **Overdispersion.** The Poisson distribution carries the strong constraint that its variance equals its mean. In real count data, the variance is often larger than the mean. For example, if the rate $\lambda$ itself differs from unit to unit, the data as a whole spread more widely than a single Poisson distribution. This phenomenon is called overdispersion; using the Poisson distribution then underestimates the variability, so models that allow the variance to exceed the mean, such as the negative binomial distribution (Section 8), are used instead [4].
+> **Note:** **Overdispersion.** The Poisson distribution carries the strong constraint that its variance equals its mean. In real count data, the variance is often larger than the mean. For example, if the rate $\lambda$ itself differs from unit to unit, the data as a whole spread more widely than a single Poisson distribution. This phenomenon is called overdispersion; using the Poisson distribution then underestimates the variability, so models that allow the variance to exceed the mean, such as the negative binomial distribution (Section 8), are used instead [6].
 
 ### 6.5 R Functions and an Example
 
@@ -783,7 +785,7 @@ E(X) = \sum_{i=1}^{r} E(X_i) = \frac{r}{p}, \qquad \mathrm{Var}(X) = \sum_{i=1}^
 
 In particular, for $r = 1$, $NB(p, 1) = G(p)$: the geometric distribution is a special case of the negative binomial distribution.
 
-> **Note:** **Duality with the binomial distribution.** "The $`r`$th success occurs at or before trial $x$" is the same event as "the first $x$ trials contain at least $r$ successes." Hence if $X \sim NB(p, r)$ and $Y \sim B(x, p)$, then $P(X \le x) = P(Y \ge r)$ [5]. Cumulative negative binomial probabilities can be computed with the binomial distribution.
+> **Note:** **Duality with the binomial distribution.** "The $`r`$th success occurs at or before trial $x$" is the same event as "the first $x$ trials contain at least $r$ successes." Hence if $X \sim NB(p, r)$ and $Y \sim B(x, p)$, then $P(X \le x) = P(Y \ge r)$ [7]. Cumulative negative binomial probabilities can be computed with the binomial distribution.
 
 ### 8.3 R Functions and an Example
 
@@ -856,7 +858,7 @@ graph LR
 - **Sums:** A sum of $n$ independent Bernoulli random variables with a common success probability follows the binomial distribution, and a sum of $r$ independent geometric random variables with a common success probability follows the negative binomial distribution.
 - **Limits:** As the population grows, the hypergeometric distribution approaches the binomial (Section 5.3), and as $n \to \infty$ with $np = \lambda$ fixed, the binomial approaches the Poisson (Section 6.1).
 
-**Multinomial distribution.** The binomial distribution is the case of trials with two outcomes. For $n$ independent trials, each with $k$ outcomes ($`k \ge 3`$) of probabilities $p_1, \dots, p_k$ ($`\sum p_i = 1`$), the joint distribution of the counts $(X_1, \dots, X_k)$ of each outcome is called the **multinomial distribution** [5].
+**Multinomial distribution.** The binomial distribution is the case of trials with two outcomes. For $n$ independent trials, each with $k$ outcomes ($`k \ge 3`$) of probabilities $p_1, \dots, p_k$ ($`\sum p_i = 1`$), the joint distribution of the counts $(X_1, \dots, X_k)$ of each outcome is called the **multinomial distribution** [7].
 
 ```math
 P(X_1 = x_1, \dots, X_k = x_k) = \frac{n!}{x_1!\, x_2! \cdots x_k!}\, p_1^{x_1} p_2^{x_2} \cdots p_k^{x_k}, \qquad x_1 + \cdots + x_k = n
@@ -874,7 +876,7 @@ factorial(6) / 6^6
 [1] 0.0154321
 ```
 
-Many more probability distributions are linked through special cases, transformations, and limits. ProbOnto [6] is a knowledge base collecting the definitions, characteristics, and re-parameterization formulas of more than 80 univariate and multivariate distributions, together with the relationships among them. Its relationship diagram shows each distribution as a box and relations such as special cases and limits as arrows, and the seven distributions above form a small part of that graph.
+Many more probability distributions are linked through special cases, transformations, and limits. ProbOnto [8] is a knowledge base collecting the definitions, characteristics, and re-parameterization formulas of more than 80 univariate and multivariate distributions, together with the relationships among them. Its relationship diagram shows each distribution as a box and relations such as special cases and limits as arrows, and the seven distributions above form a small part of that graph.
 
 | Distribution | PMF $f(x)$ | Support | $E(X)$ | $\mathrm{Var}(X)$ | R `d` function |
 |:-----|:-----|:-----|:-----|:-----|:-----|
@@ -1048,6 +1050,8 @@ The distributions that random variables follow in the following situations are:
 1. R Core Team, "Distributions in the stats package," *R Documentation*. https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Distributions.html
 2. R Core Team, "The Geometric Distribution," *R Documentation*. https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Geometric.html
 3. R Core Team, "The Negative Binomial Distribution," *R Documentation*. https://stat.ethz.ch/R-manual/R-devel/library/stats/html/NegBinomial.html
-4. A. Agresti, *Categorical Data Analysis*, 3rd ed. Hoboken, NJ, USA: Wiley, 2013.
-5. S. M. Ross, *A First Course in Probability*, 10th ed. Pearson, 2019.
-6. M. J. Swat, P. Grenon, and S. Wimalaratne, "ProbOnto: ontology and knowledge base of probability distributions," *Bioinformatics*, vol. 32, no. 17, pp. 2719-2721, 2016.
+4. R Core Team, "The Poisson Distribution," *R Documentation*. https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Poisson.html
+5. C. Loader, "Fast and accurate computation of binomial probabilities," Lucent Technologies, Murray Hill, NJ, USA, Feb. 2002. https://www.r-project.org/doc/reports/CLoader-dbinom-2002.pdf
+6. A. Agresti, *Categorical Data Analysis*, 3rd ed. Hoboken, NJ, USA: Wiley, 2013.
+7. S. M. Ross, *A First Course in Probability*, 10th ed. Pearson, 2019.
+8. M. J. Swat, P. Grenon, and S. Wimalaratne, "ProbOnto: ontology and knowledge base of probability distributions," *Bioinformatics*, vol. 32, no. 17, pp. 2719-2721, 2016.
