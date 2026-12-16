@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Compute the test statistic and p-value of the one-sample Z-test when the population standard deviation is known
@@ -27,8 +27,6 @@
   - [5.5 Checking the Population Variance](#55-checking-the-population-variance)
 - [6. Q5. Resting Oxygen Saturation](#6-q5-resting-oxygen-saturation)
 - [7. Statistical Significance and Practical Size](#7-statistical-significance-and-practical-size)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -286,71 +284,3 @@ Setting the significance level above 0.1851, for example at 0.20, would allow re
 *Table 6. Differences, standard errors, and test statistics of the four tests*
 
 The standard error $\sigma/\sqrt{n}$ is inversely proportional to the square root of $n$, so with thousands of subjects even a tiny difference is several standard errors. The 0.83 mmHg of Q2 is highly significant statistically but smaller than the everyday variation of blood pressure measurements, and the 0.08 bpm of Q3 is clinically meaningless. A hypothesis test answers only "is the difference zero" and not "is the difference important", so a conclusion should report the size of the difference or a confidence interval along with the p-value.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| One-sample Z-test | With a known population standard deviation $\sigma$, it tests whether the population mean equals a reference value using $Z = (\bar{x} - \mu_0)/(\sigma/\sqrt{n})$, which follows $N(0, 1)$ under the null hypothesis. |
-| Direction of a test | An alternative with $\ne$, $>$, or $<$ gives a two-sided, right-tailed, or left-tailed test, and the direction is set by the research question before seeing the data. |
-| p-value | It is the probability under the null hypothesis of a value as extreme as the observed one or more extreme, and for the same $Z$ a one-sided p-value is half the two-sided one or 1 minus that half. |
-| Decision rule | If the p-value is smaller than the significance level, the null hypothesis is rejected and the alternative selected, and otherwise the null hypothesis is not rejected. |
-| Choice of significance level | A higher significance level makes rejection easier and raises the power but also the probability of a type I error, and choosing it after seeing the data destroys its meaning. |
-| Correspondence with confidence intervals | A $`100(1 - \alpha)\%`$ confidence interval for the population mean that excludes $\mu_0$ is equivalent to rejection by the two-sided test at significance level $\alpha$. |
-| Checking parameter assumptions | If the given $\sigma$ differs greatly from the sample standard deviation, the conclusion of the Z-test is hard to trust, and the t-test is used instead. |
-| Statistical significance and practical size | In large samples even tiny differences are significant, so the size of the difference and a confidence interval are reported together. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Test statistic:** With $\mu_0 = 100$, $\sigma = 15$, $n = 225$, and $\bar{x} = 102$, find $Z$ and the two-sided p-value and decide at the 5% significance level.
-
-   <details>
-   <summary>Answer</summary>
-
-   The standard error is $15/\sqrt{225} = 1$, so $Z = (102 - 100)/1 = 2.0$. The two-sided p-value is $2\lbrace1 - \Phi(2.0)\rbrace = 0.0455$, smaller than 0.05, so the null hypothesis is rejected and the alternative selected.
-
-   </details>
-
-2. **One-sided and two-sided:** The same data give $Z = -1.8$. Find the left-tailed, right-tailed, and two-sided p-values.
-
-   <details>
-   <summary>Answer</summary>
-
-   Left-tailed: $\Phi(-1.8) = 0.0359$. Right-tailed: $1 - \Phi(-1.8) = 0.9641$. Two-sided: $2 \times 0.0359 = 0.0719$. Only the left-tailed test rejects at the 5% significance level.
-
-   </details>
-
-3. **Choosing the direction afterward:** What is the actual probability of a type I error of the procedure that picks a right-tailed test at the 5% level after seeing that the sample mean exceeds the reference value?
-
-   <details>
-   <summary>Answer</summary>
-
-   The procedure rejects when $Z > 1.645$ or $Z < -1.645$ (a negative $Z$ would have led to the left-tailed test), so the probability of rejecting a true null hypothesis is $0.05 + 0.05 = 0.10$.
-
-   </details>
-
-4. **Effect of sample size:** With everything else unchanged, how does $Z$ change when the sample size is multiplied by 4?
-
-   <details>
-   <summary>Answer</summary>
-
-   The standard error $\sigma/\sqrt{n}$ halves, so for the same $\bar{x} - \mu_0$, $Z$ doubles. The real size of the difference is unchanged, but the p-value becomes smaller.
-
-   </details>
-
-5. **Stating the conclusion:** Why is "the null hypothesis has been proved true" wrong when the p-value is 0.30?
-
-   <details>
-   <summary>Answer</summary>
-
-   A hypothesis test only judges whether there is enough evidence against the null hypothesis. A p-value of 0.30 means only that such evidence is lacking, and the same result occurs when the power is low because the sample or the difference is small. The correct statement is "the null hypothesis is not rejected, and there is insufficient ground to select the alternative hypothesis".
-
-   </details>

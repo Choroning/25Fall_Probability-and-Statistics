@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Find the unknown constants of a probability table from the properties of a probability distribution and an expectation condition
@@ -34,8 +34,6 @@
   - [5.1 Q12. The Joint Cumulative Distribution Function](#51-q12-the-joint-cumulative-distribution-function)
   - [5.2 Q13. Product of Expectations and Independence](#52-q13-product-of-expectations-and-independence)
 - [6. Q14. Concept Map of Probability and Random Variables](#6-q14-concept-map-of-probability-and-random-variables)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -465,75 +463,3 @@ The representative formulas and descriptions attached to the nodes are as follow
 | Major distributions | Approximations to the binomial | The normal approximation is used when $n$ is large ($np \ge 5$, $`n(1 - p) \ge 5`$), and the Poisson approximation when $n$ is large and $p$ is small ($`\lambda = np`$) |
 
 *Table 10. Formulas and descriptions by branch of the mind map*
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Properties of a probability distribution | Every probability is nonnegative and they sum to 1, which gives the first equation for unknown constants. |
-| Expectation of a function of a random variable | It is computed as $E[g(X)] = \sum_x g(x)P(X = x)$ without finding the distribution of $g(X)$ separately. |
-| Linear transformations | $E(aX + b) = aE(X) + b$ and $\mathrm{Var}(aX + b) = a^2\mathrm{Var}(X)$. |
-| Computing formula of the variance | Expanding the definition $E[(X - \mu)^2]$ by the linearity of expectation gives $E[X^2] = \mathrm{Var}(X) + \mu^2$. |
-| Conditional probability | $P(A \mid B) = P(A \cap B) / P(B)$, and the answer is determined only after the conditioning event is defined precisely. |
-| Independent events | $P(A \cap B) = P(A)P(B)$, and mutually exclusive events with nonzero probabilities are not independent. |
-| Bayes' theorem | It infers the posterior probability from the prior probability and the likelihood. |
-| Poisson distribution | It models the number of events occurring independently at a constant rate, and its mean and variance are both $\lambda$. |
-| Hypergeometric distribution | It models the number of successes in sampling without replacement, and its variance carries the finite population correction factor $\frac{N - n}{N - 1}$. |
-| Binomial distribution and normal approximation | $B(n, p)$ has mean $np$ and variance $np(1 - p)$, and when $np$ and $n(1 - p)$ are large enough it is approximated by a normal distribution with a continuity correction. |
-| Joint cumulative distribution function | $F_{X,Y}(x, y) = P(X \le x, Y \le y)$ is a step function that adds all joint probabilities in the corresponding region. |
-| Uncorrelatedness and independence | Independence implies uncorrelatedness but not conversely, and independence is decided by $p(x, y) = p_X(x)p_Y(y)$. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Probability table:** If $P(X = 0) = c$, $P(X = 1) = 2c$, and $P(X = 2) = 3c$, find $c$ and $E(X)$.
-
-   <details>
-   <summary>Answer</summary>
-
-   The probabilities sum to $6c = 1$, so $c = \frac{1}{6}$. $E(X) = 0 \cdot \frac{1}{6} + 1 \cdot \frac{2}{6} + 2 \cdot \frac{3}{6} = \frac{8}{6} = \frac{4}{3}$.
-
-   </details>
-
-2. **Linear transformation:** If $E(X) = 3$ and $\mathrm{Var}(X) = 2$, what are $E(-2X + 5)$ and $\mathrm{Var}(-2X + 5)$?
-
-   <details>
-   <summary>Answer</summary>
-
-   $E(-2X + 5) = -2 \cdot 3 + 5 = -1$ and $\mathrm{Var}(-2X + 5) = (-2)^2 \cdot 2 = 8$. Even with a negative coefficient, the variance is multiplied by its square and never becomes negative.
-
-   </details>
-
-3. **Identifying distributions:** When five cards are drawn from a 52-card deck, which distributions do the number of hearts follow without replacement and with replacement?
-
-   <details>
-   <summary>Answer</summary>
-
-   Without replacement it follows the hypergeometric distribution $HG(n = 5, N = 52, r = 13)$, and with replacement the success probability stays at $\frac{1}{4}$, so it follows the binomial distribution $B(5, \frac{1}{4})$. Both have mean $\frac{5}{4}$, but the hypergeometric variance is smaller by the finite population correction factor $\frac{47}{51}$.
-
-   </details>
-
-4. **Uncorrelatedness and independence:** $X$ takes $-1$, $0$, and $1$ with probability $\frac{1}{3}$ each, and $Y = X^2$. Find $\mathrm{Cov}(X, Y)$ and decide whether $X$ and $Y$ are independent.
-
-   <details>
-   <summary>Answer</summary>
-
-   $E[X] = 0$ and $E[XY] = E[X^3] = \frac{-1 + 0 + 1}{3} = 0$, so $\mathrm{Cov}(X, Y) = 0 - 0 \cdot E[Y] = 0$. However, $P(X = 0, Y = 1) = 0$ while $P(X = 0)P(Y = 1) = \frac{1}{3} \cdot \frac{2}{3} = \frac{2}{9}$, so they are not independent. $Y$ is completely determined by $X$.
-
-   </details>
-
-5. **Normal approximation:** For $X \sim B(100, 0.6)$, express $P(X \le 55)$ by the normal approximation with a continuity correction.
-
-   <details>
-   <summary>Answer</summary>
-
-   $P(X \le 55) \approx P\left(Z \le \frac{55.5 - 60}{\sqrt{24}}\right) = P(Z \le -0.919) \approx 0.179$. "At most 55" includes the discrete value 55, so the boundary moves to 55.5.
-
-   </details>

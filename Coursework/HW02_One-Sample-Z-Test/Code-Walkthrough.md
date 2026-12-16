@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Load tab-separated data with `fread()` from data.table and extract columns and subsets
@@ -24,8 +24,6 @@
 - [5. Q3-4.R: Three Directions and a Decision Function](#5-q3-4r-three-directions-and-a-decision-function)
 - [6. Q5.R: Decisions at Several Significance Levels](#6-q5r-decisions-at-several-significance-levels)
 - [7. One Function for All Four Tests](#7-one-function-for-all-four-tests)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -403,71 +401,3 @@ Q5       8921  96.06658 1.325342 0.1850577231
 ```
 
 The results match the outputs of the four scripts. The boundaries of the rejection regions come from `qnorm()`. `qnorm(0.975)` is 1.959964, `qnorm(0.95)` is 1.644854, and `qnorm(0.90)` is 1.281552, the boundaries for a two-sided test at 5%, a one-sided test at 5% and a two-sided test at 10%, and a one-sided test at 10%, respectively. When the population standard deviation is unknown, `t.test(x, mu = mu0, alternative = ...)` is used in the same structure.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Preparing packages | The return value of `require()` reveals whether a package is installed, and `install.packages()` runs only when it is missing. |
-| Working directory | `sys.frame(1)$ofile` gives the location of the script run by `source()` and sets `../data` as the working directory, and the path is entered directly when running line by line. |
-| Loading data | `fread()` detects the separator and header by itself and returns a `data.table`, whose columns are taken out with `$`. |
-| Subsets | `subset(data, Disease == "COVID19")` keeps only the rows where the condition is true, and base R indexing or `which()` gives the same result. |
-| Z statistic | It is computed as `(mean(x) - mu0) / (sigma / sqrt(length(x)))`. |
-| p-values | Two-sided is `2 * pnorm(-abs(z))`, right-tailed is `pnorm(z, lower.tail = FALSE)`, and left-tailed is `pnorm(z)`, while `1 - pnorm(z)` loses precision for large $z$. |
-| Printing decisions | `if` and comparison operators compare the p-value with the significance level, and repeated decisions are wrapped in functions and `for` loops. |
-| Critical values | `qnorm(1 - alpha / 2)` is the rejection boundary of a two-sided test and `qnorm(1 - alpha)` that of a one-sided test. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Missing values:** For `x <- c(120, NA, 130)`, what do `mean(x)` and `mean(x[!is.na(x)])` return?
-
-   <details>
-   <summary>Answer</summary>
-
-   `mean(x)` returns `NA`, and `mean(x[!is.na(x)])` returns 125. `mean(x, na.rm = TRUE)` also gives 125.
-
-   </details>
-
-2. **Tail probabilities:** Write the R expressions for the left-tailed, right-tailed, and two-sided p-values of $z = -2.2$.
-
-   <details>
-   <summary>Answer</summary>
-
-   Left-tailed: `pnorm(-2.2)` (0.0139). Right-tailed: `pnorm(-2.2, lower.tail = FALSE)` (0.9861). Two-sided: `2 * pnorm(-abs(-2.2))` (0.0278).
-
-   </details>
-
-3. **Subsets:** Write code that extracts only the `HR` of subjects who are female (`Gender == 2`) and COVID19 patients.
-
-   <details>
-   <summary>Answer</summary>
-
-   `subset(data, Gender == 2 & Disease == "COVID19")$HR`. Both conditions must hold, so the logical AND `&` is used. In base R it is `data$HR[data$Gender == 2 & data$Disease == "COVID19"]`.
-
-   </details>
-
-4. **Working directory:** What happens if only line 14 of `Q1.R` is run in the console, and how can it be fixed?
-
-   <details>
-   <summary>Answer</summary>
-
-   At the top level there is no call frame, so `sys.frame(1)` raises an error and `WORK_DIR` is not created. Put the path of the data folder in directly, as in `WORK_DIR <- "Coursework/HW02_One-Sample-Z-Test/data"`, and then run line 15.
-
-   </details>
-
-5. **Critical values:** Find the rejection boundaries of a two-sided test and a right-tailed test at the 1% significance level in R.
-
-   <details>
-   <summary>Answer</summary>
-
-   Two-sided: `qnorm(0.995)` = 2.576. Right-tailed: `qnorm(0.99)` = 2.326.
-
-   </details>

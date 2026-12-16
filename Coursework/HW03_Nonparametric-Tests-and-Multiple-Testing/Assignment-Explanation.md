@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Compare two independent groups with one parametric and one nonparametric method and interpret the results
@@ -31,8 +31,6 @@
   - [8.3 The Benjamini-Hochberg Method](#83-the-benjamini-hochberg-method)
   - [8.4 Comparing the Corrections](#84-comparing-the-corrections)
 - [9. Q8. Meaning and Use of the Significant Results](#9-q8-meaning-and-use-of-the-significant-results)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -387,73 +385,3 @@ When every null hypothesis is true, p-values follow the uniform distribution on 
 2. **Information leakage:** If feature selection is done on the whole data set before evaluating a classifier, information from the test data leaks into training and inflates the performance. Feature selection must be done inside each training part of the cross-validation.
 3. **Effect size:** In large samples even small differences are significant, so priorities are set with effect sizes such as the mean difference or the fold change along with the p-values.
 4. **Confounders:** If differences in measurement time and equipment (batch effects) or variables such as age and sex are entangled with the groups, a spurious association between genes and disease can appear.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Independent two-sample t-test | It assumes normal populations with equal variances and compares $t$, the difference in means divided by the pooled standard error, with the t distribution with $n_1 + n_2 - 2$ degrees of freedom, giving $t = 2.520$ and a p-value of 0.0227 in Q1. |
-| Wilcoxon rank-sum test | It compares the locations of two distributions by ranks in the combined sample, with midranks for ties, giving $W = 61.5$ and a p-value of 0.0588 in Q1. |
-| Choosing a test | The choice rests on checking assumptions rather than on the conclusion, and in Q1, with small samples and violated normality, the Wilcoxon rank-sum test is preferable. |
-| Permutation test | It uses the exchangeability of labels under the null hypothesis to build the exact null distribution from the statistic of every split, and the p-value of the Seo statistic is $4{,}280/48{,}620 = 0.0880$. |
-| Limitations of the Seo statistic | It uses only one middle value, is not standardized by spread, has no known null distribution, takes discrete values, and loses direction through the absolute value. |
-| Gene-wise tests | 315 genes in Q5 by Welch's t-test and 12 genes in Q6 by the Pearson correlation test have p-values below 0.01. |
-| Multiple testing problem | Testing $m$ times at level $\alpha$ produces $m\alpha$ chance rejections on average, 12.74 for 1,274 tests. |
-| Bonferroni correction | It lowers the boundary to $\alpha/m$ to control the FWER at $\alpha$, and 56 genes remain in Q5. |
-| Benjamini-Hochberg method | It rejects up to the largest $k$ with $p_{(k)} \le \frac{k}{m}q$ to control the FDR at $q$, and 185 genes remain in Q5. |
-| Use of the results | Genes that pass correction become candidates for biomarkers and feature selection, but they need validation on independent samples, prevention of information leakage, and checks of effect sizes and confounders. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Midranks:** Assign midranks to the values 3, 5, 5, 8.
-
-   <details>
-   <summary>Answer</summary>
-
-   1, 2.5, 2.5, 4. The two 5s occupy ranks 2 and 3, so both receive the average 2.5.
-
-   </details>
-
-2. **Number of splits:** How many splits must be computed for an exact permutation test of two groups of six each?
-
-   <details>
-   <summary>Answer</summary>
-
-   $\binom{12}{6} = 924$, the number of ways to choose six of the twelve values as the first group.
-
-   </details>
-
-3. **Discreteness:** The only possible p-values of a permutation test statistic are 1, 0.30, 0.08, and 0.02. What is the actual probability of a type I error of this test at a nominal significance level of 5%?
-
-   <details>
-   <summary>Answer</summary>
-
-   The only p-value below 0.05 is 0.02, so the actual probability of a type I error is 0.02. The test is conservative, below its nominal significance level.
-
-   </details>
-
-4. **Bonferroni boundary:** What is the Bonferroni boundary when 20,000 genes are tested with FWER 5%? Without correction, how many genes are significant by chance on average when every null hypothesis is true?
-
-   <details>
-   <summary>Answer</summary>
-
-   The boundary is $0.05 / 20{,}000 = 2.5 \times 10^{-6}$. Without correction, on average $20{,}000 \times 0.05 = 1{,}000$ genes come out significant by chance.
-
-   </details>
-
-5. **BH procedure:** With $m = 5$, $q = 0.05$, and sorted p-values 0.001, 0.012, 0.025, 0.041, 0.300, how many hypotheses does the BH method reject?
-
-   <details>
-   <summary>Answer</summary>
-
-   The thresholds are $\frac{k}{5} \times 0.05 = 0.01, 0.02, 0.03, 0.04, 0.05$. $p_{(3)} = 0.025 \le 0.03$, while $p_{(4)} = 0.041 > 0.04$ and $p_{(5)} = 0.300 > 0.05$, so the largest $k$ is 3 and three hypotheses are rejected. On the same data the Bonferroni boundary 0.01 rejects only one.
-
-   </details>
