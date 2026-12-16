@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-17
 
 > **학습 목표:**
 > 1. `read.table()`로 탭 구분 데이터를 불러오고 `by()`, `boxplot()`, `qqnorm()`으로 집단별 분포를 살펴볼 수 있다
@@ -26,8 +26,6 @@
 - [6. Q6.R: 유전자와 키의 관련성 검정](#6-q6r-유전자와-키의-관련성-검정)
 - [7. Q7.R: 다중 검정 보정](#7-q7r-다중-검정-보정)
 - [8. 반복문을 sapply로 바꾸기](#8-반복문을-sapply로-바꾸기)
-- [요약](#요약)
-- [점검 문제](#점검-문제)
 
 ---
 
@@ -473,70 +471,3 @@ BH         185  0
 ```
 
 마지막 `sapply()`는 두 유의확률 벡터 각각에 세 가지 개수를 세는 함수를 적용해 3행 2열의 표로 모은다. Q5의 결과는 `Q5.R`, `Q7.R`의 출력과 같고, Q6는 보정하면 남는 유전자가 없다는 것을 한눈에 보여 준다.
-
----
-
-<br>
-
-## 요약
-
-| 개념 | 핵심 요약 |
-|:-----|:-----|
-| 데이터 읽기 | `read.table(파일, header = TRUE, sep = "\t", stringsAsFactors = TRUE)`로 탭 구분 파일을 읽고, 문자열 열은 알파벳순 수준의 팩터가 된다. |
-| 집단별 탐색 | `by()`로 집단별 요약과 검정을 하고, `boxplot(y ~ group)`과 `qqnorm()`, `qqline()`으로 분포와 정규성을 눈으로 확인한다. |
-| t 검정 | `t.test(y ~ group, var.equal = TRUE)`는 합동 분산 t 검정, 기본값은 Welch t 검정이며, 수식에서는 팩터의 첫째 수준에서 둘째 수준을 뺀다. |
-| Wilcoxon 검정 | `wilcox.test()`는 동점이 있으면 정규 근사를 쓰고, `correct`로 연속성 수정 여부를 정한다. |
-| 정확한 순열 검정 | `combn(n, n / 2)`로 모든 분할을 만들고 `apply()`로 분할마다 통계량을 계산한 뒤, `mean(통계량 >= 관측값)`으로 유의확률을 구한다. |
-| 유전자별 반복 검정 | 결과 표를 미리 만들고 `for (i in seq_along(...))`로 채우거나 `sapply()`로 유의확률 벡터를 만든다. |
-| 다중 검정 보정 | `p.adjust(p, "bonferroni")`와 `p.adjust(p, "BH")`의 보정 유의확률을 원래 유의수준과 비교한다. |
-
----
-
-<br>
-
-## 점검 문제
-
-1. **팩터의 수준:** `Job` 열의 수준 순서가 `Statistician`, `ComputerScientist`였다면 `t.test(numCOVID ~ Job, var.equal = TRUE)`의 출력에서 무엇이 바뀌는가?
-
-   <details>
-   <summary>정답</summary>
-
-   평균 차이가 Statistician에서 ComputerScientist를 뺀 값이 되므로 $t = -2.520$, 신뢰구간은 (-3.478, -0.300)으로 부호가 바뀐다. 양측 유의확률 0.0227은 그대로이다.
-
-   </details>
-
-2. **음수 인덱스:** `v <- c(10, 20, 30, 40)`일 때 `v[-c(1, 3)]`의 결과는?
-
-   <details>
-   <summary>정답</summary>
-
-   1번과 3번 원소를 뺀 `c(20, 40)`이다. `Q3.R`은 이 방식으로 A 집단을 뺀 나머지를 B 집단으로 만든다.
-
-   </details>
-
-3. **비율로서의 평균:** `mean(c(TRUE, FALSE, TRUE, TRUE))`의 값은 무엇이며, 순열 검정에서 이 성질을 어떻게 쓰는가?
-
-   <details>
-   <summary>정답</summary>
-
-   `TRUE`가 1, `FALSE`가 0으로 계산되어 0.75이다. 순열 통계량이 관측값 이상인지를 나타내는 논리 벡터의 평균이 곧 그런 분할의 비율, 즉 유의확률이 된다.
-
-   </details>
-
-4. **Bonferroni 보정 유의확률:** 유전자 1,274개 중 원래 유의확률이 $5 \times 10^{-6}$인 유전자의 Bonferroni 보정 유의확률은? 유의수준 1%에서 유의한가?
-
-   <details>
-   <summary>정답</summary>
-
-   $1274 \times 5 \times 10^{-6} = 0.00637$로 0.01보다 작으므로 유의하다. 같은 판단을 원래 유의확률과 경계 $0.01/1274 = 7.85 \times 10^{-6}$의 비교로도 할 수 있다.
-
-   </details>
-
-5. **반복문의 범위:** 유전자 열이 하나도 없어 `gene_cols`가 빈 벡터일 때 `for (i in 1:length(gene_cols))`는 어떻게 동작하는가?
-
-   <details>
-   <summary>정답</summary>
-
-   `1:0`은 `c(1, 0)`이므로 반복문이 두 번 실행되고 `gene_cols[1]`이 `NA`가 되어 오류가 난다. `seq_along(gene_cols)`는 빈 벡터를 돌려주므로 반복문을 한 번도 실행하지 않는다.
-
-   </details>

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Load tab-separated data with `read.table()` and explore distributions by group with `by()`, `boxplot()`, and `qqnorm()`
@@ -26,8 +26,6 @@
 - [6. Q6.R: Gene-Wise Tests of Association with Height](#6-q6r-gene-wise-tests-of-association-with-height)
 - [7. Q7.R: Multiple Testing Correction](#7-q7r-multiple-testing-correction)
 - [8. Replacing the Loops with sapply](#8-replacing-the-loops-with-sapply)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -473,70 +471,3 @@ BH         185  0
 ```
 
 The last `sapply()` applies a function that computes three counts to each of the two p-value vectors and collects them in a table of three rows and two columns. The Q5 results match the outputs of `Q5.R` and `Q7.R`, and the Q6 column shows at a glance that no gene remains after correction.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Reading data | `read.table(file, header = TRUE, sep = "\t", stringsAsFactors = TRUE)` reads a tab-separated file, and string columns become factors with alphabetically ordered levels. |
-| Exploring by group | `by()` runs summaries and tests by group, and `boxplot(y ~ group)`, `qqnorm()`, and `qqline()` show distributions and normality visually. |
-| t-test | `t.test(y ~ group, var.equal = TRUE)` is the pooled t-test and the default is Welch's t-test, and with a formula the second factor level is subtracted from the first. |
-| Wilcoxon test | `wilcox.test()` uses the normal approximation when there are ties, and `correct` decides whether the continuity correction is applied. |
-| Exact permutation test | `combn(n, n / 2)` builds every split, `apply()` computes the statistic for each split, and `mean(statistic >= observed)` gives the p-value. |
-| Repeated gene-wise tests | A result table created in advance is filled by `for (i in seq_along(...))`, or `sapply()` builds a vector of p-values. |
-| Multiple testing correction | The adjusted p-values of `p.adjust(p, "bonferroni")` and `p.adjust(p, "BH")` are compared with the original significance level. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Factor levels:** If the levels of the `Job` column were in the order `Statistician`, `ComputerScientist`, what would change in the output of `t.test(numCOVID ~ Job, var.equal = TRUE)`?
-
-   <details>
-   <summary>Answer</summary>
-
-   The difference in means would become Statistician minus ComputerScientist, so the signs would flip to $t = -2.520$ and the confidence interval (-3.478, -0.300). The two-sided p-value 0.0227 stays the same.
-
-   </details>
-
-2. **Negative indices:** For `v <- c(10, 20, 30, 40)`, what is `v[-c(1, 3)]`?
-
-   <details>
-   <summary>Answer</summary>
-
-   `c(20, 40)`, without the first and third elements. `Q3.R` uses this to form group B as the remainder after removing group A.
-
-   </details>
-
-3. **The mean as a proportion:** What is `mean(c(TRUE, FALSE, TRUE, TRUE))`, and how does a permutation test use this property?
-
-   <details>
-   <summary>Answer</summary>
-
-   `TRUE` counts as 1 and `FALSE` as 0, so it is 0.75. The mean of the logical vector indicating whether each permutation statistic is at least the observed value is the proportion of such splits, that is, the p-value.
-
-   </details>
-
-4. **Bonferroni adjusted p-value:** Among 1,274 genes, what is the Bonferroni adjusted p-value of a gene whose original p-value is $5 \times 10^{-6}$? Is it significant at the 1% level?
-
-   <details>
-   <summary>Answer</summary>
-
-   $1274 \times 5 \times 10^{-6} = 0.00637$, smaller than 0.01, so it is significant. The same decision follows from comparing the original p-value with the boundary $0.01/1274 = 7.85 \times 10^{-6}$.
-
-   </details>
-
-5. **Loop range:** If there were no gene columns and `gene_cols` were an empty vector, how would `for (i in 1:length(gene_cols))` behave?
-
-   <details>
-   <summary>Answer</summary>
-
-   `1:0` is `c(1, 0)`, so the loop would run twice, `gene_cols[1]` would be `NA`, and an error would follow. `seq_along(gene_cols)` returns an empty vector, so the loop would not run at all.
-
-   </details>
