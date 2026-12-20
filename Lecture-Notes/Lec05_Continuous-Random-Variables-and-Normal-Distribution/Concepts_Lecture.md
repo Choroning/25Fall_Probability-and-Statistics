@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-12-16
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Explain the relationship between the cumulative distribution function and the probability density function of a continuous random variable, and compute interval probabilities by integration
@@ -313,7 +313,9 @@ The table is read as follows.
 - Negative values use symmetry: $\Phi(-1.25) = 1 - \Phi(1.25) = 1 - 0.8944 = 0.1056$.
 - A third decimal place not in the table is handled by linear interpolation between neighboring values: $\Phi(2.125) \approx \frac{1}{2}\lbrace\Phi(2.12) + \Phi(2.13)\rbrace = \frac{1}{2}(0.9830 + 0.9834) = 0.9832$.
 
-> **Note:** **Software instead of the table.** Statistical software computes $\Phi(z)$ and its inverse directly, so no lookup or interpolation is needed. In R, `pnorm(1.25)` gives 0.8944, `pnorm(-1.25)` gives 0.1056, and `pnorm(2.125)` gives 0.9832; in the other direction, `qnorm(0.975)` gives 1.960, the point with cumulative probability 0.975 [2]. For this reason the GAISE College Report, a guideline for statistics education endorsed by the American Statistical Association in 2016, listed drills with z, t, chi-square, and F tables among the topics an introductory course can de-emphasize, and noted that the tables can usually be dispensed with on exams [3]. The table shows at a glance how quickly $\Phi(z)$ approaches 1 as $z$ grows, and it gives the values where software is not available. Probabilities of the other distributions in this lecture and of discrete distributions are obtained the same way; Section 9 lists the function names.
+Statistical software computes $\Phi(z)$ and its inverse directly, so no lookup or interpolation is needed. In R, `pnorm(1.25)` gives 0.8944, `pnorm(-1.25)` gives 0.1056, and `pnorm(2.125)` gives 0.9832; in the other direction, `qnorm(0.975)` gives 1.960, the point with cumulative probability 0.975 [2]. Probabilities of the other distributions in this lecture and of discrete distributions are obtained the same way; Section 9 lists the function names.
+
+> **Supplement:** **Introductory courses and distribution tables.** Because software now performs the lookup, the GAISE College Report, a guideline for statistics education endorsed by the American Statistical Association in 2016, listed drills with z, t, chi-square, and F tables among the topics an introductory course can de-emphasize, and noted that the tables can usually be dispensed with on exams [3]. The table still shows at a glance how quickly $\Phi(z)$ approaches 1 as $z$ grows, and it gives the values where software is not available.
 
 Table 4 lists values often used in tests and interval estimation. The point with right-tail probability $\alpha$, that is, $z_\alpha$ with $P(Z > z_\alpha) = \alpha$, is called the upper $\alpha$ quantile; $z_{0.05} = 1.645$, $z_{0.025} = 1.960$, and $z_{0.005} = 2.576$.
 
@@ -422,7 +424,7 @@ P(a < X < b) = P\left(\frac{a - \mu}{\sigma} < Z < \frac{b - \mu}{\sigma}\right)
 P(85 < X < 130) = P(-1 < Z < 2) = \Phi(2) - \Phi(-1) = \Phi(2) - \lbrace1 - \Phi(1)\rbrace = 0.9772 - (1 - 0.8413) = 0.8185
 ```
 
-Computed with `pnorm()` instead of the rounded table values (see the Note in Section 4.3), the result is 0.8186. As Figure 4 shows, the area on the left equals the standardized area on the right.
+Computed with `pnorm()` instead of the rounded table values (see Section 4.3), the result is 0.8186. As Figure 4 shows, the area on the left equals the standardized area on the right.
 
 ![Figure 4. Area between 85 and 130 under N(100, 15²) and the standardized area between -1 and 2 under N(0, 1)](../../images/Lec05_Standardization.png)
 
@@ -851,7 +853,7 @@ pbinom(20, size = 50, prob = 0.3)                                  # P(X <= 20) 
 
 1. G. Casella and R. L. Berger, *Statistical Inference*, 2nd ed. Pacific Grove, CA, USA: Duxbury, 2002.
 2. R Core Team, "The Normal Distribution," *R Documentation*. https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html
-3. GAISE College Report ASA Revision Committee, "Guidelines for Assessment and Instruction in Statistics Education (GAISE) College Report 2016," American Statistical Association, 2016. https://www.amstat.org/asa/files/pdfs/GAISE/GAISECollege_Full.pdf
+3. GAISE College Report ASA Revision Committee, "Guidelines for Assessment and Instruction in Statistics Education (GAISE) College Report 2016," American Statistical Association, 2016. https://www.amstat.org/docs/default-source/amstat-documents/gaisecollege_full.pdf
 4. R Core Team, "The Binomial Distribution," *R Documentation*. https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Binomial.html
 5. Student, "The probable error of a mean," *Biometrika*, vol. 6, no. 1, pp. 1-25, 1908.
 6. T. J. Lim, "Rstat: Basic statistical methods in R," GitHub repository. https://github.com/tjssu/Rstat

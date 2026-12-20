@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-12-08
+> **Last Updated:** 2026-12-20
 
 ## Table of Contents
 
@@ -107,3 +107,4 @@
 | Reference | A. J. Hayter, *Probability and Statistics for Engineers and Scientists*, 4th ed. Boston, MA, USA: Brooks/Cole, Cengage Learning, 2012. |
 | Reference | Forward-Looking Probability and Statistics (Kor. Version) |
 | Reference | D. Dalpiaz, *Applied Statistics with R*, 2020. [Online]. Available: http://daviddalpiaz.github.io/appliedstats/ An online textbook written for the STAT 420 course at the University of Illinois at Urbana-Champaign. |
+| Supplementary-Unit Reference | Lecture 9 mainly follows C. Piech, *Probability for Computer Scientists*, the Stanford CS109 course reader (<https://chrispiech.github.io/probabilityForComputerScientists/>), and Lecture 10 mainly follows A. Adhikari, J. DeNero, and D. Wagner, *Computational and Inferential Thinking: The Foundations of Data Science*, 2nd ed. (<https://inferentialthinking.com/>). |

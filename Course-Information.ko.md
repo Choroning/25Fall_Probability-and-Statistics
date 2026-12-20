@@ -2,7 +2,7 @@
 
 [레포지토리 안내](README.ko.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **최종 수정일:** 2026-12-08
+> **최종 수정일:** 2026-12-20
 
 ## 목차
 
@@ -107,3 +107,4 @@
 | 참고 도서 | A. J. Hayter, *Probability and Statistics for Engineers and Scientists*, 4th ed. Boston, MA, USA: Brooks/Cole, Cengage Learning, 2012. |
 | 참고 도서 | Forward-Looking Probability and Statistics (Kor. Version) |
 | 참고 도서 | D. Dalpiaz, *Applied Statistics with R*, 2020. [Online]. Available: http://daviddalpiaz.github.io/appliedstats/ University of Illinois at Urbana-Champaign의 STAT 420 과목을 위해 쓴 온라인 교재입니다. |
+| 보충 단원 참고 자료 | 9강은 C. Piech, *Probability for Computer Scientists*, Stanford CS109 강의 노트 (<https://chrispiech.github.io/probabilityForComputerScientists/>)를, 10강은 A. Adhikari, J. DeNero, and D. Wagner, *Computational and Inferential Thinking: The Foundations of Data Science*, 2nd ed. (<https://inferentialthinking.com/>)를 주로 따랐습니다. |

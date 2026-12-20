@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-12-16
+> **최종 수정일:** 2026-12-20
 
 > **학습 목표:**
 > 1. 연속확률변수의 누적분포함수와 확률밀도함수의 관계를 설명하고, 구간의 확률을 적분으로 계산할 수 있다
@@ -313,7 +313,9 @@ $z = 1$에서 이 급수의 처음 21개 항을 더하면 $\Phi(1) = 0.8413447$�
 - 음수는 대칭성을 쓴다. $\Phi(-1.25) = 1 - \Phi(1.25) = 1 - 0.8944 = 0.1056$이다.
 - 표에 없는 소수 셋째 자리는 이웃한 두 값 사이를 선형 보간한다. $\Phi(2.125) \approx \frac{1}{2}\lbrace\Phi(2.12) + \Phi(2.13)\rbrace = \frac{1}{2}(0.9830 + 0.9834) = 0.9832$이다.
 
-> **참고:** **표 대신 소프트웨어.** 통계 소프트웨어는 $\Phi(z)$와 그 역함수를 직접 계산하므로 표를 찾거나 보간할 필요가 없다. R에서 `pnorm(1.25)`는 0.8944, `pnorm(-1.25)`는 0.1056, `pnorm(2.125)`는 0.9832를 주고, 거꾸로 `qnorm(0.975)`는 누적 확률이 0.975인 점 1.960을 준다 [2]. 미국통계학회가 2016년에 승인한 통계 교육 지침인 GAISE 대학 보고서는 이런 이유로 z, t, 카이제곱, F 분포표를 찾는 연습을 입문 과목에서 비중을 줄일 주제로 꼽았고, 시험에서도 표를 대체로 뺄 수 있다고 보았다 [3]. 표는 $z$가 커질수록 $\Phi(z)$가 1에 얼마나 빨리 가까워지는지를 한눈에 보여 주며, 소프트웨어를 쓸 수 없는 자리에서는 표로 값을 구한다. 이 단원의 다른 분포와 이산분포의 확률도 같은 방식으로 구하며, 함수의 이름은 9절에 정리되어 있다.
+통계 소프트웨어는 $\Phi(z)$와 그 역함수를 직접 계산하므로 표를 찾거나 보간할 필요가 없다. R에서 `pnorm(1.25)`는 0.8944, `pnorm(-1.25)`는 0.1056, `pnorm(2.125)`는 0.9832를 주고, 거꾸로 `qnorm(0.975)`는 누적 확률이 0.975인 점 1.960을 준다 [2]. 이 단원의 다른 분포와 이산분포의 확률도 같은 방식으로 구하며, 함수의 이름은 9절에 정리되어 있다.
+
+> **보충:** **입문 과목과 분포표.** 미국통계학회가 2016년에 승인한 통계 교육 지침인 GAISE 대학 보고서는 소프트웨어가 표 찾기를 대신한다는 이유로 z, t, 카이제곱, F 분포표를 찾는 연습을 입문 과목에서 비중을 줄일 주제로 꼽았고, 시험에서도 표를 대체로 뺄 수 있다고 보았다 [3]. 그래도 표는 $z$가 커질수록 $\Phi(z)$가 1에 얼마나 빨리 가까워지는지를 한눈에 보여 주며, 소프트웨어를 쓸 수 없는 자리에서는 표로 값을 구한다.
 
 검정과 구간 추정에서 자주 쓰는 값은 표 4와 같다. 오른쪽 꼬리 확률이 $\alpha$인 점, 즉 $P(Z > z_\alpha) = \alpha$인 $z_\alpha$를 위쪽 $\alpha$ 분위수라 하며, $z_{0.05} = 1.645$, $z_{0.025} = 1.960$, $z_{0.005} = 2.576$이다.
 
@@ -422,7 +424,7 @@ P(a < X < b) = P\left(\frac{a - \mu}{\sigma} < Z < \frac{b - \mu}{\sigma}\right)
 P(85 < X < 130) = P(-1 < Z < 2) = \Phi(2) - \Phi(-1) = \Phi(2) - \lbrace1 - \Phi(1)\rbrace = 0.9772 - (1 - 0.8413) = 0.8185
 ```
 
-표의 반올림한 값 대신 `pnorm()`으로 계산하면(4.3절의 참고 상자) 0.8186이다. 그림 4처럼 왼쪽의 넓이와 표준화한 오른쪽의 넓이는 같다.
+표의 반올림한 값 대신 `pnorm()`으로 계산하면(4.3절) 0.8186이다. 그림 4처럼 왼쪽의 넓이와 표준화한 오른쪽의 넓이는 같다.
 
 ![그림 4. N(100, 15²)에서 85와 130 사이의 넓이와 표준화한 N(0, 1)에서 -1과 2 사이의 넓이](../../images/Lec05_Standardization.png)
 
@@ -851,7 +853,7 @@ pbinom(20, size = 50, prob = 0.3)                                  # P(X <= 20) 
 
 1. G. Casella and R. L. Berger, *Statistical Inference*, 2nd ed. Pacific Grove, CA, USA: Duxbury, 2002.
 2. R Core Team, "The Normal Distribution," *R Documentation*. https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html
-3. GAISE College Report ASA Revision Committee, "Guidelines for Assessment and Instruction in Statistics Education (GAISE) College Report 2016," American Statistical Association, 2016. https://www.amstat.org/asa/files/pdfs/GAISE/GAISECollege_Full.pdf
+3. GAISE College Report ASA Revision Committee, "Guidelines for Assessment and Instruction in Statistics Education (GAISE) College Report 2016," American Statistical Association, 2016. https://www.amstat.org/docs/default-source/amstat-documents/gaisecollege_full.pdf
 4. R Core Team, "The Binomial Distribution," *R Documentation*. https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Binomial.html
 5. Student, "The probable error of a mean," *Biometrika*, vol. 6, no. 1, pp. 1-25, 1908.
 6. T. J. Lim, "Rstat: Basic statistical methods in R," GitHub repository. https://github.com/tjssu/Rstat

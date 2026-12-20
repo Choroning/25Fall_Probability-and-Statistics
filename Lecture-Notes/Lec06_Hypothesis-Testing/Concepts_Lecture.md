@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Define statistics, estimators, and unbiasedness, and show that the sample mean and sample variance are unbiased estimators
@@ -114,6 +114,8 @@ Var(\bar{X}) = Var\left(\frac{1}{n}\sum_{i=1}^{n} X_i\right) = \frac{1}{n^2}\sum
 
 The standard deviation of the sample mean is $\sigma/\sqrt{n}$. The more data there are, the more tightly the sample mean gathers around the population mean, but the rate is proportional to $\sqrt{n}$, so halving the spread requires four times as many observations.
 
+> **Supplement:** **Chebyshev's inequality and the law of large numbers.** The intuition that values far from the mean are rare when the variance is small can be stated exactly with the following inequalities. For a nonnegative random variable $Y$ and a constant $c > 0$, Markov's inequality $P(Y \geq c) \leq E(Y)/c$ holds, and applying it to $Y = (X - \mu)^2$ gives Chebyshev's inequality $P(\lvert X - \mu \rvert \geq c) \leq Var(X)/c^2$ for every distribution with finite variance [1]. For the sample mean this reads $P(\lvert \bar{X} - \mu \rvert \geq \varepsilon) \leq \sigma^2/(n\varepsilon^2)$, and since the right side goes to 0 as $n \to \infty$, it proves the weak law of large numbers in Section 2.2 of Lecture 2 [1]. When the probability $p$ of heads is estimated by the proportion of heads $\hat{p}$, $\sigma^2 = p(1 - p) \leq 1/4$, so $n \geq 1/(4\varepsilon^2\delta)$ guarantees $P(\lvert \hat{p} - p \rvert \geq \varepsilon) \leq \delta$, and with $\varepsilon = 0.1$ and $\delta = 0.05$, $n = 500$ suffices [1]. This bound ignores the shape of the distribution and is therefore loose. The normal approximation from the central limit theorem in Section 8 of Lecture 5 gives $1.96 \times 0.5/\sqrt{n} \leq 0.1$ for $p = 0.5$, so $n = 97$ is enough.
+
 ### 1.4 Unbiasedness of the Sample Variance
 
 The sample variance divides by $n - 1$ rather than $n$ because of unbiasedness. First, we show the following identity by squaring $X_i - \bar{X} = (X_i - \mu) - (\bar{X} - \mu)$, summing, and using $\sum (X_i - \mu) = n(\bar{X} - \mu)$.
@@ -148,7 +150,7 @@ If the population is normal, the sampling distribution of the sample mean is exa
 X_1, X_2, \ldots, X_n \overset{iid}{\sim} N(\mu, \sigma^2) \quad\Rightarrow\quad \bar{X} = \frac{1}{n}\sum_{i=1}^{n} X_i \sim N\left(\mu, \frac{\sigma^2}{n}\right)
 ```
 
-The reason has two steps. First, a sum of independent normal random variables is normal [1], so $Y = \sum_{i=1}^{n} X_i \sim N(n\mu, n\sigma^2)$; the mean and variance come from linearity of expectation and independence. Second, $\bar{X} = Y/n$ is a linear transformation of $Y$, so by Lecture 5, Section 5.3, it follows $N(n\mu/n, n\sigma^2/n^2) = N(\mu, \sigma^2/n)$.
+The reason has two steps. First, a sum of independent normal random variables is normal [2], so $Y = \sum_{i=1}^{n} X_i \sim N(n\mu, n\sigma^2)$; the mean and variance come from linearity of expectation and independence. Second, $\bar{X} = Y/n$ is a linear transformation of $Y$, so by Lecture 5, Section 5.3, it follows $N(n\mu/n, n\sigma^2/n^2) = N(\mu, \sigma^2/n)$.
 
 ```math
 Y = \sum_{i=1}^{n} X_i \sim N(n\mu, n\sigma^2) \quad\Rightarrow\quad \bar{X} = \frac{1}{n}Y \sim N\left(\mu, \frac{\sigma^2}{n}\right)
@@ -495,7 +497,7 @@ The smaller the p-value, the stronger the evidence in the data against $H_0$. A 
 
 For example, $P = 0.27$ means non-significant evidence against $H_0$, and $P = 0.01$ means highly significant evidence. However, it is unwise to draw firm borders for significance. $P = 0.049$ and $P = 0.051$ carry almost the same strength of evidence, so calling one "significant" and the other "not significant" as if they were opposite conclusions is a mistake.
 
-> **Caution:** p-values are often misinterpreted. The statement of the American Statistical Association (ASA) stresses the following [2]. A p-value is not the probability that $H_0$ is true, nor the probability that the result arose by chance alone; it only indicates how incompatible the data are with $H_0$ and the model's assumptions. A small p-value does not mean that an effect is large or important; with a very large sample, even a practically meaningless small difference yields a small p-value. A large p-value is not evidence that $H_0$ is true either. Therefore, do not report the p-value alone; report the size of the effect (for example $`\bar{x} - \mu_0`$) and a confidence interval as well.
+> **Caution:** p-values are often misinterpreted. The statement of the American Statistical Association (ASA) stresses the following [3]. A p-value is not the probability that $H_0$ is true, nor the probability that the result arose by chance alone; it only indicates how incompatible the data are with $H_0$ and the model's assumptions. A small p-value does not mean that an effect is large or important; with a very large sample, even a practically meaningless small difference yields a small p-value. A large p-value is not evidence that $H_0$ is true either. Therefore, do not report the p-value alone; report the size of the effect (for example $`\bar{x} - \mu_0`$) and a confidence interval as well.
 
 ### 6.5 Significance Level and Rejection Region
 
@@ -724,7 +726,7 @@ Why this statistic follows the t distribution is explained by the results of Lec
 
 ### 8.3 Without Equal Variances: Welch's t-Test
 
-If the two population variances may differ, **Welch's t-test**, which uses the variance of each group separately instead of the pooled variance, is used [3].
+If the two population variances may differ, **Welch's t-test**, which uses the variance of each group separately instead of the pooled variance, is used [4].
 
 ```math
 t_{W} = \frac{\bar{X} - \bar{Y}}{\sqrt{\dfrac{S_1^2}{n_1} + \dfrac{S_2^2}{n_2}}}, \qquad \nu = \frac{\left(\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}\right)^2}{\dfrac{(s_1^2/n_1)^2}{n_1 - 1} + \dfrac{(s_2^2/n_2)^2}{n_2 - 1}}
@@ -843,7 +845,7 @@ Pairing increases power because of the variance. If the two values of the same i
 
 ### 9.3 R Practice: Sleep Data
 
-R's built-in `sleep` data record the increase in hours of sleep for 10 patients, each given two sleeping drugs [4]. These are also the data Student analyzed when introducing the t distribution [5]. The same patients took both drugs, so the data are paired.
+R's built-in `sleep` data record the increase in hours of sleep for 10 patients, each given two sleeping drugs [5]. These are also the data Student analyzed when introducing the t distribution [6]. The same patients took both drugs, so the data are paired.
 
 | Patient | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |:-----|:-----|:-----|:-----|:-----|:-----|:-----|:-----|:-----|:-----|:-----|
@@ -1073,8 +1075,9 @@ t-tests are all performed with `t.test()`, whose main arguments are listed in Ta
 
 ## References
 
-1. G. Casella and R. L. Berger, *Statistical Inference*, 2nd ed. Pacific Grove, CA, USA: Duxbury, 2002.
-2. R. L. Wasserstein and N. A. Lazar, "The ASA statement on p-values: Context, process, and purpose," *The American Statistician*, vol. 70, no. 2, pp. 129-133, 2016.
-3. B. L. Welch, "The generalization of 'Student's' problem when several different population variances are involved," *Biometrika*, vol. 34, no. 1/2, pp. 28-35, 1947.
-4. A. R. Cushny and A. R. Peebles, "The action of optical isomers: II. Hyoscines," *The Journal of Physiology*, vol. 32, pp. 501-510, 1905.
-5. Student, "The probable error of a mean," *Biometrika*, vol. 6, no. 1, pp. 1-25, 1908.
+1. UC Berkeley CS 70, "Note 23: Concentration inequalities and the laws of large numbers," *CS 70: Discrete Mathematics and Probability Theory, Course Notes*, Fall 2026. https://www.eecs70.org/assets/pdf/notes/n23.pdf
+2. G. Casella and R. L. Berger, *Statistical Inference*, 2nd ed. Pacific Grove, CA, USA: Duxbury, 2002.
+3. R. L. Wasserstein and N. A. Lazar, "The ASA statement on p-values: Context, process, and purpose," *The American Statistician*, vol. 70, no. 2, pp. 129-133, 2016.
+4. B. L. Welch, "The generalization of 'Student's' problem when several different population variances are involved," *Biometrika*, vol. 34, no. 1/2, pp. 28-35, 1947.
+5. A. R. Cushny and A. R. Peebles, "The action of optical isomers: II. Hyoscines," *The Journal of Physiology*, vol. 32, pp. 501-510, 1905.
+6. Student, "The probable error of a mean," *Biometrika*, vol. 6, no. 1, pp. 1-25, 1908.
