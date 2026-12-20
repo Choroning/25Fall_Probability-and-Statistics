@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Install R and RStudio, and work with the RStudio panes, the working directory, and the workspace
@@ -108,9 +108,9 @@ On Windows, download and run the installer (`.exe`) under base; on macOS, downlo
 
 ### 2.2 Installing RStudio
 
-**RStudio** is an integrated development environment for R (Section 3). The company that develops it, RStudio, PBC, renamed itself Posit (Posit Software, PBC) in 2022 [2]. RStudio Desktop is now downloaded from the download page in Posit's RStudio User Guide, [https://docs.posit.co/ide/user/download.html](https://docs.posit.co/ide/user/download.html) [3]. The former addresses `https://www.rstudio.com/products/rstudio/download/` and `https://posit.co/download/rstudio-desktop/` both lead to this user guide.
+**RStudio** is an integrated development environment for R (Section 3), developed by Posit (Posit Software, PBC), the name that RStudio, PBC took in 2022 [2]. RStudio is downloaded from the download page in Posit's RStudio User Guide, [https://docs.posit.co/ide/user/download.html](https://docs.posit.co/ide/user/download.html), which also notes that RStudio needs a separate installation of R because most systems do not come with one [3].
 
-RStudio comes as **RStudio Desktop**, which is installed and used on a personal computer, and **RStudio Server**, which is installed on a server and used through a web browser. The former download page split each of them into a free open-source license edition and a paid commercial license edition and showed four products: RStudio Desktop (open source), RStudio Desktop (commercial), RStudio Server (open source), and RStudio Server Pro (commercial); the commercial editions are now offered as RStudio Desktop Pro and Posit Workbench [2], [3]. The free open-source edition of RStudio Desktop is enough for self-study and for the exercises of this course.
+RStudio comes as **RStudio Desktop**, which is installed and used on a personal computer, and **RStudio Server**, which is installed on a server and used through a web browser, and both have a free open-source edition and a paid commercial edition (RStudio Desktop Pro, Posit Workbench) [3]. The free open-source edition of RStudio Desktop is enough for self-study and for the exercises of this course.
 
 ### 2.3 Checking the Installation
 
@@ -157,23 +157,14 @@ The console in Figure 2 shows the message R prints at startup, and the code edit
 
 ### 3.3 Shortcuts and Cheat Sheets
 
-Memorizing the key bindings for the operations you use most speeds up your work considerably. RStudio provides a **cheat sheet** that summarizes the most widely used commands and shortcuts on one or two pages; choose Help > Cheatsheets > RStudio IDE Cheat Sheet to open it. The menu in Figure 3 also lists Data Transformation with dplyr, Data Visualization with ggplot2, package development with devtools, web applications with shiny, interfacing Spark with sparklyr, the R Markdown cheat sheet, and the R Markdown Reference Guide. The list of cheat sheets in the menu differs between RStudio versions.
+Memorizing the key bindings for the operations you use most speeds up your work considerably. RStudio provides a **cheat sheet** that summarizes the most widely used commands and shortcuts on one or two pages; choose Help > Cheatsheets > RStudio IDE Cheat Sheet to open it.
 
-![Figure 3. The Help > Cheatsheets menu of RStudio and its list of cheat sheets](../../images/Lec01_p08.png)
-
-*Figure 3. The Help > Cheatsheets menu of RStudio and its list of cheat sheets*
-
-The following shortcuts are used frequently in RStudio [4]. The full list is under Help > Keyboard Shortcuts Help (Alt+Shift+K).
+The following are the two shortcuts used most often in RStudio [4]. The full list is under Help > Keyboard Shortcuts Help (Alt+Shift+K).
 
 | Action | Windows, Linux | macOS |
 |:-----|:---------------|:------|
-| Open a new R script | Ctrl+Shift+N | Cmd+Shift+N |
 | Run the current line or selection | Ctrl+Enter | Cmd+Return |
-| Run from the start of the script to the current line | Ctrl+Alt+B | Cmd+Option+B |
-| Comment or uncomment the selected lines | Ctrl+Shift+C | Cmd+Shift+C |
 | Insert the assignment operator `<-` | Alt+- | Option+- |
-| Save the script | Ctrl+S | Cmd+S |
-| Show the list of shortcuts | Alt+Shift+K | Option+Shift+K |
 
 *Table 3. Frequently used RStudio shortcuts*
 
@@ -281,7 +272,7 @@ Every R function has a help page describing its usage, the meaning of its argume
 
 *Table 6. Functions that open help pages*
 
-The front page opened by `help.start()` has three parts. **Manuals** holds the official manuals such as An Introduction to R, The R Language Definition, Writing R Extensions, R Installation and Administration, R Data Import/Export, and R Internals; **Reference** holds the list of help pages of the installed packages (Packages) and a search facility (Search Engine & Keywords); and **Miscellaneous Material** holds About R, Authors, Resources, License, Frequently Asked Questions, Thanks, the change log (NEWS), User Manuals, and Technical papers. R for Windows adds below them a part with the change log and FAQ specific to the Windows version (Material specific to the Windows port).
+From the front page opened by `help.start()`, **Manuals** opens R's official manuals such as An Introduction to R, and **Reference** opens the list of help pages of the installed packages and a search facility.
 
 ```r
 help(head)               # help page of the function head()
@@ -300,7 +291,7 @@ Packages are often called "R libraries", but strictly speaking a **library** in 
 
 ### 5.3 Installing and Loading Packages
 
-The first step in finding and installing packages is to set the **repositories** from which packages are downloaded. Running `setRepositories()` in an interactive session shows a menu of repositories such as CRAN, BioC software, BioC annotation, BioC experiment, CRAN (extras), R-Forge, and rforge.net, and by default only CRAN is selected. BioC is Bioconductor, a repository of bioinformatics packages. In most cases CRAN alone is enough. Giving the numbers directly without the menu, as in `setRepositories(ind = 1:7)`, selects repositories 1 through 7 of the list at once.
+The first step in finding and installing packages is to set the **repositories** from which packages are downloaded. Running `setRepositories()` in an interactive session shows a menu of repositories; by default only CRAN is selected, and in most cases CRAN alone is enough. When another repository such as Bioconductor (BioC), a repository of bioinformatics packages, is needed, select it in the menu, or select several repositories at once by their numbers in the list, as in `setRepositories(ind = 1:7)`.
 
 ```r
 ## Set repository for downloading R packages
@@ -327,6 +318,8 @@ The argument of `install.packages()` is a quoted string, whereas `library()` acc
 - CRAN lists all registered packages by name at [https://cran.r-project.org/web/packages/available_packages_by_name.html](https://cran.r-project.org/web/packages/available_packages_by_name.html).
 - Searching a search engine in English for what you want to do is also fast. For example, searching for "R package for boxplot" finds packages that draw box plots, together with usage examples.
 - An image search lets you compare at a glance the look of plots drawn with various packages and choose a package with the style you want. Searching for box plots shows a variety of plots drawn with R's base `boxplot()`, ggplot2's `geom_boxplot()`, and others.
+
+> **Supplement:** **Topic guides and AI assistants.** CRAN provides Task Views at [https://cran.r-project.org/web/views/](https://cran.r-project.org/web/views/), which guide users to the packages relevant to a topic such as Bayesian inference, probability distributions, or experimental design [5]. An AI assistant can also suggest packages for a task. In a study of the code samples generated by 16 code-generating LLMs, however, the average share of package names that do not exist was at least 5.2% for commercial models and at least 21.7% for open-source models [6]. Before installing a suggested package, check on the CRAN list above that it exists, and after installing it, check its usage with `help(package = "P")`.
 
 ---
 
@@ -392,7 +385,7 @@ x[x > 25]
 
 ### 6.2 Basic Types and Coercion
 
-The four most frequently used basic types that the elements of a vector can have are as follows. There are also the complex type `complex` and the type `raw`, which holds bytes [5].
+The four most frequently used basic types that the elements of a vector can have are as follows. There are also the complex type `complex` and the type `raw`, which holds bytes [7].
 
 | Type (`typeof()`) | `class()` | Meaning | Examples |
 |:--------------------|:----------|:---|:---|
@@ -665,11 +658,11 @@ f(x) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left( -\frac{(x - \mu)^2}{2\sigma^2} \
 
 The curve is bell-shaped, peaks at $x = \mu$, and is symmetric about $\mu$; the larger $\sigma^2$ is, the lower and wider it spreads. Normal distributions are important in statistics for representing real-valued random variables whose distributions are not known exactly, because quantities determined by the sum of many small factors, such as measurement errors or heights, are often approximately normal. A random variable with a normal distribution is said to be normally distributed, and such a random variable is also called a **normal deviate**. Lecture 5 covers the properties of the normal distribution in detail.
 
-![Figure 4. Probability density functions of four normal distributions with different means and variances](../../images/Lec01_Normal-Densities.png)
+![Figure 3. Probability density functions of four normal distributions with different means and variances](../../images/Lec01_Normal-Densities.png)
 
-*Figure 4. Probability density functions of four normal distributions with different means and variances*
+*Figure 3. Probability density functions of four normal distributions with different means and variances*
 
-Three curves in Figure 4 share the mean 0 and have variances 0.2, 1, and 5; the smaller the variance, the higher and narrower the curve gathers around 0. The green curve has mean -2 and variance 0.5, so it is symmetric about -2, higher and narrower than the red curve with variance 1 but lower and wider than the blue curve with variance 0.2.
+Three curves in Figure 3 share the mean 0 and have variances 0.2, 1, and 5; the smaller the variance, the higher and narrower the curve gathers around 0. The green curve has mean -2 and variance 0.5, so it is symmetric about -2, higher and narrower than the red curve with variance 1 but lower and wider than the blue curve with variance 0.2.
 
 > **Caution:** The third argument of `rnorm()` is the **standard deviation** $\sigma$, not the variance $\sigma^2$. To draw values from the normal distribution with variance 5, write `rnorm(n, mean = 0, sd = sqrt(5))`.
 
@@ -840,7 +833,7 @@ sd(x)
 [1] 2.483277
 ```
 
-> **Note:** Textbooks and software compute quartiles in slightly different ways; R's `quantile()` offers nine methods through its `type` argument, and the default is the method above (`type = 7`) [6]. With large data, the differences between methods are small.
+> **Note:** Textbooks and software compute quartiles in slightly different ways; R's `quantile()` offers nine methods through its `type` argument, and the default is the method above (`type = 7`) [8]. With large data, the differences between methods are small.
 
 Now apply these functions to `ourData`.
 
@@ -903,20 +896,20 @@ boxplot(Height ~ Gender, data = ourData, col = c("blue", "red"))
 ```
 
 - **Histogram:** `hist(x)` divides the range of the values into intervals of equal width and draws the number of observations in each interval (Frequency) as the height of a bar. It shows the shape of a distribution (center, spread, skewness, number of peaks).
-- **Box plot:** The lower and upper edges of the box are approximately $Q_1$ and $Q_3$, and the thick line inside the box is the median. The lines extending up and down from the box (whiskers) reach the most extreme observations within 1.5 times the interquartile range $Q_3 - Q_1$ from the box edges, and observations farther out are drawn separately as points, as candidate outliers [7].
+- **Box plot:** The lower and upper edges of the box are approximately $Q_1$ and $Q_3$, and the thick line inside the box is the median. The lines extending up and down from the box (whiskers) reach the most extreme observations within 1.5 times the interquartile range $Q_3 - Q_1$ from the box edges, and observations farther out are drawn separately as points, as candidate outliers [9].
 - **Model formula `Height ~ Gender`:** It means to split the variable on the left of `~` by the categories of the variable on the right. `data = ourData` makes R look for both variables among the columns of `ourData`. `col` sets the box colors in the order of the levels (Female, Male).
 
-![Figure 5. Histogram of the men's heights (left) and box plot of height by gender (right)](../../images/Lec01_Base-Graphics.png)
+![Figure 4. Histogram of the men's heights (left) and box plot of height by gender (right)](../../images/Lec01_Base-Graphics.png)
 
-*Figure 5. Histogram of the men's heights (left) and box plot of height by gender (right)*
+*Figure 4. Histogram of the men's heights (left) and box plot of height by gender (right)*
 
-The histogram in Figure 5 shows that the heights of the 10 men are scattered between 172cm and 176cm. The box plot shows at a glance that the boxes of the two groups do not overlap at all, so the men are clearly taller than the women, and that the women's heights are more spread out (longer box and whiskers).
+The histogram in Figure 4 shows that the heights of the 10 men are scattered between 172cm and 176cm. The box plot shows at a glance that the boxes of the two groups do not overlap at all, so the men are clearly taller than the women, and that the women's heights are more spread out (longer box and whiskers).
 
 ### 8.4 Visualization with ggplot2 and ggpubr
 
-Visualization matters in statistical analysis, because summary values such as the mean and standard deviation do not reveal the shape of a distribution. Anscombe presented four datasets with nearly identical means, variances, correlation coefficients, and regression lines but entirely different scatter plots, showing why data should be plotted before analysis [8].
+Visualization matters in statistical analysis, because summary values such as the mean and standard deviation do not reveal the shape of a distribution. Anscombe presented four datasets with nearly identical means, variances, correlation coefficients, and regression lines but entirely different scatter plots, showing why data should be plotted before analysis [10].
 
-More refined plots than base graphics are drawn with third-party packages such as **ggplot2** and **ggpubr**. **ggplot2** builds a plot by stacking layers with `+` according to the grammar of graphics: the data (`data`), the mapping of variables to visual properties (`aes()`, aesthetic mapping), and the shapes to draw (`geom_*()`) [9]. **ggpubr** is built on ggplot2 and draws publication-ready plots with a single function call [10].
+More refined plots than base graphics are drawn with third-party packages such as **ggplot2** and **ggpubr**. **ggplot2** builds a plot by stacking layers with `+` according to the grammar of graphics: the data (`data`), the mapping of variables to visual properties (`aes()`, aesthetic mapping), and the shapes to draw (`geom_*()`) [11]. **ggpubr** is built on ggplot2 and draws publication-ready plots with a single function call [12].
 
 ```r
 library(ggpubr)   # also loads ggplot2
@@ -942,13 +935,13 @@ ggboxplot(ourData, x = "Gender", y = "Height",
 
 *Table 13. Main arguments of the ggpubr plotting functions*
 
-![Figure 6. Density plot of height by gender (left) and box plot with the observations added (right), drawn with ggpubr](../../images/Lec01_ggpubr-Plots.png)
+![Figure 5. Density plot of height by gender (left) and box plot with the observations added (right), drawn with ggpubr](../../images/Lec01_ggpubr-Plots.png)
 
-*Figure 6. Density plot of height by gender (left) and box plot with the observations added (right), drawn with ggpubr*
+*Figure 5. Density plot of height by gender (left) and box plot with the observations added (right), drawn with ggpubr*
 
 The density plot shows that the two groups form two separate peaks, and the means marked with dashed lines (about 162.4 and 173.7) lie near the center of each peak. The box plot with the individual observations shows that one woman's height (167.2cm) stands apart above those of the other women. Such features, invisible in the summary values alone, emerge in the plots.
 
-> **Note:** The value 167.2cm is the end of the upper whisker in the base `boxplot()` of Figure 5 but lies outside the whisker in Figure 6. The base `boxplot()` sets the box edges by Tukey's hinges, giving the upper limit $163.83 + 1.5 \times (163.83 - 161.46) \approx 167.39$, whereas ggplot2 uses the default method of `quantile()`, giving the limit $163.66 + 1.5 \times (163.66 - 161.47) \approx 166.93$. Different definitions of quartiles can lead to different outlier decisions.
+> **Note:** The value 167.2cm is the end of the upper whisker in the base `boxplot()` of Figure 4 but lies outside the whisker in Figure 5. The base `boxplot()` sets the box edges by Tukey's hinges, giving the upper limit $163.83 + 1.5 \times (163.83 - 161.46) \approx 167.39$, whereas ggplot2 uses the default method of `quantile()`, giving the limit $163.66 + 1.5 \times (163.66 - 161.47) \approx 166.93$. Different definitions of quartiles can lead to different outlier decisions.
 
 The same box plot can also be written directly in the ggplot2 grammar.
 
@@ -1069,9 +1062,11 @@ ggplot(ourData, aes(x = Gender, y = Height, color = Gender, fill = Gender)) +
 2. J. J. Allaire and H. Wickham, "RStudio is becoming Posit," *Posit Blog*, Jul. 27, 2022, https://posit.co/blog/rstudio-is-becoming-posit/
 3. Posit Software, PBC, "Download RStudio," *RStudio IDE User Guide*, https://docs.posit.co/ide/user/download.html
 4. Posit Software, PBC, "Keyboard shortcuts," *RStudio IDE User Guide*, https://docs.posit.co/ide/user/ide/reference/shortcuts.html
-5. W. N. Venables, D. M. Smith, and the R Core Team, "An Introduction to R," https://cran.r-project.org/doc/manuals/r-release/R-intro.html
-6. R. J. Hyndman and Y. Fan, "Sample quantiles in statistical packages," *The American Statistician*, vol. 50, no. 4, pp. 361-365, 1996.
-7. J. W. Tukey, *Exploratory Data Analysis*. Reading, MA, USA: Addison-Wesley, 1977.
-8. F. J. Anscombe, "Graphs in statistical analysis," *The American Statistician*, vol. 27, no. 1, pp. 17-21, 1973.
-9. H. Wickham, *ggplot2: Elegant Graphics for Data Analysis*, 2nd ed. Cham, Switzerland: Springer, 2016.
-10. A. Kassambara, "ggpubr: ggplot2 Based Publication Ready Plots," R package, https://rpkgs.datanovia.com/ggpubr/
+5. CRAN, "CRAN Task Views," https://cran.r-project.org/web/views/
+6. J. Spracklen, R. Wijewickrama, A. H. M. N. Sakib, A. Maiti, B. Viswanath, and M. Jadliwala, "We have a package for you! A comprehensive analysis of package hallucinations by code generating LLMs," in *Proc. 34th USENIX Security Symposium*, 2025. arXiv:2406.10279.
+7. W. N. Venables, D. M. Smith, and the R Core Team, "An Introduction to R," https://cran.r-project.org/doc/manuals/r-release/R-intro.html
+8. R. J. Hyndman and Y. Fan, "Sample quantiles in statistical packages," *The American Statistician*, vol. 50, no. 4, pp. 361-365, 1996.
+9. J. W. Tukey, *Exploratory Data Analysis*. Reading, MA, USA: Addison-Wesley, 1977.
+10. F. J. Anscombe, "Graphs in statistical analysis," *The American Statistician*, vol. 27, no. 1, pp. 17-21, 1973.
+11. H. Wickham, *ggplot2: Elegant Graphics for Data Analysis*, 2nd ed. Cham, Switzerland: Springer, 2016.
+12. A. Kassambara, "ggpubr: ggplot2 Based Publication Ready Plots," R package, https://rpkgs.datanovia.com/ggpubr/

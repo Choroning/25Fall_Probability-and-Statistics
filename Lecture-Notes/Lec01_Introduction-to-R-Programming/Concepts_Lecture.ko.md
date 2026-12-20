@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
 
 > **학습 목표:**
 > 1. R과 RStudio를 설치하고, RStudio의 창 구성과 작업 디렉토리, 작업 공간을 다룰 수 있다
@@ -108,9 +108,9 @@ Windows는 base의 설치 파일(`.exe`)을, macOS는 칩에 맞는 `.pkg` 파�
 
 ### 2.2 RStudio 설치
 
-**RStudio**는 R을 위한 통합 개발 환경(3절)이다. RStudio를 만든 회사 RStudio, PBC는 2022년에 이름을 Posit(Posit Software, PBC)으로 바꾸었다 [2]. 지금 RStudio Desktop은 Posit의 RStudio 사용자 설명서에 있는 내려받기 페이지 [https://docs.posit.co/ide/user/download.html](https://docs.posit.co/ide/user/download.html)에서 받는다 [3]. 예전 주소인 `https://www.rstudio.com/products/rstudio/download/`와 `https://posit.co/download/rstudio-desktop/` 두 곳은 모두 이 사용자 설명서로 연결된다.
+**RStudio**는 R을 위한 통합 개발 환경(3절)이며, RStudio, PBC가 2022년에 이름을 바꾼 Posit(Posit Software, PBC)이 만든다 [2]. RStudio는 Posit의 RStudio 사용자 설명서에 있는 내려받기 페이지 [https://docs.posit.co/ide/user/download.html](https://docs.posit.co/ide/user/download.html)에서 받으며, 이 페이지도 대부분의 시스템에는 R이 깔려 있지 않으므로 RStudio가 쓸 R을 따로 설치해야 한다고 안내한다 [3].
 
-RStudio에는 개인 컴퓨터에 설치하여 쓰는 **RStudio Desktop**과, 서버에 설치하고 웹 브라우저로 접속하여 쓰는 **RStudio Server**가 있다. 예전 내려받기 페이지는 이 둘을 각각 무료인 오픈 소스 라이선스판과 유료인 상용 라이선스판으로 나누어 RStudio Desktop(오픈 소스), RStudio Desktop(상용), RStudio Server(오픈 소스), RStudio Server Pro(상용)의 네 제품을 보여 주었으며, 지금은 상용판이 RStudio Desktop Pro와 Posit Workbench라는 이름으로 제공된다 [2], [3]. 개인 학습과 이 과목의 실습에는 무료인 RStudio Desktop 오픈 소스판이면 충분하다.
+RStudio에는 개인 컴퓨터에 설치하여 쓰는 **RStudio Desktop**과, 서버에 설치하고 웹 브라우저로 접속하여 쓰는 **RStudio Server**가 있으며, 둘 다 무료인 오픈 소스판과 유료인 상용판(RStudio Desktop Pro, Posit Workbench)이 있다 [3]. 개인 학습과 이 과목의 실습에는 무료인 RStudio Desktop 오픈 소스판이면 충분하다.
 
 ### 2.3 설치 확인
 
@@ -157,23 +157,14 @@ RStudio를 처음 실행하면 세 개의 창(pane)이 보인다. 왼쪽 창은 
 
 ### 3.3 단축키와 치트시트
 
-자주 쓰는 동작의 단축키(key binding)를 외워 두면 작업 속도가 크게 빨라진다. RStudio는 가장 많이 쓰는 명령과 단축키를 한두 쪽에 정리한 **치트시트(cheat sheet)** 를 제공하며, 메뉴의 Help > Cheatsheets에서 RStudio IDE Cheat Sheet를 고르면 열린다. 그림 3의 메뉴에는 그 밖에 dplyr를 이용한 데이터 변환(Data Transformation with dplyr), ggplot2를 이용한 시각화(Data Visualization with ggplot2), devtools를 이용한 패키지 개발, shiny를 이용한 웹 응용 프로그램, sparklyr를 이용한 Spark 연동, R Markdown 치트시트와 R Markdown 참조 안내서(Reference Guide)가 있다. 메뉴에 실린 치트시트의 목록은 RStudio의 버전에 따라 다르다.
+자주 쓰는 동작의 단축키(key binding)를 외워 두면 작업 속도가 크게 빨라진다. RStudio는 가장 많이 쓰는 명령과 단축키를 한두 쪽에 정리한 **치트시트(cheat sheet)** 를 제공하며, 메뉴의 Help > Cheatsheets에서 RStudio IDE Cheat Sheet를 고르면 열린다.
 
-![그림 3. RStudio의 Help > Cheatsheets 메뉴와 치트시트 목록](../../images/Lec01_p08.png)
-
-*그림 3. RStudio의 Help > Cheatsheets 메뉴와 치트시트 목록*
-
-다음은 RStudio에서 자주 쓰는 단축키이다 [4]. 전체 목록은 Help > Keyboard Shortcuts Help(Alt+Shift+K)에서 볼 수 있다.
+다음은 RStudio에서 가장 자주 쓰는 두 단축키이다 [4]. 전체 목록은 Help > Keyboard Shortcuts Help(Alt+Shift+K)에서 볼 수 있다.
 
 | 동작 | Windows, Linux | macOS |
 |:-----|:---------------|:------|
-| 새 R 스크립트 열기 | Ctrl+Shift+N | Cmd+Shift+N |
 | 현재 줄이나 선택 영역 실행 | Ctrl+Enter | Cmd+Return |
-| 스크립트의 처음부터 현재 줄까지 실행 | Ctrl+Alt+B | Cmd+Option+B |
-| 선택한 줄을 주석 처리하거나 해제 | Ctrl+Shift+C | Cmd+Shift+C |
 | 할당 연산자 `<-` 입력 | Alt+- | Option+- |
-| 스크립트 저장 | Ctrl+S | Cmd+S |
-| 단축키 목록 보기 | Alt+Shift+K | Option+Shift+K |
 
 *표 3. RStudio의 주요 단축키*
 
@@ -281,7 +272,7 @@ R의 모든 함수에는 사용법, 인수의 뜻, 반환값, 예제를 담은 �
 
 *표 6. 도움말을 여는 함수*
 
-`help.start()`가 여는 첫 화면은 세 부분으로 이루어진다. **Manuals**에는 An Introduction to R, The R Language Definition, Writing R Extensions, R Installation and Administration, R Data Import/Export, R Internals 같은 공식 설명서가 있고, **Reference**에는 설치된 패키지의 도움말 목록(Packages)과 검색 기능(Search Engine & Keywords)이 있으며, **Miscellaneous Material**에는 R 소개(About R), 저자(Authors), 참고 자료(Resources), 라이선스(License), 자주 묻는 질문(Frequently Asked Questions), 감사의 말(Thanks), 변경 내역(NEWS), 사용자 설명서(User Manuals), 기술 문서(Technical papers)가 있다. Windows용 R에서는 그 아래에 Windows판에만 해당하는 변경 내역과 Windows FAQ를 모은 부분(Material specific to the Windows port)이 더 있다.
+`help.start()`가 여는 첫 화면의 **Manuals**에서는 An Introduction to R 같은 R의 공식 설명서를, **Reference**에서는 설치된 패키지의 도움말 목록과 검색 기능을 열 수 있다.
 
 ```r
 help(head)               # help page of the function head()
@@ -300,7 +291,7 @@ R의 강점의 하나는 시스템을 쉽게 확장할 수 있다는 점이다. 
 
 ### 5.3 패키지 설치와 불러오기
 
-패키지를 찾아 설치하는 첫 단계는 패키지를 내려받을 **저장소(repository)** 를 정하는 것이다. 대화식 세션에서 `setRepositories()`를 실행하면 CRAN, BioC software, BioC annotation, BioC experiment, CRAN (extras), R-Forge, rforge.net 같은 저장소 목록이 메뉴로 나타나며, 기본으로는 CRAN만 선택되어 있다. BioC는 생물정보학 패키지 저장소인 Bioconductor이다. 대부분의 경우 CRAN만으로 충분하다. 메뉴를 거치지 않고 `setRepositories(ind = 1:7)`처럼 번호로 지정하면 목록의 1번부터 7번까지의 저장소를 한꺼번에 선택한다.
+패키지를 찾아 설치하는 첫 단계는 패키지를 내려받을 **저장소(repository)** 를 정하는 것이다. 대화식 세션에서 `setRepositories()`를 실행하면 저장소 목록이 메뉴로 나타나며, 기본으로는 CRAN만 선택되어 있고 대부분의 경우 CRAN만으로 충분하다. 생물정보학 패키지 저장소인 Bioconductor(BioC) 같은 다른 저장소가 필요하면 메뉴에서 더 고르거나, `setRepositories(ind = 1:7)`처럼 목록의 번호로 여러 저장소를 한꺼번에 고른다.
 
 ```r
 ## Set repository for downloading R packages
@@ -327,6 +318,8 @@ library(ggplot2)
 - CRAN은 등록된 모든 패키지의 이름순 목록을 [https://cran.r-project.org/web/packages/available_packages_by_name.html](https://cran.r-project.org/web/packages/available_packages_by_name.html)에서 제공한다.
 - 하고 싶은 일을 검색 엔진에 영어로 검색하는 것도 빠른 방법이다. 예를 들어 "R package for boxplot"으로 검색하면 상자 그림을 그리는 패키지와 사용 예를 찾을 수 있다.
 - 이미지 검색을 쓰면 여러 패키지로 그린 그래프의 모양을 한눈에 비교하여 원하는 스타일의 패키지를 고를 수 있다. 상자 그림을 검색하면 R의 기본 `boxplot()`, ggplot2의 `geom_boxplot()` 등으로 그린 다양한 그림이 나온다.
+
+> **보충:** **주제별 안내와 AI 도우미.** CRAN은 Bayesian 추론, 확률분포, 실험 설계처럼 주제마다 관련 패키지를 골라 안내하는 Task View를 [https://cran.r-project.org/web/views/](https://cran.r-project.org/web/views/)에서 제공한다 [5]. 하고 싶은 작업을 AI 도우미에 물어 패키지를 추천받을 수도 있다. 다만 코드를 생성하는 LLM 16개가 만든 코드 표본을 분석한 연구에서, 존재하지 않는 패키지 이름이 나온 평균 비율은 상용 모델에서 적어도 5.2%, 오픈 소스 모델에서 적어도 21.7%였다 [6]. 추천받은 패키지가 실제로 있는지는 설치하기 전에 위의 CRAN 목록에서 확인하고, 사용법은 설치한 뒤 `help(package = "P")`로 확인한다.
 
 ---
 
@@ -392,7 +385,7 @@ x[x > 25]
 
 ### 6.2 기본 자료형과 형 변환
 
-벡터의 원소가 가질 수 있는 기본 자료형 가운데 자주 쓰는 네 가지는 다음과 같다. 이 밖에 복소수형 `complex`와 바이트 값을 담는 `raw`가 있다 [5].
+벡터의 원소가 가질 수 있는 기본 자료형 가운데 자주 쓰는 네 가지는 다음과 같다. 이 밖에 복소수형 `complex`와 바이트 값을 담는 `raw`가 있다 [7].
 
 | 자료형 (`typeof()`) | `class()` | 뜻 | 예 |
 |:--------------------|:----------|:---|:---|
@@ -665,11 +658,11 @@ f(x) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left( -\frac{(x - \mu)^2}{2\sigma^2} \
 
 곡선은 $x = \mu$에서 가장 높고 $\mu$를 중심으로 좌우 대칭인 종 모양이며, $\sigma^2$이 클수록 낮고 넓게 퍼진다. 정규분포는 분포를 정확히 알지 못하는 실수 값 확률변수를 나타내는 데 통계학에서 중요하게 쓰인다. 측정 오차나 키처럼 작은 요인이 많이 더해져 정해지는 양은 대체로 정규분포에 가깝기 때문이다. 정규분포를 따르는 확률변수는 정규분포한다(normally distributed)고 하며, 그러한 확률변수를 **정규 편차(normal deviate)** 라고도 부른다. 정규분포의 성질은 5강에서 자세히 다룬다.
 
-![그림 4. 평균과 분산이 다른 네 정규분포의 확률밀도함수](../../images/Lec01_Normal-Densities.png)
+![그림 3. 평균과 분산이 다른 네 정규분포의 확률밀도함수](../../images/Lec01_Normal-Densities.png)
 
-*그림 4. 평균과 분산이 다른 네 정규분포의 확률밀도함수*
+*그림 3. 평균과 분산이 다른 네 정규분포의 확률밀도함수*
 
-그림 4의 세 곡선은 평균이 0으로 같고 분산이 0.2, 1, 5로 다르며, 분산이 작을수록 0 근처에 높고 좁게 모인다. 녹색 곡선은 평균이 -2, 분산이 0.5이므로 -2를 중심으로 대칭이며, 분산이 1인 빨간 곡선보다는 높고 좁으며, 분산이 0.2인 파란 곡선보다는 낮고 넓다.
+그림 3의 세 곡선은 평균이 0으로 같고 분산이 0.2, 1, 5로 다르며, 분산이 작을수록 0 근처에 높고 좁게 모인다. 녹색 곡선은 평균이 -2, 분산이 0.5이므로 -2를 중심으로 대칭이며, 분산이 1인 빨간 곡선보다는 높고 좁으며, 분산이 0.2인 파란 곡선보다는 낮고 넓다.
 
 > **주의:** `rnorm()`의 세 번째 인수는 분산 $\sigma^2$이 아니라 **표준편차** $\sigma$이다. 분산이 5인 정규분포에서 값을 뽑으려면 `rnorm(n, mean = 0, sd = sqrt(5))`로 써야 한다.
 
@@ -840,7 +833,7 @@ sd(x)
 [1] 2.483277
 ```
 
-> **참고:** 사분위수를 구하는 방식은 교재와 소프트웨어마다 조금씩 다르며, R의 `quantile()`은 `type` 인수로 아홉 가지 방식을 제공하고 기본값은 위의 방식(`type = 7`)이다 [6]. 자료가 많으면 방식에 따른 차이는 작다.
+> **참고:** 사분위수를 구하는 방식은 교재와 소프트웨어마다 조금씩 다르며, R의 `quantile()`은 `type` 인수로 아홉 가지 방식을 제공하고 기본값은 위의 방식(`type = 7`)이다 [8]. 자료가 많으면 방식에 따른 차이는 작다.
 
 이제 `ourData`에 적용한다.
 
@@ -903,20 +896,20 @@ boxplot(Height ~ Gender, data = ourData, col = c("blue", "red"))
 ```
 
 - **히스토그램(histogram):** `hist(x)`는 값의 범위를 같은 너비의 구간으로 나누고, 각 구간에 속한 관측치의 개수(Frequency)를 막대의 높이로 그린다. 분포의 모양(중심, 퍼짐, 치우침, 봉우리의 수)을 보여 준다.
-- **상자 그림(box plot):** 상자의 아래쪽과 위쪽 경계가 대략 $Q_1$과 $Q_3$이고, 상자 안의 굵은 선이 중앙값이다. 상자에서 위아래로 뻗은 선(수염, whisker)은 상자 경계에서 사분위 범위 $Q_3 - Q_1$의 1.5배 이내에 있는 가장 먼 관측치까지 이어지며, 그보다 먼 관측치는 이상값 후보로 점으로 따로 표시된다 [7].
+- **상자 그림(box plot):** 상자의 아래쪽과 위쪽 경계가 대략 $Q_1$과 $Q_3$이고, 상자 안의 굵은 선이 중앙값이다. 상자에서 위아래로 뻗은 선(수염, whisker)은 상자 경계에서 사분위 범위 $Q_3 - Q_1$의 1.5배 이내에 있는 가장 먼 관측치까지 이어지며, 그보다 먼 관측치는 이상값 후보로 점으로 따로 표시된다 [9].
 - **모형식 `Height ~ Gender`:** `~` 왼쪽의 변수를 오른쪽 변수의 범주별로 나누라는 뜻이다. `data = ourData`는 두 변수를 `ourData`의 열에서 찾게 한다. `col`은 상자의 색을 수준 순서(Female, Male)대로 정한다.
 
-![그림 5. 남성 키의 히스토그램(왼쪽)과 성별에 따른 키의 상자 그림(오른쪽)](../../images/Lec01_Base-Graphics.png)
+![그림 4. 남성 키의 히스토그램(왼쪽)과 성별에 따른 키의 상자 그림(오른쪽)](../../images/Lec01_Base-Graphics.png)
 
-*그림 5. 남성 키의 히스토그램(왼쪽)과 성별에 따른 키의 상자 그림(오른쪽)*
+*그림 4. 남성 키의 히스토그램(왼쪽)과 성별에 따른 키의 상자 그림(오른쪽)*
 
-그림 5의 히스토그램은 남성 10명의 키가 172cm에서 176cm 사이에 흩어져 있음을 보여 준다. 상자 그림은 두 집단의 상자가 전혀 겹치지 않아 남성의 키가 여성보다 뚜렷하게 크고, 여성의 키가 더 넓게 퍼져 있음(상자와 수염이 더 김)을 한눈에 보여 준다.
+그림 4의 히스토그램은 남성 10명의 키가 172cm에서 176cm 사이에 흩어져 있음을 보여 준다. 상자 그림은 두 집단의 상자가 전혀 겹치지 않아 남성의 키가 여성보다 뚜렷하게 크고, 여성의 키가 더 넓게 퍼져 있음(상자와 수염이 더 김)을 한눈에 보여 준다.
 
 ### 8.4 ggplot2와 ggpubr를 이용한 시각화
 
-시각화는 통계 분석에서 중요하다. 평균이나 표준편차 같은 요약값은 분포의 모양을 알려 주지 않기 때문이다. Anscombe은 평균, 분산, 상관계수, 회귀직선이 거의 같은데도 산점도는 전혀 다른 네 데이터셋을 제시하여, 분석 전에 데이터를 그려 보아야 하는 이유를 보였다 [8].
+시각화는 통계 분석에서 중요하다. 평균이나 표준편차 같은 요약값은 분포의 모양을 알려 주지 않기 때문이다. Anscombe은 평균, 분산, 상관계수, 회귀직선이 거의 같은데도 산점도는 전혀 다른 네 데이터셋을 제시하여, 분석 전에 데이터를 그려 보아야 하는 이유를 보였다 [10].
 
-R의 기본 그래픽보다 정교한 그림은 **ggplot2**와 **ggpubr** 같은 서드파티 패키지로 그린다. **ggplot2**는 그래픽 문법(grammar of graphics)에 따라 데이터(`data`), 변수와 시각 요소의 대응(`aes()`, aesthetic mapping), 그리는 도형(`geom_*()`)을 `+`로 층층이 쌓아 그림을 만든다 [9]. **ggpubr**는 ggplot2 위에 만들어진 패키지로, 논문에 바로 쓸 만한 그림을 함수 하나로 그리게 해 준다 [10].
+R의 기본 그래픽보다 정교한 그림은 **ggplot2**와 **ggpubr** 같은 서드파티 패키지로 그린다. **ggplot2**는 그래픽 문법(grammar of graphics)에 따라 데이터(`data`), 변수와 시각 요소의 대응(`aes()`, aesthetic mapping), 그리는 도형(`geom_*()`)을 `+`로 층층이 쌓아 그림을 만든다 [11]. **ggpubr**는 ggplot2 위에 만들어진 패키지로, 논문에 바로 쓸 만한 그림을 함수 하나로 그리게 해 준다 [12].
 
 ```r
 library(ggpubr)   # also loads ggplot2
@@ -942,13 +935,13 @@ ggboxplot(ourData, x = "Gender", y = "Height",
 
 *표 13. ggpubr 그림 함수의 주요 인수*
 
-![그림 6. ggpubr로 그린 성별 키의 밀도 그림(왼쪽)과 관측치를 더한 상자 그림(오른쪽)](../../images/Lec01_ggpubr-Plots.png)
+![그림 5. ggpubr로 그린 성별 키의 밀도 그림(왼쪽)과 관측치를 더한 상자 그림(오른쪽)](../../images/Lec01_ggpubr-Plots.png)
 
-*그림 6. ggpubr로 그린 성별 키의 밀도 그림(왼쪽)과 관측치를 더한 상자 그림(오른쪽)*
+*그림 5. ggpubr로 그린 성별 키의 밀도 그림(왼쪽)과 관측치를 더한 상자 그림(오른쪽)*
 
 밀도 그림은 두 집단의 분포가 서로 떨어진 두 개의 봉우리를 이룬다는 것을 보여 주고, 점선으로 표시한 평균(약 162.4와 173.7)이 각 봉우리의 중심 근처에 있다. 개별 관측치를 함께 그린 상자 그림에서는 여성 한 명의 키(167.2cm)가 다른 여성들보다 높은 쪽에 떨어져 있음이 보인다. 요약값만으로는 알 수 없던 이런 특징이 그림에서 드러난다.
 
-> **참고:** 167.2cm는 그림 5의 기본 `boxplot()`에서는 위쪽 수염의 끝이지만, 그림 6에서는 수염 밖에 있다. 기본 `boxplot()`은 Tukey의 힌지(hinge)로 상자 경계를 정하여 위쪽 기준선이 $163.83 + 1.5 \times (163.83 - 161.46) \approx 167.39$이고, ggplot2는 `quantile()`의 기본 방식으로 정하여 기준선이 $163.66 + 1.5 \times (163.66 - 161.47) \approx 166.93$이기 때문이다. 사분위수의 정의가 다르면 이상값 판정도 달라질 수 있다.
+> **참고:** 167.2cm는 그림 4의 기본 `boxplot()`에서는 위쪽 수염의 끝이지만, 그림 5에서는 수염 밖에 있다. 기본 `boxplot()`은 Tukey의 힌지(hinge)로 상자 경계를 정하여 위쪽 기준선이 $163.83 + 1.5 \times (163.83 - 161.46) \approx 167.39$이고, ggplot2는 `quantile()`의 기본 방식으로 정하여 기준선이 $163.66 + 1.5 \times (163.66 - 161.47) \approx 166.93$이기 때문이다. 사분위수의 정의가 다르면 이상값 판정도 달라질 수 있다.
 
 같은 상자 그림은 ggplot2의 문법으로 직접 쓸 수도 있다.
 
@@ -1069,9 +1062,11 @@ ggplot(ourData, aes(x = Gender, y = Height, color = Gender, fill = Gender)) +
 2. J. J. Allaire and H. Wickham, "RStudio is becoming Posit," *Posit Blog*, Jul. 27, 2022, https://posit.co/blog/rstudio-is-becoming-posit/
 3. Posit Software, PBC, "Download RStudio," *RStudio IDE User Guide*, https://docs.posit.co/ide/user/download.html
 4. Posit Software, PBC, "Keyboard shortcuts," *RStudio IDE User Guide*, https://docs.posit.co/ide/user/ide/reference/shortcuts.html
-5. W. N. Venables, D. M. Smith, and the R Core Team, "An Introduction to R," https://cran.r-project.org/doc/manuals/r-release/R-intro.html
-6. R. J. Hyndman and Y. Fan, "Sample quantiles in statistical packages," *The American Statistician*, vol. 50, no. 4, pp. 361-365, 1996.
-7. J. W. Tukey, *Exploratory Data Analysis*. Reading, MA, USA: Addison-Wesley, 1977.
-8. F. J. Anscombe, "Graphs in statistical analysis," *The American Statistician*, vol. 27, no. 1, pp. 17-21, 1973.
-9. H. Wickham, *ggplot2: Elegant Graphics for Data Analysis*, 2nd ed. Cham, Switzerland: Springer, 2016.
-10. A. Kassambara, "ggpubr: ggplot2 Based Publication Ready Plots," R package, https://rpkgs.datanovia.com/ggpubr/
+5. CRAN, "CRAN Task Views," https://cran.r-project.org/web/views/
+6. J. Spracklen, R. Wijewickrama, A. H. M. N. Sakib, A. Maiti, B. Viswanath, and M. Jadliwala, "We have a package for you! A comprehensive analysis of package hallucinations by code generating LLMs," in *Proc. 34th USENIX Security Symposium*, 2025. arXiv:2406.10279.
+7. W. N. Venables, D. M. Smith, and the R Core Team, "An Introduction to R," https://cran.r-project.org/doc/manuals/r-release/R-intro.html
+8. R. J. Hyndman and Y. Fan, "Sample quantiles in statistical packages," *The American Statistician*, vol. 50, no. 4, pp. 361-365, 1996.
+9. J. W. Tukey, *Exploratory Data Analysis*. Reading, MA, USA: Addison-Wesley, 1977.
+10. F. J. Anscombe, "Graphs in statistical analysis," *The American Statistician*, vol. 27, no. 1, pp. 17-21, 1973.
+11. H. Wickham, *ggplot2: Elegant Graphics for Data Analysis*, 2nd ed. Cham, Switzerland: Springer, 2016.
+12. A. Kassambara, "ggpubr: ggplot2 Based Publication Ready Plots," R package, https://rpkgs.datanovia.com/ggpubr/

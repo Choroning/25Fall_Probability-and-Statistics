@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
 
 > **학습 목표:**
 > 1. 통계량, 추정량, 불편성을 정의하고 표본평균과 표본분산이 불편추정량임을 보일 수 있다
@@ -114,6 +114,8 @@ Var(\bar{X}) = Var\left(\frac{1}{n}\sum_{i=1}^{n} X_i\right) = \frac{1}{n^2}\sum
 
 표본평균의 표준편차는 $\sigma/\sqrt{n}$이다. 자료가 많을수록 표본평균은 모평균 근처에 더 촘촘하게 모이지만, 그 속도는 $\sqrt{n}$에 비례하므로 퍼짐을 절반으로 줄이려면 표본이 네 배 필요하다.
 
+> **보충:** **Chebyshev 부등식과 큰 수의 법칙.** 분산이 작으면 평균에서 멀리 떨어진 값이 드물다는 직관은 다음 부등식으로 정확히 쓸 수 있다. 음이 아닌 확률변수 $Y$와 상수 $c > 0$에 대해 Markov 부등식 $P(Y \geq c) \leq E(Y)/c$가 성립하고, 이를 $Y = (X - \mu)^2$에 적용하면 분산이 유한한 모든 분포에서 Chebyshev 부등식 $P(\lvert X - \mu \rvert \geq c) \leq Var(X)/c^2$을 얻는다 [1]. 표본평균에 쓰면 $P(\lvert \bar{X} - \mu \rvert \geq \varepsilon) \leq \sigma^2/(n\varepsilon^2)$이고, 오른쪽이 $n \to \infty$일 때 0으로 가므로 2강 2.2절의 약한 큰 수의 법칙이 증명된다 [1]. 앞면이 나올 확률 $p$를 앞면의 비율 $\hat{p}$로 추정할 때는 $\sigma^2 = p(1 - p) \leq 1/4$이므로 $n \geq 1/(4\varepsilon^2\delta)$이면 $P(\lvert \hat{p} - p \rvert \geq \varepsilon) \leq \delta$이고, $\varepsilon = 0.1$, $\delta = 0.05$이면 $n = 500$이면 된다 [1]. 이 한계는 분포의 모양을 쓰지 않아 느슨하다. 5강 8절의 중심극한정리로 근사하면 $p = 0.5$일 때 $1.96 \times 0.5/\sqrt{n} \leq 0.1$에서 $n = 97$이면 충분하다.
+
 ### 1.4 표본분산의 불편성
 
 표본분산이 $n$이 아니라 $n - 1$로 나누는 이유는 불편성 때문이다. 먼저 다음 항등식을 보인다. $X_i - \bar{X} = (X_i - \mu) - (\bar{X} - \mu)$를 제곱하여 더하고 $\sum (X_i - \mu) = n(\bar{X} - \mu)$를 쓴다.
@@ -148,7 +150,7 @@ E\left[\sum_{i=1}^{n}(X_i - \bar{X})^2\right] = n\sigma^2 - n \cdot \frac{\sigma
 X_1, X_2, \ldots, X_n \overset{iid}{\sim} N(\mu, \sigma^2) \quad\Rightarrow\quad \bar{X} = \frac{1}{n}\sum_{i=1}^{n} X_i \sim N\left(\mu, \frac{\sigma^2}{n}\right)
 ```
 
-이유는 두 단계이다. 첫째, 서로 독립인 정규 확률변수의 합은 정규분포를 따르므로 [1] $Y = \sum_{i=1}^{n} X_i \sim N(n\mu, n\sigma^2)$이다. 평균과 분산은 기댓값의 선형성과 독립성에서 나온다. 둘째, $\bar{X} = Y/n$은 $Y$의 선형변환이므로 5강 5.3절에 의해 $N(n\mu/n, n\sigma^2/n^2) = N(\mu, \sigma^2/n)$이다.
+이유는 두 단계이다. 첫째, 서로 독립인 정규 확률변수의 합은 정규분포를 따르므로 [2] $Y = \sum_{i=1}^{n} X_i \sim N(n\mu, n\sigma^2)$이다. 평균과 분산은 기댓값의 선형성과 독립성에서 나온다. 둘째, $\bar{X} = Y/n$은 $Y$의 선형변환이므로 5강 5.3절에 의해 $N(n\mu/n, n\sigma^2/n^2) = N(\mu, \sigma^2/n)$이다.
 
 ```math
 Y = \sum_{i=1}^{n} X_i \sim N(n\mu, n\sigma^2) \quad\Rightarrow\quad \bar{X} = \frac{1}{n}Y \sim N\left(\mu, \frac{\sigma^2}{n}\right)
@@ -495,7 +497,7 @@ SE_{\bar{x}} = \frac{\sigma}{\sqrt{n}} = \frac{40}{\sqrt{64}} = 5
 
 예를 들어 $P = 0.27$이면 $H_0$에 반하는 유의한 증거가 없고, $P = 0.01$이면 매우 유의한 증거가 있다. 다만 유의성에 확고한 경계를 긋는 것은 현명하지 않다. $P = 0.049$와 $P = 0.051$은 증거의 강도가 거의 같으므로, 하나는 "유의"하고 다른 하나는 "유의하지 않다"고 정반대로 해석하면 안 된다.
 
-> **주의:** 유의확률은 자주 잘못 해석된다. 미국통계학회(ASA)의 성명은 다음을 강조한다 [2]. 유의확률은 $H_0$가 참일 확률이 아니며, 결과가 우연만으로 생겼을 확률도 아니다. $H_0$와 모형의 가정 아래에서 데이터가 얼마나 어울리지 않는지를 나타낼 뿐이다. 작은 유의확률이 효과가 크거나 중요하다는 뜻은 아니다. 표본이 매우 크면 실질적으로 무의미한 작은 차이도 작은 유의확률을 낸다. 큰 유의확률이 $H_0$가 참이라는 증거도 아니다. 따라서 유의확률만 보고하지 말고 효과의 크기(예: $`\bar{x} - \mu_0`$)와 신뢰구간을 함께 보고한다.
+> **주의:** 유의확률은 자주 잘못 해석된다. 미국통계학회(ASA)의 성명은 다음을 강조한다 [3]. 유의확률은 $H_0$가 참일 확률이 아니며, 결과가 우연만으로 생겼을 확률도 아니다. $H_0$와 모형의 가정 아래에서 데이터가 얼마나 어울리지 않는지를 나타낼 뿐이다. 작은 유의확률이 효과가 크거나 중요하다는 뜻은 아니다. 표본이 매우 크면 실질적으로 무의미한 작은 차이도 작은 유의확률을 낸다. 큰 유의확률이 $H_0$가 참이라는 증거도 아니다. 따라서 유의확률만 보고하지 말고 효과의 크기(예: $`\bar{x} - \mu_0`$)와 신뢰구간을 함께 보고한다.
 
 ### 6.5 유의수준과 기각역
 
@@ -724,7 +726,7 @@ s_p^2 = \frac{\sum_{i=1}^{n_1}(x_i - \bar{x})^2 + \sum_{j=1}^{n_2}(y_j - \bar{y}
 
 ### 8.3 등분산을 가정하지 않을 때: Welch t 검정
 
-두 모분산이 다를 수 있으면 합동 분산 대신 각 집단의 분산을 따로 쓴 **Welch t 검정(Welch's t-test)** 을 쓴다 [3].
+두 모분산이 다를 수 있으면 합동 분산 대신 각 집단의 분산을 따로 쓴 **Welch t 검정(Welch's t-test)** 을 쓴다 [4].
 
 ```math
 t_{W} = \frac{\bar{X} - \bar{Y}}{\sqrt{\dfrac{S_1^2}{n_1} + \dfrac{S_2^2}{n_2}}}, \qquad \nu = \frac{\left(\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}\right)^2}{\dfrac{(s_1^2/n_1)^2}{n_1 - 1} + \dfrac{(s_2^2/n_2)^2}{n_2 - 1}}
@@ -843,7 +845,7 @@ t = \frac{\bar{d}}{s_d/\sqrt{n}} \sim t_{n-1} \quad \text{under } H_0
 
 ### 9.3 R 실습: 수면 시간 자료
 
-R에 내장된 `sleep` 자료는 환자 10명에게 두 수면제를 각각 투여했을 때 늘어난 수면 시간(시간)이다 [4]. Student가 t 분포를 발표하며 분석한 자료이기도 하다 [5]. 같은 환자가 두 약을 모두 먹었으므로 대응 자료이다.
+R에 내장된 `sleep` 자료는 환자 10명에게 두 수면제를 각각 투여했을 때 늘어난 수면 시간(시간)이다 [5]. Student가 t 분포를 발표하며 분석한 자료이기도 하다 [6]. 같은 환자가 두 약을 모두 먹었으므로 대응 자료이다.
 
 | 환자 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |:-----|:-----|:-----|:-----|:-----|:-----|:-----|:-----|:-----|:-----|:-----|
@@ -1073,8 +1075,9 @@ t 검정은 `t.test()` 하나로 수행하며 주요 인수는 표 12와 같다.
 
 ## 참고 문헌
 
-1. G. Casella and R. L. Berger, *Statistical Inference*, 2nd ed. Pacific Grove, CA, USA: Duxbury, 2002.
-2. R. L. Wasserstein and N. A. Lazar, "The ASA statement on p-values: Context, process, and purpose," *The American Statistician*, vol. 70, no. 2, pp. 129-133, 2016.
-3. B. L. Welch, "The generalization of 'Student's' problem when several different population variances are involved," *Biometrika*, vol. 34, no. 1/2, pp. 28-35, 1947.
-4. A. R. Cushny and A. R. Peebles, "The action of optical isomers: II. Hyoscines," *The Journal of Physiology*, vol. 32, pp. 501-510, 1905.
-5. Student, "The probable error of a mean," *Biometrika*, vol. 6, no. 1, pp. 1-25, 1908.
+1. UC Berkeley CS 70, "Note 23: Concentration inequalities and the laws of large numbers," *CS 70: Discrete Mathematics and Probability Theory, Course Notes*, Fall 2026. https://www.eecs70.org/assets/pdf/notes/n23.pdf
+2. G. Casella and R. L. Berger, *Statistical Inference*, 2nd ed. Pacific Grove, CA, USA: Duxbury, 2002.
+3. R. L. Wasserstein and N. A. Lazar, "The ASA statement on p-values: Context, process, and purpose," *The American Statistician*, vol. 70, no. 2, pp. 129-133, 2016.
+4. B. L. Welch, "The generalization of 'Student's' problem when several different population variances are involved," *Biometrika*, vol. 34, no. 1/2, pp. 28-35, 1947.
+5. A. R. Cushny and A. R. Peebles, "The action of optical isomers: II. Hyoscines," *The Journal of Physiology*, vol. 32, pp. 501-510, 1905.
+6. Student, "The probable error of a mean," *Biometrika*, vol. 6, no. 1, pp. 1-25, 1908.

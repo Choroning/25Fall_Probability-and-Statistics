@@ -23,6 +23,8 @@ This repository archives lecture notes and coursework for the Probability and St
 ## 📝 About This Repository
 
 - `Lecture-Notes/` holds lecture notes that follow the order of the lecture slides (`Lec##`), with exercises and solutions for each unit.
+- `Lec09` is a supplementary unit on maximum likelihood estimation and Bayesian inference, which were not taught in class, so it does not correspond to any week of the [progress table](Course-Information.md#5-weekly-plan-and-progress).
+- `Lec10` is a supplementary unit on the bootstrap, which was not taught in class, and on permutation tests, which Lecture 7 covered only briefly, so it does not correspond to any week of the progress table.
 - `Coursework/` holds the assignment handouts, solutions, and explanations and the lab code, with the assignment data in each item's `data/`.
 - Every lecture note comes as an English (`.md`) and Korean (`.ko.md`) pair.
 - The R code files carry **Doxygen-style headers**.
