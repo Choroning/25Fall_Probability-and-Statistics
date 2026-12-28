@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../README.ko.md) | [English](README.md) | [한국어](README.ko.md)
 
-> **최종 수정일:** 2026-12-20
+> **최종 수정일:** 2026-12-29
 
 ## 강의 단원
 
@@ -23,5 +23,5 @@
 
 | 단원 | 주제 | 문서 |
 |:-----|:-----|:-----|
-| [9강 최대가능도 추정과 Bayesian 추론](Lec09_Maximum-Likelihood-and-Bayesian-Inference/) | 가능도함수와 로그가능도, Bernoulli 분포, Poisson 분포, 정규분포의 최대가능도 추정, `optimize`와 `optim`을 이용한 수치 최적화, 불변성과 점근 정규성, Fisher 정보와 Wald 구간, 음의 로그가능도와 손실 함수, 사전분포와 사후분포, 베타분포와 켤레 사전분포, 사후평균과 MAP 추정값, 신용구간, 사후예측확률과 Laplace 평활, 정규분포 평균의 Bayesian 추론 | [강의 노트](Lec09_Maximum-Likelihood-and-Bayesian-Inference/Concepts_Lecture.ko.md) |
+| [9강 최대가능도 추정과 Bayesian 추론](Lec09_Maximum-Likelihood-and-Bayesian-Inference/) | 가능도함수와 로그가능도, Bernoulli 분포, Poisson 분포, 정규분포의 최대가능도 추정, `optimize`와 `optim`을 이용한 수치 최적화, 불변성과 점근 정규성, Fisher 정보와 Wald 구간, 음의 로그가능도와 손실함수, 사전분포와 사후분포, 베타분포와 켤레 사전분포, 사후평균과 MAP 추정값, 신용구간, 사후예측확률과 Laplace 평활, 정규분포 평균의 Bayesian 추론 | [강의 노트](Lec09_Maximum-Likelihood-and-Bayesian-Inference/Concepts_Lecture.ko.md) |
 | [10강 Bootstrap과 순열 검정](Lec10_Bootstrap-and-Permutation-Tests/) | 경험분포와 대입 원리, Bootstrap 표본, Bootstrap 표준오차와 백분위수 신뢰구간, 중앙값과 두 집단 평균 차이의 Bootstrap, boot 패키지, Bootstrap이 맞지 않는 경우, 정확한 순열 분포, Monte Carlo 순열 검정과 그 오차, A/B 검정, 부호 뒤집기 검정 | [강의 노트](Lec10_Bootstrap-and-Permutation-Tests/Concepts_Lecture.ko.md) |

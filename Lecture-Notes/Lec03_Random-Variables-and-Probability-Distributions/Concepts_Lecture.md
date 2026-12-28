@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-29
 
 > **Learning Objectives:**
 > 1. Define a random variable as a function from the sample space to the real numbers, and distinguish discrete from continuous random variables

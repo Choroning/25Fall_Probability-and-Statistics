@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-12-17
+> **Last Updated:** 2026-12-29
 
 > **Learning Objectives:**
 > 1. Load tab-separated data with `read.table()` and explore distributions by group with `by()`, `boxplot()`, and `qqnorm()`

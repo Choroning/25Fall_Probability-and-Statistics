@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-29
 
 > **Learning Objectives:**
 > 1. Define sample spaces and events, and express complements, unions, and intersections of events as set operations

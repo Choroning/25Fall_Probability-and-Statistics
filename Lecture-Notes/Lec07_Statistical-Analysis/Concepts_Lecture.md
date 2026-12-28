@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-29
 
 > **Learning Objectives:**
 > 1. Choose a statistical method suited to the data by examining the level of measurement, the types of the dependent and independent variables, the independence of observations, and the assumptions of the model

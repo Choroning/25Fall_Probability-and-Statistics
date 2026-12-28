@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-29
 
 > **학습 목표:**
 > 1. 표본공간과 사건을 정의하고, 여사건, 합사건, 곱사건을 집합 연산으로 나타낼 수 있다
@@ -130,12 +130,12 @@ E^c = \lbrace1, 3, 5\rbrace, \qquad E \cup F = \lbrace2, 4, 5, 6\rbrace, \qquad 
 
 사건의 연산은 집합의 법칙을 따른다. 뒤의 증명에서 쓰는 두 법칙은 다음과 같다.
 
-- **분배 법칙:** $E \cap (F \cup G) = (E \cap F) \cup (E \cap G)$, $`\ E \cup (F \cap G) = (E \cup F) \cap (E \cup G)`$
+- **분배법칙:** $E \cap (F \cup G) = (E \cap F) \cup (E \cap G)$, $`\ E \cup (F \cap G) = (E \cup F) \cap (E \cup G)`$
 - **드모르간 법칙:** $(E \cup F)^c = E^c \cap F^c$, $`\ (E \cap F)^c = E^c \cup F^c`$
 
 위의 예에서 $(E \cup F)^c = \lbrace1, 3\rbrace$이고 $E^c \cap F^c = \lbrace1, 3, 5\rbrace \cap \lbrace1, 2, 3\rbrace = \lbrace1, 3\rbrace$이므로 드모르간 법칙이 성립한다. 말로 하면, "$`E`$와 $F$ 가운데 적어도 하나가 일어난다"의 부정은 "$`E`$도 일어나지 않고 $F$도 일어나지 않는다"이다.
 
-> **[이산수학]** 집합의 포함 관계, 합집합, 교집합, 여집합, 분배 법칙, 드모르간 법칙은 이산수학에서 다루는 집합론의 기본 내용이다. 확률론은 이 집합 연산 위에 각 집합의 크기를 재는 함수 $P$를 더한 것이라고 볼 수 있다.
+> **[이산수학]** 집합의 포함 관계, 합집합, 교집합, 여집합, 분배법칙, 드모르간 법칙은 이산수학에서 다루는 집합론의 기본 내용이다. 확률론은 이 집합 연산 위에 각 집합의 크기를 재는 함수 $P$를 더한 것이라고 볼 수 있다.
 
 ---
 
@@ -299,7 +299,7 @@ P(A \cup B \cup C) = {} & P(A) + P(B) + P(C) \\
 P\big( (A \cup B) \cup C \big) = P(A \cup B) + P(C) - P\big( (A \cup B) \cap C \big)
 ```
 
-분배 법칙에 따라 $(A \cup B) \cap C = (A \cap C) \cup (B \cap C)$이고, $(A \cap C) \cap (B \cap C) = A \cap B \cap C$이므로 덧셈 법칙을 한 번 더 적용하면 다음과 같다.
+분배법칙에 따라 $(A \cup B) \cap C = (A \cap C) \cup (B \cap C)$이고, $(A \cap C) \cap (B \cap C) = A \cap B \cap C$이므로 덧셈 법칙을 한 번 더 적용하면 다음과 같다.
 
 ```math
 P\big( (A \cup B) \cap C \big) = P(A \cap C) + P(B \cap C) - P(A \cap B \cap C)
@@ -493,7 +493,7 @@ P(A)\, P(F) = 0.40 \times 0.45 = 0.18 \ne 0.25 = P(A \cap F)
 
 사건 $E$의 확률은 직접 구하기보다 **다른 사건 $F$를 조건으로 나누어** 구하는 편이 쉬울 때가 있다. 다음 두 단계를 거친다.
 
-1. **$E$를 두 부분으로 나눈다.** $F \cup F^c = S$이므로 $E = E \cap S = E \cap (F \cup F^c)$이고, 분배 법칙에 따라 $E = (E \cap F) \cup (E \cap F^c)$이다. $F$와 $F^c$가 서로 배반이므로 두 부분 $E \cap F$와 $E \cap F^c$도 서로 배반이고, 공리 3에 따라 다음이 성립한다.
+1. **$E$를 두 부분으로 나눈다.** $F \cup F^c = S$이므로 $E = E \cap S = E \cap (F \cup F^c)$이고, 분배법칙에 따라 $E = (E \cap F) \cup (E \cap F^c)$이다. $F$와 $F^c$가 서로 배반이므로 두 부분 $E \cap F$와 $E \cap F^c$도 서로 배반이고, 공리 3에 따라 다음이 성립한다.
 
 ```math
 P(E) = P\big( E \cap (F \cup F^c) \big) = P\big( (E \cap F) \cup (E \cap F^c) \big) = P(E \cap F) + P(E \cap F^c)
@@ -507,7 +507,7 @@ P(E) = P\big( E \cap (F \cup F^c) \big) = P\big( (E \cap F) \cup (E \cap F^c) \b
 P(E) = P(E \mid F)\, P(F) + P(E \mid F^c)\, P(F^c)
 ```
 
-이 식은 $P(E)$가 두 조건부 확률 $P(E \mid F)$와 $P(E \mid F^c)$를 각 경우의 확률 $P(F)$, $P(F^c)$로 가중 평균한 값임을 보여 준다.
+이 식은 $P(E)$가 두 조건부 확률 $P(E \mid F)$와 $P(E \mid F^c)$를 각 경우의 확률 $P(F)$, $P(F^c)$로 가중평균한 값임을 보여 준다.
 
 **예 (보험 청구).** 한 보험회사의 자료에 따르면 1년 동안 보험금을 청구할 확률은 30세 미만인 사람이 4%, 30세 이상인 사람이 2%이고, 대상 집단의 30%가 30세 미만이다. 대상 집단에서 무작위로 고른 한 사람이 1년 동안 보험금을 청구할 확률을 구한다.
 
@@ -551,7 +551,7 @@ $P(C) = 0.012 + 0.014 = 0.026$이고, 네 끝 사건의 확률을 모두 더하�
 P(A) = \sum_{i=1}^{k} P(B_i \cap A) = \sum_{i=1}^{k} P(B_i)\, P(A \mid B_i)
 ```
 
-*증명.* $B_i$들의 합사건이 $S$이므로 분배 법칙에 따라 다음이 성립한다.
+*증명.* $B_i$들의 합사건이 $S$이므로 분배법칙에 따라 다음이 성립한다.
 
 ```math
 A = A \cap S = (B_1 \cap A) \cup (B_2 \cap A) \cup \cdots \cup (B_k \cap A)
@@ -615,7 +615,7 @@ P(A \mid B) = \frac{P(B \mid A)\, P(A)}{P(B)}
 |:---|:-----|:---|
 | $P(A)$ | 사전 확률 (prior) | $B$를 관찰하기 전에 $A$가 참일 확률. 이미 가진 지식이다 |
 | $P(B \mid A)$ | 가능도 (likelihood) | $A$가 참일 때 $B$가 관찰될 확률 |
-| $P(B)$ | 주변 확률 (marginal probability) | $B$가 관찰될 전체 확률. 전확률 공식으로 계산하며, 모든 가설에 대한 가능도를 사전 확률로 가중 평균한 값이다(marginalization) |
+| $P(B)$ | 주변 확률 (marginal probability) | $B$가 관찰될 전체 확률. 전확률 공식으로 계산하며, 모든 가설에 대한 가능도를 사전 확률로 가중평균한 값이다(marginalization) |
 | $P(A \mid B)$ | 사후 확률 (posterior) | $B$를 관찰한 뒤 $A$가 참일 확률 |
 
 *표 3. Bayes 정리를 이루는 네 확률*
@@ -704,7 +704,7 @@ P(D \mid +, +) = \frac{0.99 \times 0.01943}{0.99 \times 0.01943 + 0.05 \times 0.
 | 조건부 확률 | $P(F) > 0$일 때 $P(E \mid F) = P(E \cap F)/P(F)$이다. 표본공간을 $F$로 줄여 계산한 확률이며, 일반적으로 $P(F \mid E)$와 다르다. |
 | 곱셈 법칙 | $P(A \cap B) = P(A)P(B \mid A)$이고, $n$개의 사건은 $P(A_1)P(A_2 \mid A_1) \cdots P(A_n \mid A_1 \cap \cdots \cap A_{n-1})$로 계산한다. |
 | 독립 | $P(E \cap F) = P(E)P(F)$이면 독립이고, $P(F) > 0$이면 $P(E \mid F) = P(E)$와 같다. 확률이 양수인 두 배반 사건은 독립이 아니며, 여러 사건의 독립은 모든 부분 모임에 대해 곱의 식이 성립해야 한다. |
-| 전확률 공식 | 분할 $B_1, \ldots, B_k$에 대해 $P(A) = \sum P(B_i)P(A \mid B_i)$이다. 조건부 확률의 가중 평균이다. |
+| 전확률 공식 | 분할 $B_1, \ldots, B_k$에 대해 $P(A) = \sum P(B_i)P(A \mid B_i)$이다. 조건부 확률의 가중평균이다. |
 | Bayes 정리 | $P(B_j \mid A) = P(A \mid B_j)P(B_j) / \sum P(A \mid B_i)P(B_i)$이다. 사전 확률과 가능도로 사후 확률을 구하며, 사전 확률이 낮으면 정확한 검사의 양성 결과도 사후 확률이 낮을 수 있다. |
 
 ---
