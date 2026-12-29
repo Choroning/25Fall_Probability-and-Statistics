@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-12-29
 
 Exercises 1-8 are R problems that compute probabilities of the normal, chi-square, and t distributions, draw their graphs, and check the central limit theorem by simulation. The required concepts are in the [Lecture 5 notes](Concepts_Lecture.md), and every problem can be solved with base R functions only.
 

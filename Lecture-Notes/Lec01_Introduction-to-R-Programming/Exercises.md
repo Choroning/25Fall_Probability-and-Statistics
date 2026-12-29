@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-12-29
 
 Exercise 1 practices the vectors and matrices of Section 6 of [Lecture 1](Concepts_Lecture.md), and Exercise 2 practices generating values and data frames from Sections 7 and 8. Solve every exercise in R and check the output.
 

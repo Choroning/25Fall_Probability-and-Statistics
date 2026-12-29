@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-12-29
 
 Exercises 1-8 ask you to choose analysis methods and to compute the tests of the four analysis types by hand or carry them out on built-in R data. The required concepts are in the [Lecture 7 note](Concepts_Lecture.md), and base R functions are enough to solve them.
 

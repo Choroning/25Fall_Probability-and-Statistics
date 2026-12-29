@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-12-29
 
 Exercises 1-3 check the sampling distribution of the sample mean by simulation and perform a one-sample Z-test and an independent two-sample t-test in R. The required concepts are in the [Lecture 6 notes](Concepts_Lecture.md).
 

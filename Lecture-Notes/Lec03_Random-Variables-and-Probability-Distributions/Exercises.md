@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-12-29
 
 Each exercise asks for probability distributions, expected values, and variances computed from their definitions and checked with R. The concepts needed are in the [Lecture 3 notes](Concepts_Lecture.md).
 

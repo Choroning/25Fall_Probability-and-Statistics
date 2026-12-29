@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-12-29
 
 Exercises 1-9 check the probability theory of [Lecture 2](Concepts_Lecture.md) through R programming. They are solved by listing every outcome of the sample space in a data frame and counting the outcomes in an event, or by simulating the experiment with random numbers. Exercises 4-6 use the same experiment and events, and Exercises 8 and 9 use the data of the same factory.
 

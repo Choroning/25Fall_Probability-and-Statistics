@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-12-29
 
 Exercises 1-8 ask you to compute the t-test and the Wilcoxon tests by hand, and to carry out normality checks, transformations, and power simulations in R. The required concepts are in the [Lecture 8 note](Concepts_Lecture.md), and base R functions are enough to solve them.
 

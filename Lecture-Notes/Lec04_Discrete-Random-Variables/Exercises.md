@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-04
+> **Last Updated:** 2026-12-29
 
 Each exercise asks you to choose a discrete distribution, compute its probability mass function, expected value, variance, and probabilities, and check the results with R. The concepts needed are in the [Lecture 4 notes](Concepts_Lecture.md).
 
